@@ -1,5 +1,5 @@
 // starter.js
-const jwt = require('jsonwebtoken');
+const jwt = require("jsonwebtoken");
 
 /**
  * Creates JWT authentication middleware.
@@ -9,6 +9,7 @@ const jwt = require('jsonwebtoken');
 function authenticateJwt(secret) {
   return (req, res, next) => {
     // TODO: Extract token, verify, attach req.user
+
     next();
   };
 }
