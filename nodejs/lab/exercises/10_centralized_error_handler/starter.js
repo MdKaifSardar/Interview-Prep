@@ -2,8 +2,6 @@
 /**
  * 4-argument error handling middleware.
  */
-function centralErrorHandler(err, req, res, next) {
-  // TODO: Check err.isOperational, return appropriate status code and formatted JSON
-}
+function centralErrorHandler(err, req, res, next) {}
 
 module.exports = { centralErrorHandler };
