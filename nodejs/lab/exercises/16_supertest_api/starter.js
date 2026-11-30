@@ -1,17 +1,18 @@
 // starter.js
-const request = require('supertest');
+const request = require("supertest");
 
 /**
  * Supertest integration test helpers.
  */
 async function testGetAllItems(app) {
   // TODO: Use request(app).get('/items') and return response
-  return null;
+
+  return request(app).get("/items");
 }
 
 async function testCreateItem(app, itemData) {
   // TODO: Use request(app).post('/items').send(itemData)
-  return null;
+  return request(app).post("/items").send(itemData);
 }
 
 async function testItemNotFound(app, id) {
