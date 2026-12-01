@@ -1,28 +1,15 @@
-// starter.js
 class TtlCache {
-  constructor() {
-    // TODO: Initialize map
-  }
+  constructor() {}
 
-  set(key, value, ttlMs) {
-    // TODO
-  }
+  set(key, value, ttlMs) {}
 
-  get(key) {
-    // TODO
-  }
+  get(key) {}
 
-  has(key) {
-    // TODO
-  }
+  has(key) {}
 
-  del(key) {
-    // TODO
-  }
+  del(key) {}
 
-  size() {
-    // TODO
-  }
+  size() {}
 }
 
 module.exports = { TtlCache };
