@@ -1,21 +1,11 @@
-// starter.js
 class AppError extends Error {
-  constructor(message, statusCode, isOperational = true) {
-    super(message);
-    // TODO
-  }
+  constructor(message, statusCode, isOperational) {}
 
-  static badRequest(message = 'Bad Request') {
-    // TODO: 400
-  }
+  static badRequest(message) {}
 
-  static unauthorized(message = 'Unauthorized') {
-    // TODO: 401
-  }
+  static unauthorized(message) {}
 
-  static notFound(message = 'Not Found') {
-    // TODO: 404
-  }
+  static notFound(message) {}
 }
 
 module.exports = { AppError };
