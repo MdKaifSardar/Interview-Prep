@@ -1,9 +1,17 @@
 class AppError extends Error {
-  constructor(message, statusCode, isOperational) {}
+  constructor(message, statusCode, isOperational = true) {
+    super(message);
+    this.status = statusCode >= 400 && statusCode < 500 ? "fail" : "success";
+    this.isOperational = isOperational;
+  }
 
-  static badRequest(message) {}
+  static badRequest(message) {
+    return new AppError("bad request", 401);
+  }
 
-  static unauthorized(message) {}
+  static unauthorized(message) {
+    return;
+  }
 
   static notFound(message) {}
 }
