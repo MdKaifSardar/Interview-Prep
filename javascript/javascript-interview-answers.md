@@ -25,8 +25,9 @@ Answers are split into one page per topic & pattern group so they load fast and 
 | 7 | [7. Output & Debugging Questions](answers/07-output-and-debugging-questions.md) | #52 – #58 | 7 |
 | 8 | [8. Coding Challenges (High-Yield Polyfills & Utilities)](answers/08-coding-challenges-and-polyfills.md) | #59 – #65 | 7 |
 | 9 | [9. Practical JS Modules & Web Coding](answers/09-practical-js-modules-and-web-coding.md) | #66 – #73 | 8 |
+| 10 | [10. JS Array & String Practice (22 LeetCode Drills)](answers/js-array-string-practice.md) | Separate Sheet (#1 – #22) | 22 |
 
-**Total: 73 Questions**
+**Total: 73 Core Questions + 22 Array & String Drills**
 
 ---
 
