@@ -1,4 +1,4 @@
-# JavaScript Technical Interview Master List (86 Questions)
+# JavaScript Technical Interview Master List (73 Questions)
 
 **Track:** Fresher → 0–1 YOE → Junior Full Stack / Backend / Frontend / Startup
 
@@ -120,56 +120,31 @@
 64. 🟠 P1 [Q] Implement an EventEmitter with on(), off(), once(), and emit().
 65. 🟠 P1 [Q] Implement a deep-clone utility (and explain structuredClone vs JSON.parse/stringify limitations).
 
-## DSA in JavaScript
-
-### Built-in Complexities & Structures
-66. 🔴 P0 [P] What are the time complexities of common JavaScript built-ins (push/pop vs shift/unshift, includes/indexOf, Map/Set lookups, sort, string concatenation), and why do they matter when solving problems?
-
-### Hash Maps & Frequency Counting
-67. 🔴 P0 [Q] [LeetCode 1: Two Sum](https://leetcode.com/problems/two-sum/) — Find two indices whose values sum to target using a hash map lookup vs brute-force nested loops.
-68. 🔴 P0 [Q] [LeetCode 242: Valid Anagram](https://leetcode.com/problems/valid-anagram/) — Check whether two strings are anagrams using a 26-element frequency array vs string sorting.
-69. 🔴 P0 [Q] [LeetCode 49: Group Anagrams](https://leetcode.com/problems/group-anagrams/) — Group an array of strings into anagram clusters using sorted string keys vs frequency string hashing in a Map.
-70. 🔴 P0 [Q] [LeetCode 387: First Unique Character in a String](https://leetcode.com/problems/first-unique-character-in-a-string/) — Find the index of the first non-repeating character using two-pass counting vs quadratic scanning.
-71. 🟠 P1 [Q] [LeetCode 349: Intersection of Two Arrays](https://leetcode.com/problems/intersection-of-two-arrays/) — Find the intersection of two arrays returning unique elements using a Set vs linear includes scan.
-
-### Strings & Two Pointers
-72. 🔴 P0 [Q] [LeetCode 125: Valid Palindrome](https://leetcode.com/problems/valid-palindrome/) — Check whether a string is a palindrome with two pointers and in-place ASCII character skips vs built-in reverse string allocations.
-73. 🟠 P1 [Q] [LeetCode 151: Reverse Words in a String](https://leetcode.com/problems/reverse-words-in-a-string/) — Reverse words in a string, trim whitespace, and reduce multiple spaces to a single space.
-74. 🟠 P1 [Q] [LeetCode 283: Move Zeroes](https://leetcode.com/problems/move-zeroes/) — Move all zeros to the end of an array in place while preserving order using read/write pointers vs extra array buffers.
-75. 🟠 P1 [Q] [LeetCode 88: Merge Sorted Array](https://leetcode.com/problems/merge-sorted-array/) — Merge two sorted arrays into nums1 in-place from back to front using 3 pointers vs array copy and sort.
-
-### Sliding Window
-76. 🔴 P0 [Q] [LeetCode 3: Longest Substring Without Repeating Characters](https://leetcode.com/problems/longest-substring-without-repeating-characters/) — Find the longest substring without repeating characters using dynamic sliding window with Map index jumping vs brute-force substring scanning.
-
-### Stack & Queue
-77. 🟠 P1 [Q] [LeetCode 20: Valid Parentheses](https://leetcode.com/problems/valid-parentheses/) — Check whether a string of brackets is valid using a LIFO array stack vs quadratic string replacement.
-78. 🟠 P1 [Q] [LeetCode 232: Implement Queue using Stacks](https://leetcode.com/problems/implement-queue-using-stacks/) — Implement a FIFO queue using two LIFO array stacks with amortized O(1) operations.
-
 ## Practical JS Modules & Web Coding
 
-79. 🔴 P0 [Q] Implement deep array flattening (`flatten(arr, depth = Infinity)`) from scratch without `Array.prototype.flat()`.
-80. 🔴 P0 [Q] Shape API response arrays: implement `groupBy(arr, key)` and `dedupeById(arr)` using `reduce()` and `Map`.
-81. 🟠 P1 [Q] Convert a flat array of relational records (`{ id, parentId }`) into a nested tree structure (`buildTree(items)`).
-82. 🟠 P1 [Q] Implement `deepEqual(a, b)` and safe nested object path lookup `get(obj, path, defaultValue)`.
-83. 🔴 P0 [Q] Implement an async `retryWithBackoff(fn, retries, delayMs)` helper (with `sleep(ms)`).
-84. 🔴 P0 [Q] Implement an async concurrency limiter (`runWithConcurrencyLimit(tasks, limit)`) to execute N tasks with at most K running in parallel.
-85. 🟠 P1 [Q] Implement `curry(fn)` (supporting partial application across multiple calls) and `Function.prototype.myBind()`.
-86. 🔴 P0 [Q] Build a stale-request-safe search fetcher using `AbortController` and a `localStorage`/memory TTL wrapper (`createTtlStorage()`).
+66. 🔴 P0 [Q] Implement deep array flattening (`flatten(arr, depth = Infinity)`) from scratch without `Array.prototype.flat()`.
+67. 🔴 P0 [Q] Shape API response arrays: implement `groupBy(arr, key)` and `dedupeById(arr)` using `reduce()` and `Map`.
+68. 🟠 P1 [Q] Convert a flat array of relational records (`{ id, parentId }`) into a nested tree structure (`buildTree(items)`).
+69. 🟠 P1 [Q] Implement `deepEqual(a, b)` and safe nested object path lookup `get(obj, path, defaultValue)`.
+70. 🔴 P0 [Q] Implement an async `retryWithBackoff(fn, retries, delayMs)` helper (with `sleep(ms)`).
+71. 🔴 P0 [Q] Implement an async concurrency limiter (`runWithConcurrencyLimit(tasks, limit)`) to execute N tasks with at most K running in parallel.
+72. 🟠 P1 [Q] Implement `curry(fn)` (supporting partial application across multiple calls) and `Function.prototype.myBind()`.
+73. 🔴 P0 [Q] Build a stale-request-safe search fetcher using `AbortController` and a `localStorage`/memory TTL wrapper (`createTtlStorage()`).
 
 ---
 
-## Next Step: TypeScript Mastery
+## Companion Sheets
 
-For dedicated TypeScript preparation (type system, generics, utility types, discriminated unions, and production API safety), practice the separate master roadmap:
-👉 [TypeScript Full-Stack & GenAI Technical Master List (50 Questions)](../typescript/typescript-interview-questions.md)
+- **JS Array & String Fluency (22 LeetCode Drills):** [js-array-string-practice.md](js-array-string-practice.md)
+- **TypeScript Master List (50 Questions):** [TypeScript Full-Stack & GenAI Technical Master List](../typescript/typescript-interview-questions.md)
 
 ---
 
 ## Revision Modes
 
-- **Core Interview Fast-Sweep:** all 🔴 P0 questions (Essential concepts, How JavaScript Works, Event Loop, Closures, `this`, Promises, Polyfills, core DSA)
+- **Core Interview Fast-Sweep:** all 🔴 P0 questions (Essential concepts, How JavaScript Works, Event Loop, Closures, `this`, Promises, Polyfills, Practical JS Modules)
 - **Full Coverage:** 🔴 P0 + 🟠 P1
-- **Machine Coding / Output Round:** Focus on the Output & Debugging Questions and Coding Challenges sections
-- **JS DSA Round:** Focus on the DSA in JavaScript section
-- **TypeScript Round:** Switch to the dedicated [TypeScript Master List](../typescript/typescript-interview-questions.md)
+- **Machine Coding / Output Round:** Focus on Output & Debugging (#52–#58), Polyfills (#59–#65), and Practical JS Modules (#66–#73)
+- **JS Array & String Practice:** Switch to [JS Array & String Practice Sheet (22 Drills)](js-array-string-practice.md)
+- **TypeScript Round:** Switch to [TypeScript Master List](../typescript/typescript-interview-questions.md)
 

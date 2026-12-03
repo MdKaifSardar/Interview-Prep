@@ -1,4 +1,4 @@
-[⬅️ Previous: 07 · Output & Debugging](07-output-and-debugging-questions.md) &nbsp;|&nbsp; [📋 Index](../javascript-interview-answers.md) &nbsp;|&nbsp; [Next: 09 · DSA in JavaScript ➡️](09-dsa-in-javascript.md)
+[⬅️ Previous: 07 · Output & Debugging](07-output-and-debugging-questions.md) &nbsp;|&nbsp; [📋 Index](../javascript-interview-answers.md) &nbsp;|&nbsp; [Next: 09 · Practical JS Modules ➡️](09-practical-js-modules-and-web-coding.md)
 
 ---
 
@@ -394,4 +394,4 @@ console.log(copied.self === copied); // true (circularity correctly preserved!)
 
 ---
 
-[⬅️ Previous: 07 · Output & Debugging](07-output-and-debugging-questions.md) &nbsp;|&nbsp; [📋 Index](../javascript-interview-answers.md) &nbsp;|&nbsp; [Next: 09 · DSA in JavaScript ➡️](09-dsa-in-javascript.md)
+[⬅️ Previous: 07 · Output & Debugging](07-output-and-debugging-questions.md) &nbsp;|&nbsp; [📋 Index](../javascript-interview-answers.md) &nbsp;|&nbsp; [Next: 09 · Practical JS Modules ➡️](09-practical-js-modules-and-web-coding.md)

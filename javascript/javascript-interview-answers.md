@@ -1,6 +1,6 @@
-# JavaScript Master Answer Key — Index (86 Questions)
+# JavaScript Master Answer Key — Index (73 Questions)
 
-Companion answer key to [javascript-interview-questions.md](javascript-interview-questions.md) covering all **86 pure JavaScript questions**. Every single answer strictly follows our standardized 4-part framework designed for rapid revision AND deep conceptual mastery:
+Companion answer key to [javascript-interview-questions.md](javascript-interview-questions.md) covering all **73 pure JavaScript questions**. Every single answer strictly follows our standardized 4-part framework designed for rapid revision AND deep conceptual mastery:
 1. **TL;DR:** 1–2 sentence summary for rapid recall.
 2. **💡 Core Concept & Explanation:** Intuitive breakdown of *why* and *how* the underlying mechanism works.
 3. **🛠️ Code / Visual Diagram / Table:** Working code snippet, polyfill function, ASCII flow, or comparative table.
@@ -24,24 +24,23 @@ Answers are split into one page per topic & pattern group so they load fast and 
 | 6 | [6. DOM, Storage, Web APIs & Modules](answers/06-dom-storage-web-apis-and-modules.md) | #46 – #51 | 6 |
 | 7 | [7. Output & Debugging Questions](answers/07-output-and-debugging-questions.md) | #52 – #58 | 7 |
 | 8 | [8. Coding Challenges (High-Yield Polyfills & Utilities)](answers/08-coding-challenges-and-polyfills.md) | #59 – #65 | 7 |
-| 9 | [9. DSA in JavaScript](answers/09-dsa-in-javascript.md) | #66 – #78 | 13 |
-| 10 | [10. Practical JS Modules & Web Coding](answers/10-practical-js-modules-and-web-coding.md) | #79 – #86 | 8 |
+| 9 | [9. Practical JS Modules & Web Coding](answers/09-practical-js-modules-and-web-coding.md) | #66 – #73 | 8 |
 
-**Total: 86 Questions**
+**Total: 73 Questions**
 
 ---
 
-## Next Step: TypeScript Preparation
-For TypeScript questions and full-stack type safety answers, switch to your dedicated repository:
-👉 [TypeScript Master Answer Key (50 Questions)](../typescript/typescript-interview-answers.md)
+## Companion Sheets
+- **JS Array & String Practice (22 LeetCode Drills):** [js-array-string-practice.md](js-array-string-practice.md) · [Solutions](answers/js-array-string-practice.md)
+- **TypeScript Master Answer Key (50 Questions):** [TypeScript Master Answer Key](../typescript/typescript-interview-answers.md)
 
 ---
 
 ## Revision Modes
 
-- **Core Interview Fast-Sweep:** all 🔴 P0 questions (Essential concepts, How JavaScript Works, Event Loop, Closures, `this`, Promises, Polyfills, core DSA)
+- **Core Interview Fast-Sweep:** all 🔴 P0 questions (Essential concepts, How JavaScript Works, Event Loop, Closures, `this`, Promises, Polyfills, Practical JS Modules)
 - **Full Coverage:** 🔴 P0 + 🟠 P1
-- **Machine Coding / Output Round:** Focus on [07 · Output & Debugging Questions](answers/07-output-and-debugging-questions.md), [08 · Polyfills & Utilities](answers/08-coding-challenges-and-polyfills.md), and [10 · Practical JS Modules](answers/10-practical-js-modules-and-web-coding.md)
-- **JS DSA Round:** Focus on [09 · DSA in JavaScript](answers/09-dsa-in-javascript.md)
+- **Machine Coding / Output Round:** Focus on [07 · Output & Debugging Questions](answers/07-output-and-debugging-questions.md), [08 · Polyfills & Utilities](answers/08-coding-challenges-and-polyfills.md), and [09 · Practical JS Modules](answers/09-practical-js-modules-and-web-coding.md)
+- **JS Array & String Practice:** Switch to [JS Array & String Solutions](answers/js-array-string-practice.md)
 - **TypeScript Round:** Switch to [TypeScript Master Answer Key](../typescript/typescript-interview-answers.md)
 
