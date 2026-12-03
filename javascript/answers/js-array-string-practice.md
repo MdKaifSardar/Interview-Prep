@@ -1,6 +1,12 @@
-# JavaScript Array & String Practice — Solutions & JS Built-in Guide (22 Drills)
+[⬅️ Previous: 09 · Practical JS Modules](09-practical-js-modules-and-web-coding.md) &nbsp;|&nbsp; [📋 Index](../javascript-interview-answers.md) &nbsp;|&nbsp; [❓ Questions List](../javascript-interview-questions.md)
 
-Companion solutions to [js-array-string-practice.md](../js-array-string-practice.md). Every problem pairs **JavaScript-specific array/string mechanics** (immutable strings, `Map`/`Set`, `split`/`join`, numeric `sort`, `charCodeAt`) with **Brute Force**, **Optimal Solution**, and **Interview Gotchas**.
+---
+
+# JavaScript Array & String Practice Sheet (22 LeetCode Drills)
+
+**Goal:** Build muscle memory with JavaScript's built-in Array and String APIs (`split`, `join`, `slice`, `splice`, `trim`, `replace`, `reduce`, `Map`, `Set`, `sort((a,b) => a - b)`) using classic LeetCode problems. Every problem pairs **JavaScript-specific array/string mechanics** with **Brute Force**, **Optimal Solution**, and **Interview Gotchas**.
+
+**Syntax Reference:** [JS DSA Revision Handbook](../../js%20dsa%20fundamentals/js-dsa-revision-handbook.md) · **Core JS Sheet:** [JavaScript Interview Master List (73 Questions)](../javascript-interview-questions.md)
 
 ---
 

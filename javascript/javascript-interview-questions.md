@@ -135,7 +135,7 @@
 
 ## Companion Sheets
 
-- **JS Array & String Fluency (22 LeetCode Drills):** [js-array-string-practice.md](js-array-string-practice.md)
+- **JS Array & String Fluency (22 LeetCode Drills):** [js-array-string-practice.md](answers/js-array-string-practice.md)
 - **TypeScript Master List (50 Questions):** [TypeScript Full-Stack & GenAI Technical Master List](../typescript/typescript-interview-questions.md)
 
 ---
@@ -145,6 +145,6 @@
 - **Core Interview Fast-Sweep:** all 🔴 P0 questions (Essential concepts, How JavaScript Works, Event Loop, Closures, `this`, Promises, Polyfills, Practical JS Modules)
 - **Full Coverage:** 🔴 P0 + 🟠 P1
 - **Machine Coding / Output Round:** Focus on Output & Debugging (#52–#58), Polyfills (#59–#65), and Practical JS Modules (#66–#73)
-- **JS Array & String Practice:** Switch to [JS Array & String Practice Sheet (22 Drills)](js-array-string-practice.md)
+- **JS Array & String Practice:** Switch to [JS Array & String Practice Sheet (22 Drills)](answers/js-array-string-practice.md)
 - **TypeScript Round:** Switch to [TypeScript Master List](../typescript/typescript-interview-questions.md)
 

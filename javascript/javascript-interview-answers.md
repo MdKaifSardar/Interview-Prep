@@ -31,7 +31,7 @@ Answers are split into one page per topic & pattern group so they load fast and 
 ---
 
 ## Companion Sheets
-- **JS Array & String Practice (22 LeetCode Drills):** [js-array-string-practice.md](js-array-string-practice.md) · [Solutions](answers/js-array-string-practice.md)
+- **JS Array & String Practice (22 LeetCode Drills):** [JS Array & String Practice Page](answers/js-array-string-practice.md)
 - **TypeScript Master Answer Key (50 Questions):** [TypeScript Master Answer Key](../typescript/typescript-interview-answers.md)
 
 ---
@@ -41,6 +41,6 @@ Answers are split into one page per topic & pattern group so they load fast and 
 - **Core Interview Fast-Sweep:** all 🔴 P0 questions (Essential concepts, How JavaScript Works, Event Loop, Closures, `this`, Promises, Polyfills, Practical JS Modules)
 - **Full Coverage:** 🔴 P0 + 🟠 P1
 - **Machine Coding / Output Round:** Focus on [07 · Output & Debugging Questions](answers/07-output-and-debugging-questions.md), [08 · Polyfills & Utilities](answers/08-coding-challenges-and-polyfills.md), and [09 · Practical JS Modules](answers/09-practical-js-modules-and-web-coding.md)
-- **JS Array & String Practice:** Switch to [JS Array & String Solutions](answers/js-array-string-practice.md)
+- **JS Array & String Practice:** Switch to [JS Array & String Practice Page](answers/js-array-string-practice.md)
 - **TypeScript Round:** Switch to [TypeScript Master Answer Key](../typescript/typescript-interview-answers.md)
 
