@@ -1,6 +1,6 @@
-# JavaScript Master Answer Key — Index (78 Questions)
+# JavaScript Master Answer Key — Index (86 Questions)
 
-Companion answer key to [javascript-interview-questions.md](javascript-interview-questions.md) covering all **78 pure JavaScript questions**. Every single answer strictly follows our standardized 4-part framework designed for rapid revision AND deep conceptual mastery:
+Companion answer key to [javascript-interview-questions.md](javascript-interview-questions.md) covering all **86 pure JavaScript questions**. Every single answer strictly follows our standardized 4-part framework designed for rapid revision AND deep conceptual mastery:
 1. **TL;DR:** 1–2 sentence summary for rapid recall.
 2. **💡 Core Concept & Explanation:** Intuitive breakdown of *why* and *how* the underlying mechanism works.
 3. **🛠️ Code / Visual Diagram / Table:** Working code snippet, polyfill function, ASCII flow, or comparative table.
@@ -25,8 +25,9 @@ Answers are split into one page per topic & pattern group so they load fast and 
 | 7 | [7. Output & Debugging Questions](answers/07-output-and-debugging-questions.md) | #52 – #58 | 7 |
 | 8 | [8. Coding Challenges (High-Yield Polyfills & Utilities)](answers/08-coding-challenges-and-polyfills.md) | #59 – #65 | 7 |
 | 9 | [9. DSA in JavaScript](answers/09-dsa-in-javascript.md) | #66 – #78 | 13 |
+| 10 | [10. Practical JS Modules & Web Coding](answers/10-practical-js-modules-and-web-coding.md) | #79 – #86 | 8 |
 
-**Total: 78 Questions**
+**Total: 86 Questions**
 
 ---
 
@@ -40,7 +41,7 @@ For TypeScript questions and full-stack type safety answers, switch to your dedi
 
 - **Core Interview Fast-Sweep:** all 🔴 P0 questions (Essential concepts, How JavaScript Works, Event Loop, Closures, `this`, Promises, Polyfills, core DSA)
 - **Full Coverage:** 🔴 P0 + 🟠 P1
-- **Machine Coding / Output Round:** Focus on [07 · Output & Debugging Questions](answers/07-output-and-debugging-questions.md) and [08 · Polyfills & Utilities](answers/08-coding-challenges-and-polyfills.md)
+- **Machine Coding / Output Round:** Focus on [07 · Output & Debugging Questions](answers/07-output-and-debugging-questions.md), [08 · Polyfills & Utilities](answers/08-coding-challenges-and-polyfills.md), and [10 · Practical JS Modules](answers/10-practical-js-modules-and-web-coding.md)
 - **JS DSA Round:** Focus on [09 · DSA in JavaScript](answers/09-dsa-in-javascript.md)
 - **TypeScript Round:** Switch to [TypeScript Master Answer Key](../typescript/typescript-interview-answers.md)
 

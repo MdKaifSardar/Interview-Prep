@@ -1,4 +1,4 @@
-# JavaScript Technical Interview Master List (78 Questions)
+# JavaScript Technical Interview Master List (86 Questions)
 
 **Track:** Fresher → 0–1 YOE → Junior Full Stack / Backend / Frontend / Startup
 
@@ -144,6 +144,17 @@
 ### Stack & Queue
 77. 🟠 P1 [Q] [LeetCode 20: Valid Parentheses](https://leetcode.com/problems/valid-parentheses/) — Check whether a string of brackets is valid using a LIFO array stack vs quadratic string replacement.
 78. 🟠 P1 [Q] [LeetCode 232: Implement Queue using Stacks](https://leetcode.com/problems/implement-queue-using-stacks/) — Implement a FIFO queue using two LIFO array stacks with amortized O(1) operations.
+
+## Practical JS Modules & Web Coding
+
+79. 🔴 P0 [Q] Implement deep array flattening (`flatten(arr, depth = Infinity)`) from scratch without `Array.prototype.flat()`.
+80. 🔴 P0 [Q] Shape API response arrays: implement `groupBy(arr, key)` and `dedupeById(arr)` using `reduce()` and `Map`.
+81. 🟠 P1 [Q] Convert a flat array of relational records (`{ id, parentId }`) into a nested tree structure (`buildTree(items)`).
+82. 🟠 P1 [Q] Implement `deepEqual(a, b)` and safe nested object path lookup `get(obj, path, defaultValue)`.
+83. 🔴 P0 [Q] Implement an async `retryWithBackoff(fn, retries, delayMs)` helper (with `sleep(ms)`).
+84. 🔴 P0 [Q] Implement an async concurrency limiter (`runWithConcurrencyLimit(tasks, limit)`) to execute N tasks with at most K running in parallel.
+85. 🟠 P1 [Q] Implement `curry(fn)` (supporting partial application across multiple calls) and `Function.prototype.myBind()`.
+86. 🔴 P0 [Q] Build a stale-request-safe search fetcher using `AbortController` and a `localStorage`/memory TTL wrapper (`createTtlStorage()`).
 
 ---
 
