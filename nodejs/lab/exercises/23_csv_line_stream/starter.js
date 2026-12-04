@@ -1,3 +1,3 @@
-async function parseCsvStream(readable) {}
+async function parseCsvStream(readable, options) {}
 
 module.exports = { parseCsvStream };
