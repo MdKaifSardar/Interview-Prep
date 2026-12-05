@@ -6,7 +6,7 @@ const request = require('supertest');
 const target = process.env.TEST_SOLUTION ? './solution.js' : './starter.js';
 const { handleRegister } = require(target);
 
-test('NODE-08: Does not throw headers sent error on validation failures', async () => {
+test('NODE-06: Does not throw headers sent error on validation failures', async () => {
   const app = express();
   app.use(express.json());
   app.post('/register', handleRegister);

@@ -1,4 +1,4 @@
-# Drill 06: Custom promisify() from Scratch (Q25, Q71)
+# Drill 05: Custom promisify() from Scratch (Q25, Q71)
 
 ## Problem Statement
 Node's standard callback convention passes `(err, result)` as the last argument.

@@ -1,4 +1,4 @@
-# Drill 05: Graceful Shutdown Orchestrator (Q24)
+# Drill 21: Graceful Shutdown Orchestrator (Q24)
 
 ## Problem Statement
 When a Node app receives `SIGTERM` or `SIGINT`, terminating immediately causes dropped client connections and corrupted database transactions.

@@ -1,4 +1,4 @@
-# Drill 20: Centralized AppError Class Hierarchy (Q67)
+# Drill 19: Centralized AppError Class Hierarchy (Q67)
 
 ## Problem Statement
 Standard `Error` objects lack HTTP semantics. An `AppError` class encodes status codes, operational flags, and error origins.

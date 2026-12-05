@@ -1,4 +1,4 @@
-# Drill 21: In-Memory Rate Limiting Middleware (Q68)
+# Drill 22: In-Memory Rate Limiting Middleware (Q68)
 
 ## Problem Statement
 To protect endpoints from brute-force attacks and abuse, servers throttle requests by IP address within a fixed or rolling time window.

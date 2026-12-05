@@ -4,7 +4,7 @@ const assert = require('node:assert');
 const target = process.env.TEST_SOLUTION ? './solution.js' : './starter.js';
 const { myPromisify } = require(target);
 
-test('NODE-06: Promisify converts callback to resolving and rejecting promise', async () => {
+test('NODE-05: Promisify converts callback to resolving and rejecting promise', async () => {
   function fakeAsyncSuccess(a, b, cb) {
     setTimeout(() => cb(null, a + b), 10);
   }

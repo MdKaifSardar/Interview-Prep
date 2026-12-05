@@ -4,7 +4,7 @@ const assert = require('node:assert');
 const target = process.env.TEST_SOLUTION ? './solution.js' : './starter.js';
 const { AppError } = require(target);
 
-test('NODE-20: AppError models operational errors with status codes', () => {
+test('NODE-19: AppError models operational errors with status codes', () => {
   const err = new AppError('Payment failed', 402);
   assert.strictEqual(err.message, 'Payment failed');
   assert.strictEqual(err.statusCode, 402);

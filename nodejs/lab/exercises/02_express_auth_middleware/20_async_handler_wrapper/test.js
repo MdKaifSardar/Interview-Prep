@@ -6,7 +6,7 @@ const request = require('supertest');
 const target = process.env.TEST_SOLUTION ? './solution.js' : './starter.js';
 const { asyncHandler } = require(target);
 
-test('NODE-22: asyncHandler forwards asynchronous errors to error middleware', async () => {
+test('NODE-20: asyncHandler forwards asynchronous errors to error middleware', async () => {
   const app = express();
 
   app.get(

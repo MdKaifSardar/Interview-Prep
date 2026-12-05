@@ -1,4 +1,4 @@
-# Drill 17: Debugging: Hanging Middleware Bug (Q62)
+# Drill 07: Debugging: Hanging Middleware Bug (Q62)
 
 ## Problem Statement
 When an Express middleware contains branching logic or async callbacks but neglects to call `next()` or forward errors, the incoming request hangs indefinitely until the client times out.

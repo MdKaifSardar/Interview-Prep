@@ -4,7 +4,7 @@ const assert = require('node:assert');
 const target = process.env.TEST_SOLUTION ? './solution.js' : './starter.js';
 const { createShutdownHandler } = require(target);
 
-test('NODE-05: Graceful shutdown stops server and cleans up resources', async () => {
+test('NODE-21: Graceful shutdown stops server and cleans up resources', async () => {
   let serverClosed = false;
   let dbDisconnected = false;
 

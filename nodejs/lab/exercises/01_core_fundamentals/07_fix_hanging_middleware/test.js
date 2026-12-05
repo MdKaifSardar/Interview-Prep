@@ -6,7 +6,7 @@ const request = require('supertest');
 const target = process.env.TEST_SOLUTION ? './solution.js' : './starter.js';
 const { verifyApiKey } = require(target);
 
-test('NODE-17: API key middleware handles all valid, invalid, and missing paths', async () => {
+test('NODE-07: API key middleware handles all valid, invalid, and missing paths', async () => {
   const app = express();
   app.use(verifyApiKey('secret-123'));
   app.get('/data', (req, res) => res.json({ ok: true }));

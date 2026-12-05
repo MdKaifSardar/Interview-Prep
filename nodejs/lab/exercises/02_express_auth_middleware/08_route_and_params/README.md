@@ -1,4 +1,4 @@
-# Drill 07: Express Routing, Params & Query Strings (Q29, Q30)
+# Drill 08: Express Routing, Params & Query Strings (Q29, Q30)
 
 ## Problem Statement
 Route params (`req.params`) capture URL segments; query strings (`req.query`) handle filtering, pagination, and sorting.

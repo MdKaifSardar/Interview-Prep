@@ -6,7 +6,7 @@ const request = require('supertest');
 const target = process.env.TEST_SOLUTION ? './solution.js' : './starter.js';
 const { createRateLimiter } = require(target);
 
-test('NODE-21: Rate limiter enforces limit and blocks excessive requests with 429', async () => {
+test('NODE-22: Rate limiter enforces limit and blocks excessive requests with 429', async () => {
   const app = express();
   app.use(createRateLimiter({ maxRequests: 3, windowMs: 200 }));
   app.get('/api', (req, res) => res.json({ ok: true }));

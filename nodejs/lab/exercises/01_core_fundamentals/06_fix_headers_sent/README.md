@@ -1,4 +1,4 @@
-# Drill 08: Debugging: Headers Already Sent (Q31, Q60)
+# Drill 06: Debugging: Headers Already Sent (Q31, Q60)
 
 ## Problem Statement
 In Express, calling `res.json()` or `res.send()` ends the HTTP response. If downstream code runs without an early `return`, a second response attempt triggers the fatal error:

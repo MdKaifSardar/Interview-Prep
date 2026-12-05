@@ -6,7 +6,7 @@ const request = require('supertest');
 const target = process.env.TEST_SOLUTION ? './solution.js' : './starter.js';
 const { createProductRouter } = require(target);
 
-test('NODE-07: Express products router filters and validates params', async () => {
+test('NODE-08: Express products router filters and validates params', async () => {
   const items = [
     { id: 1, name: 'Laptop', category: 'tech', price: 1200 },
     { id: 2, name: 'Mouse', category: 'tech', price: 40 },

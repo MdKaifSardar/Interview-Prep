@@ -6,7 +6,7 @@ const request = require('supertest');
 const target = process.env.TEST_SOLUTION ? './solution.js' : './starter.js';
 const { createCrudRouter } = require(target);
 
-test('NODE-18: Complete CRUD operations return standard REST status codes', async () => {
+test('NODE-17: Complete CRUD operations return standard REST status codes', async () => {
   const app = express();
   app.use(express.json());
   app.use('/tasks', createCrudRouter());

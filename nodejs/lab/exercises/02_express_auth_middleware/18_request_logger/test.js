@@ -6,7 +6,7 @@ const request = require('supertest');
 const target = process.env.TEST_SOLUTION ? './solution.js' : './starter.js';
 const { createRequestLogger } = require(target);
 
-test('NODE-19: Request logger captures method, status, url, and duration', async () => {
+test('NODE-18: Request logger captures method, status, url, and duration', async () => {
   const logged = [];
   const app = express();
   app.use(createRequestLogger((data) => logged.push(data)));
