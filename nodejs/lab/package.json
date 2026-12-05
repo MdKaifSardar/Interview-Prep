@@ -4,8 +4,9 @@
   "description": "Zero-bloat hands-on coding lab for Node.js technical interview drills",
   "main": "runner.js",
   "scripts": {
-    "test": "node --test exercises/**/test.js",
-    "test:watch": "node --test --watch exercises/**/test.js",
+    "test": "node runner.js all",
+    "test:solution": "node runner.js all --solution",
+    "test:watch": "node --test --watch exercises/*/*/test.js",
     "lab": "node runner.js"
   },
   "keywords": ["nodejs", "interview-prep", "coding-drills"],
