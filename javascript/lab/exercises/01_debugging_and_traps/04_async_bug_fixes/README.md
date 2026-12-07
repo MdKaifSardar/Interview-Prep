@@ -1,0 +1,13 @@
+# JS Drill 04: Fix `await` in `forEach`, Error Handling & Async Race Conditions (Q57)
+
+## Problem Statement
+Three high-frequency async JavaScript bugs in interviews and production:
+1. Calling `async` callbacks inside `Array.prototype.forEach()` does NOT `await` completion before returning.
+2. Ignoring failed rejections or throwing inside unawaited operations drops failures.
+3. Out-of-order async responses overwrite newer requests with stale results (race condition).
+
+## Task
+Fix all three functions in `starter.js`:
+1. **`processSequentially(items, asyncWorker)`** — executes `asyncWorker(item)` one by one in order and returns the collected array of results (do not return early while `forEach` is still pending).
+2. **`collectSafeResults(tasks)`** — awaits all task functions concurrently and returns `{ fulfilled: [...], rejected: [...] }` without crashing on rejections.
+3. **`createLatestOnly(asyncFn)`** — wraps `asyncFn`; if multiple calls overlap, earlier slower calls do not overwrite later ones (`{ value, isStale }` or returns only latest / ignores stale — here return `{ call(arg) }` resolving to `undefined` if superseded by a newer call, or the value if still latest!).
