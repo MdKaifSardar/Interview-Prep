@@ -1,12 +1,12 @@
-[⬅️ Previous: 09 · Practical JS Modules](09-practical-js-modules-and-web-coding.md) &nbsp;|&nbsp; [📋 Index](../javascript-interview-answers.md) &nbsp;|&nbsp; [❓ Questions List](../javascript-interview-questions.md)
+[⬅️ Previous: 09 · Practical JS Modules](09-practical-js-modules-and-web-coding.md) &nbsp;|&nbsp; [📋 Index](../javascript-interview-answers.md) &nbsp;|&nbsp; ⏭️ (end)
 
 ---
 
-# JavaScript Array & String Practice Sheet (22 LeetCode Drills)
+## 10. Array & String Practice
 
 **Goal:** Build muscle memory with JavaScript's built-in Array and String APIs (`split`, `join`, `slice`, `splice`, `trim`, `replace`, `reduce`, `Map`, `Set`, `sort((a,b) => a - b)`) using classic LeetCode problems. Every problem pairs **JavaScript-specific array/string mechanics** with **Brute Force**, **Optimal Solution**, and **Interview Gotchas**.
 
-**Syntax Reference:** [JS DSA Revision Handbook](../../js%20dsa%20fundamentals/js-dsa-revision-handbook.md) · **Core JS Sheet:** [JavaScript Interview Master List (73 Questions)](../javascript-interview-questions.md)
+**Syntax Reference:** [JS DSA Revision Handbook](../../js%20dsa%20fundamentals/js-dsa-revision-handbook.md)
 
 ---
 
@@ -25,7 +25,7 @@
 
 ## 1. String Manipulation & Built-in Fluency
 
-### 1. 🔴 P0 [Q] [LeetCode 344: Reverse String](https://leetcode.com/problems/reverse-string/)
+### 74. 🔴 P0 [Q] [LeetCode 344: Reverse String](https://leetcode.com/problems/reverse-string/)
 
 **📜 Problem Statement & LeetCode Link**
 - **LeetCode Link:** [LeetCode 344: Reverse String](https://leetcode.com/problems/reverse-string/)
@@ -63,7 +63,7 @@ var reverseString = function(s) {
 
 ---
 
-### 2. 🔴 P0 [Q] [LeetCode 557: Reverse Words in a String III](https://leetcode.com/problems/reverse-words-in-a-string-iii/)
+### 75. 🔴 P0 [Q] [LeetCode 557: Reverse Words in a String III](https://leetcode.com/problems/reverse-words-in-a-string-iii/)
 
 **📜 Problem Statement & LeetCode Link**
 - **LeetCode Link:** [LeetCode 557: Reverse Words in a String III](https://leetcode.com/problems/reverse-words-in-a-string-iii/)
@@ -89,7 +89,7 @@ var reverseWords = function(s) {
 
 ---
 
-### 3. 🟠 P1 [Q] [LeetCode 151: Reverse Words in a String](https://leetcode.com/problems/reverse-words-in-a-string/)
+### 76. 🟠 P1 [Q] [LeetCode 151: Reverse Words in a String](https://leetcode.com/problems/reverse-words-in-a-string/)
 
 **📜 Problem Statement & LeetCode Link**
 - **LeetCode Link:** [LeetCode 151: Reverse Words in a String](https://leetcode.com/problems/reverse-words-in-a-string/)
@@ -125,7 +125,7 @@ var reverseWords = function(s) {
 
 ---
 
-### 4. 🔴 P0 [Q] [LeetCode 14: Longest Common Prefix](https://leetcode.com/problems/longest-common-prefix/)
+### 77. 🔴 P0 [Q] [LeetCode 14: Longest Common Prefix](https://leetcode.com/problems/longest-common-prefix/)
 
 **📜 Problem Statement & LeetCode Link**
 - **LeetCode Link:** [LeetCode 14: Longest Common Prefix](https://leetcode.com/problems/longest-common-prefix/)
@@ -157,7 +157,7 @@ var longestCommonPrefix = function(strs) {
 
 ---
 
-### 5. 🟠 P1 [Q] [LeetCode 58: Length of Last Word](https://leetcode.com/problems/length-of-last-word/)
+### 78. 🟠 P1 [Q] [LeetCode 58: Length of Last Word](https://leetcode.com/problems/length-of-last-word/)
 
 **📜 Problem Statement & LeetCode Link**
 - **LeetCode Link:** [LeetCode 58: Length of Last Word](https://leetcode.com/problems/length-of-last-word/)
@@ -198,7 +198,7 @@ var lengthOfLastWord = function(s) {
 
 ---
 
-### 6. 🟠 P1 [Q] [LeetCode 443: String Compression](https://leetcode.com/problems/string-compression/)
+### 79. 🟠 P1 [Q] [LeetCode 443: String Compression](https://leetcode.com/problems/string-compression/)
 
 **📜 Problem Statement & LeetCode Link**
 - **LeetCode Link:** [LeetCode 443: String Compression](https://leetcode.com/problems/string-compression/)
@@ -244,7 +244,7 @@ var compress = function(chars) {
 
 ## 2. Hash Maps, Sets & Frequency Counting
 
-### 7. 🔴 P0 [Q] [LeetCode 1: Two Sum](https://leetcode.com/problems/two-sum/)
+### 80. 🔴 P0 [Q] [LeetCode 1: Two Sum](https://leetcode.com/problems/two-sum/)
 
 **📜 Problem Statement & LeetCode Link**
 - **LeetCode Link:** [LeetCode 1: Two Sum](https://leetcode.com/problems/two-sum/)
@@ -290,7 +290,7 @@ var twoSum = function(nums, target) {
 
 ---
 
-### 8. 🔴 P0 [Q] [LeetCode 217: Contains Duplicate](https://leetcode.com/problems/contains-duplicate/)
+### 81. 🔴 P0 [Q] [LeetCode 217: Contains Duplicate](https://leetcode.com/problems/contains-duplicate/)
 
 **📜 Problem Statement & LeetCode Link**
 - **LeetCode Link:** [LeetCode 217: Contains Duplicate](https://leetcode.com/problems/contains-duplicate/)
@@ -322,7 +322,7 @@ var containsDuplicate = function(nums) {
 
 ---
 
-### 9. 🔴 P0 [Q] [LeetCode 242: Valid Anagram](https://leetcode.com/problems/valid-anagram/)
+### 82. 🔴 P0 [Q] [LeetCode 242: Valid Anagram](https://leetcode.com/problems/valid-anagram/)
 
 **📜 Problem Statement & LeetCode Link**
 - **LeetCode Link:** [LeetCode 242: Valid Anagram](https://leetcode.com/problems/valid-anagram/)
@@ -362,7 +362,7 @@ var isAnagram = function(s, t) {
 
 ---
 
-### 10. 🔴 P0 [Q] [LeetCode 49: Group Anagrams](https://leetcode.com/problems/group-anagrams/)
+### 83. 🔴 P0 [Q] [LeetCode 49: Group Anagrams](https://leetcode.com/problems/group-anagrams/)
 
 **📜 Problem Statement & LeetCode Link**
 - **LeetCode Link:** [LeetCode 49: Group Anagrams](https://leetcode.com/problems/group-anagrams/)
@@ -393,7 +393,7 @@ var groupAnagrams = function(strs) {
 
 ---
 
-### 11. 🔴 P0 [Q] [LeetCode 387: First Unique Character in a String](https://leetcode.com/problems/first-unique-character-in-a-string/)
+### 84. 🔴 P0 [Q] [LeetCode 387: First Unique Character in a String](https://leetcode.com/problems/first-unique-character-in-a-string/)
 
 **📜 Problem Statement & LeetCode Link**
 - **LeetCode Link:** [LeetCode 387: First Unique Character in a String](https://leetcode.com/problems/first-unique-character-in-a-string/)
@@ -434,7 +434,7 @@ var firstUniqChar = function(s) {
 
 ---
 
-### 12. 🟠 P1 [Q] [LeetCode 349: Intersection of Two Arrays](https://leetcode.com/problems/intersection-of-two-arrays/)
+### 85. 🟠 P1 [Q] [LeetCode 349: Intersection of Two Arrays](https://leetcode.com/problems/intersection-of-two-arrays/)
 
 **📜 Problem Statement & LeetCode Link**
 - **LeetCode Link:** [LeetCode 349: Intersection of Two Arrays](https://leetcode.com/problems/intersection-of-two-arrays/)
@@ -476,7 +476,7 @@ var intersection = function(nums1, nums2) {
 
 ## 3. Two Pointers & Array Manipulation
 
-### 13. 🔴 P0 [Q] [LeetCode 125: Valid Palindrome](https://leetcode.com/problems/valid-palindrome/)
+### 86. 🔴 P0 [Q] [LeetCode 125: Valid Palindrome](https://leetcode.com/problems/valid-palindrome/)
 
 **📜 Problem Statement & LeetCode Link**
 - **LeetCode Link:** [LeetCode 125: Valid Palindrome](https://leetcode.com/problems/valid-palindrome/)
@@ -524,7 +524,7 @@ var isPalindrome = function(s) {
 
 ---
 
-### 14. 🔴 P0 [Q] [LeetCode 26: Remove Duplicates from Sorted Array](https://leetcode.com/problems/remove-duplicates-from-sorted-array/)
+### 87. 🔴 P0 [Q] [LeetCode 26: Remove Duplicates from Sorted Array](https://leetcode.com/problems/remove-duplicates-from-sorted-array/)
 
 **📜 Problem Statement & LeetCode Link**
 - **LeetCode Link:** [LeetCode 26: Remove Duplicates from Sorted Array](https://leetcode.com/problems/remove-duplicates-from-sorted-array/)
@@ -556,7 +556,7 @@ var removeDuplicates = function(nums) {
 
 ---
 
-### 15. 🟠 P1 [Q] [LeetCode 283: Move Zeroes](https://leetcode.com/problems/move-zeroes/)
+### 88. 🟠 P1 [Q] [LeetCode 283: Move Zeroes](https://leetcode.com/problems/move-zeroes/)
 
 **📜 Problem Statement & LeetCode Link**
 - **LeetCode Link:** [LeetCode 283: Move Zeroes](https://leetcode.com/problems/move-zeroes/)
@@ -588,7 +588,7 @@ var moveZeroes = function(nums) {
 
 ---
 
-### 16. 🟠 P1 [Q] [LeetCode 88: Merge Sorted Array](https://leetcode.com/problems/merge-sorted-array/)
+### 89. 🟠 P1 [Q] [LeetCode 88: Merge Sorted Array](https://leetcode.com/problems/merge-sorted-array/)
 
 **📜 Problem Statement & LeetCode Link**
 - **LeetCode Link:** [LeetCode 88: Merge Sorted Array](https://leetcode.com/problems/merge-sorted-array/)
@@ -630,7 +630,7 @@ var merge = function(nums1, m, nums2, n) {
 
 ---
 
-### 17. 🟠 P1 [Q] [LeetCode 189: Rotate Array](https://leetcode.com/problems/rotate-array/)
+### 90. 🟠 P1 [Q] [LeetCode 189: Rotate Array](https://leetcode.com/problems/rotate-array/)
 
 **📜 Problem Statement & LeetCode Link**
 - **LeetCode Link:** [LeetCode 189: Rotate Array](https://leetcode.com/problems/rotate-array/)
@@ -677,7 +677,7 @@ var rotate = function(nums, k) {
 
 ---
 
-### 18. 🔴 P0 [Q] [LeetCode 268: Missing Number](https://leetcode.com/problems/missing-number/)
+### 91. 🔴 P0 [Q] [LeetCode 268: Missing Number](https://leetcode.com/problems/missing-number/)
 
 **📜 Problem Statement & LeetCode Link**
 - **LeetCode Link:** [LeetCode 268: Missing Number](https://leetcode.com/problems/missing-number/)
@@ -704,7 +704,7 @@ var missingNumber = function(nums) {
 
 ## 4. Sliding Window, Subarrays & Bracket Parsing
 
-### 19. 🔴 P0 [Q] [LeetCode 121: Best Time to Buy and Sell Stock](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/)
+### 92. 🔴 P0 [Q] [LeetCode 121: Best Time to Buy and Sell Stock](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/)
 
 **📜 Problem Statement & LeetCode Link**
 - **LeetCode Link:** [LeetCode 121: Best Time to Buy and Sell Stock](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/)
@@ -738,7 +738,7 @@ var maxProfit = function(prices) {
 
 ---
 
-### 20. 🔴 P0 [Q] [LeetCode 53: Maximum Subarray](https://leetcode.com/problems/maximum-subarray/)
+### 93. 🔴 P0 [Q] [LeetCode 53: Maximum Subarray](https://leetcode.com/problems/maximum-subarray/)
 
 **📜 Problem Statement & LeetCode Link**
 - **LeetCode Link:** [LeetCode 53: Maximum Subarray](https://leetcode.com/problems/maximum-subarray/)
@@ -769,7 +769,7 @@ var maxSubArray = function(nums) {
 
 ---
 
-### 21. 🔴 P0 [Q] [LeetCode 3: Longest Substring Without Repeating Characters](https://leetcode.com/problems/longest-substring-without-repeating-characters/)
+### 94. 🔴 P0 [Q] [LeetCode 3: Longest Substring Without Repeating Characters](https://leetcode.com/problems/longest-substring-without-repeating-characters/)
 
 **📜 Problem Statement & LeetCode Link**
 - **LeetCode Link:** [LeetCode 3: Longest Substring Without Repeating Characters](https://leetcode.com/problems/longest-substring-without-repeating-characters/)
@@ -805,7 +805,7 @@ var lengthOfLongestSubstring = function(s) {
 
 ---
 
-### 22. 🟠 P1 [Q] [LeetCode 20: Valid Parentheses](https://leetcode.com/problems/valid-parentheses/)
+### 95. 🟠 P1 [Q] [LeetCode 20: Valid Parentheses](https://leetcode.com/problems/valid-parentheses/)
 
 **📜 Problem Statement & LeetCode Link**
 - **LeetCode Link:** [LeetCode 20: Valid Parentheses](https://leetcode.com/problems/valid-parentheses/)
@@ -837,3 +837,9 @@ var isValid = function(s) {
 
 **⚠️ Edge Cases & Interview Gotchas**
 - **Empty Pop (`"]"`):** `[].pop()` safely returns `undefined`, which does not equal `'['`, immediately returning `false`.
+
+---
+
+---
+
+[⬅️ Previous: 09 · Practical JS Modules](09-practical-js-modules-and-web-coding.md) &nbsp;|&nbsp; [📋 Index](../javascript-interview-answers.md) &nbsp;|&nbsp; ⏭️ (end)

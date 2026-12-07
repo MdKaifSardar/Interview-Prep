@@ -1,4 +1,4 @@
-# JavaScript Technical Interview Master List (73 Questions)
+# JavaScript Technical Interview Master List (95 Questions)
 
 **Track:** Fresher → 0–1 YOE → Junior Full Stack / Backend / Frontend / Startup
 
@@ -131,20 +131,43 @@
 72. 🟠 P1 [Q] Implement `curry(fn)` (supporting partial application across multiple calls) and `Function.prototype.myBind()`.
 73. 🔴 P0 [Q] Build a stale-request-safe search fetcher using `AbortController` and a `localStorage`/memory TTL wrapper (`createTtlStorage()`).
 
+## Array & String Practice
+
+74. 🔴 P0 [Q] [LeetCode 344: Reverse String](https://leetcode.com/problems/reverse-string/) — Reverse a character array in-place with $O(1)$ extra memory.
+75. 🔴 P0 [Q] [LeetCode 557: Reverse Words in a String III](https://leetcode.com/problems/reverse-words-in-a-string-iii/) — Reverse characters of each word in a sentence while preserving whitespace order.
+76. 🟠 P1 [Q] [LeetCode 151: Reverse Words in a String](https://leetcode.com/problems/reverse-words-in-a-string/) — Normalize multiple spaces and reverse word order cleanly using `trim()` + regex `split()`.
+77. 🔴 P0 [Q] [LeetCode 14: Longest Common Prefix](https://leetcode.com/problems/longest-common-prefix/) — Find the longest common prefix string across an array of strings.
+78. 🟠 P1 [Q] [LeetCode 58: Length of Last Word](https://leetcode.com/problems/length-of-last-word/) — Return the length of the final non-space word without allocating extra split arrays.
+79. 🟠 P1 [Q] [LeetCode 443: String Compression](https://leetcode.com/problems/string-compression/) — Compress consecutive repeating characters in-place and return the new array length.
+80. 🔴 P0 [Q] [LeetCode 1: Two Sum](https://leetcode.com/problems/two-sum/) — Find indices of two numbers adding up to target in $O(n)$ time using a `Map`.
+81. 🔴 P0 [Q] [LeetCode 217: Contains Duplicate](https://leetcode.com/problems/contains-duplicate/) — Detect duplicates in $O(n)$ time using a `Set`.
+82. 🔴 P0 [Q] [LeetCode 242: Valid Anagram](https://leetcode.com/problems/valid-anagram/) — Check character frequency equality using `Map` / fixed frequency array.
+83. 🔴 P0 [Q] [LeetCode 49: Group Anagrams](https://leetcode.com/problems/group-anagrams/) — Group anagrams using canonical sorted or frequency keys in a `Map`.
+84. 🔴 P0 [Q] [LeetCode 387: First Unique Character in a String](https://leetcode.com/problems/first-unique-character-in-a-string/) — Find the index of the first non-repeating character via two-pass frequency counting.
+85. 🟠 P1 [Q] [LeetCode 349: Intersection of Two Arrays](https://leetcode.com/problems/intersection-of-two-arrays/) — Compute unique array intersection in $O(n + m)$ time using `Set`.
+86. 🔴 P0 [Q] [LeetCode 125: Valid Palindrome](https://leetcode.com/problems/valid-palindrome/) — Verify alphanumeric palindrome symmetry ignoring case with two pointers.
+87. 🔴 P0 [Q] [LeetCode 26: Remove Duplicates from Sorted Array](https://leetcode.com/problems/remove-duplicates-from-sorted-array/) — Deduplicate a sorted array in-place using slow/fast write pointers.
+88. 🟠 P1 [Q] [LeetCode 283: Move Zeroes](https://leetcode.com/problems/move-zeroes/) — Shift all zeroes to the end in-place while preserving non-zero relative order.
+89. 🟠 P1 [Q] [LeetCode 88: Merge Sorted Array](https://leetcode.com/problems/merge-sorted-array/) — Merge two sorted arrays in-place from back to front without overwriting elements.
+90. 🟠 P1 [Q] [LeetCode 189: Rotate Array](https://leetcode.com/problems/rotate-array/) — Rotate an array right by $k$ steps in-place via the three-reverse trick.
+91. 🔴 P0 [Q] [LeetCode 268: Missing Number](https://leetcode.com/problems/missing-number/) — Find the single missing integer in $[0, n]$ in $O(1)$ space via math sum or XOR.
+92. 🔴 P0 [Q] [LeetCode 121: Best Time to Buy and Sell Stock](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/) — Track running minimum buy price to compute maximum single-transaction profit.
+93. 🔴 P0 [Q] [LeetCode 53: Maximum Subarray](https://leetcode.com/problems/maximum-subarray/) — Find the maximum contiguous subarray sum in $O(n)$ time using Kadane's algorithm.
+94. 🔴 P0 [Q] [LeetCode 3: Longest Substring Without Repeating Characters](https://leetcode.com/problems/longest-substring-without-repeating-characters/) — Maintain a sliding window with last-seen character indices in a `Map`.
+95. 🟠 P1 [Q] [LeetCode 20: Valid Parentheses](https://leetcode.com/problems/valid-parentheses/) — Validate nested bracket matching in $O(n)$ time using a stack (`push`/`pop`).
+
 ---
 
-## Companion Sheets
+## Related Guides
 
-- **JS Array & String Fluency (22 LeetCode Drills):** [js-array-string-practice.md](answers/js-array-string-practice.md)
 - **TypeScript Master List (50 Questions):** [TypeScript Full-Stack & GenAI Technical Master List](../typescript/typescript-interview-questions.md)
 
 ---
 
 ## Revision Modes
 
-- **Core Interview Fast-Sweep:** all 🔴 P0 questions (Essential concepts, How JavaScript Works, Event Loop, Closures, `this`, Promises, Polyfills, Practical JS Modules)
+- **Core Interview Fast-Sweep:** all 🔴 P0 questions (Essential concepts, How JavaScript Works, Event Loop, Closures, `this`, Promises, Polyfills, Practical JS Modules, Array & String Drills)
 - **Full Coverage:** 🔴 P0 + 🟠 P1
-- **Machine Coding / Output Round:** Focus on Output & Debugging (#52–#58), Polyfills (#59–#65), and Practical JS Modules (#66–#73)
-- **JS Array & String Practice:** Switch to [JS Array & String Practice Sheet (22 Drills)](answers/js-array-string-practice.md)
+- **Machine Coding / Output Round:** Focus on Output & Debugging (#52–#58), Polyfills (#59–#65), Practical JS Modules (#66–#73), and Array & String Practice (#74–#95)
 - **TypeScript Round:** Switch to [TypeScript Master List](../typescript/typescript-interview-questions.md)
 
