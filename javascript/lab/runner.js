@@ -1,0 +1,148 @@
+const fs = require('fs');
+const path = require('path');
+const { spawnSync } = require('child_process');
+
+const EXERCISES_DIR = path.join(__dirname, 'exercises');
+
+function getSections() {
+  if (!fs.existsSync(EXERCISES_DIR)) return [];
+  const entries = fs.readdirSync(EXERCISES_DIR)
+    .filter(name => fs.statSync(path.join(EXERCISES_DIR, name)).isDirectory())
+    .sort();
+
+  const sections = [];
+  for (const entry of entries) {
+    const entryPath = path.join(EXERCISES_DIR, entry);
+    const drills = fs.readdirSync(entryPath)
+      .filter(name => {
+        const fullPath = path.join(entryPath, name);
+        return fs.statSync(fullPath).isDirectory() && fs.existsSync(path.join(fullPath, 'test.js'));
+      })
+      .sort()
+      .map(name => {
+        const match = name.match(/^(\d+)_/);
+        return {
+          name,
+          num: match ? parseInt(match[1], 10) : null,
+          section: entry,
+          relPath: `${entry}/${name}`,
+          testPath: path.join('exercises', entry, name, 'test.js'),
+        };
+      });
+
+    if (drills.length > 0) {
+      const match = entry.match(/^(\d+)_/);
+      sections.push({
+        name: entry,
+        num: match ? parseInt(match[1], 10) : null,
+        drills,
+      });
+    }
+  }
+  return sections;
+}
+
+function printHelp(sections) {
+  console.log('\n======================================================');
+  console.log('     JAVASCRIPT TECHNICAL INTERVIEW DRILLS RUNNER     ');
+  console.log('======================================================');
+  console.log('Usage:');
+  console.log('  node runner.js <drill-number-or-name>              Run tests for starter.js');
+  console.log('  node runner.js <drill-number-or-name> --solution   Run tests for solution.js');
+  console.log('  node runner.js section <1|2|3|name> [--solution]   Run all drills in a section');
+  console.log('  node runner.js all [--solution]                    Run tests for all drills');
+  console.log('  node runner.js list                                List all sections & drills\n');
+  console.log('Flags:');
+  console.log('  --solution, -s    Validate solution.js instead of starter.js\n');
+  console.log('Available Sections & Drills:');
+  for (const sec of sections) {
+    console.log(`\n  [${sec.name}] (${sec.drills.length} drills)`);
+    for (const d of sec.drills) {
+      const tag = d.num !== null ? String(d.num).padStart(2, '0') : '--';
+      console.log(`    [${tag}] ${d.name}`);
+    }
+  }
+  console.log('\n======================================================\n');
+}
+
+function runTestFiles(testPaths, testEnv) {
+  const res = spawnSync('node', ['--test', '--test-reporter=spec', ...testPaths], {
+    stdio: 'inherit',
+    cwd: __dirname,
+    env: testEnv,
+  });
+  return res.status ?? 1;
+}
+
+function findSection(sections, query) {
+  const q = query.toLowerCase().replace(/^s(\d+)$/, '$1');
+  const numeric = /^\d+$/.test(q) ? parseInt(q, 10) : null;
+  if (numeric !== null) {
+    return sections.find(s => s.num === numeric) || sections[numeric - 1] || null;
+  }
+  return sections.find(s => s.name.toLowerCase().includes(q)) || null;
+}
+
+const args = process.argv.slice(2);
+const sections = getSections();
+const allDrills = sections.flatMap(s => s.drills);
+
+const isSolution = args.includes('--solution') || args.includes('-s');
+const cleanArgs = args.filter(a => a !== '--solution' && a !== '-s');
+
+if (cleanArgs.length === 0 || cleanArgs[0] === 'list' || cleanArgs[0] === '--help' || cleanArgs[0] === '-h') {
+  printHelp(sections);
+  process.exit(0);
+}
+
+const target = cleanArgs[0].toLowerCase();
+const targetMode = isSolution ? 'solution.js' : 'starter.js';
+const testEnv = { ...process.env };
+if (isSolution) {
+  testEnv.TEST_SOLUTION = '1';
+}
+
+if (target === 'all') {
+  console.log(`\n🚀 Running validation across ALL ${allDrills.length} JS drills [Target: ${targetMode}]...\n`);
+  process.exit(runTestFiles(allDrills.map(d => d.testPath), testEnv));
+}
+
+if (target === 'section' || target === 'sec') {
+  const secQuery = cleanArgs[1];
+  if (!secQuery) {
+    console.error('\n❌ Specify a section number or name (e.g. "node runner.js section 2" or "node runner.js section polyfills").\n');
+    process.exit(1);
+  }
+  const sec = findSection(sections, secQuery);
+  if (!sec) {
+    console.error(`\n❌ No section matched "${secQuery}". Run "node runner.js list" to see options.\n`);
+    process.exit(1);
+  }
+  console.log(`\n📂 Running Section: ${sec.name} (${sec.drills.length} drills) [Target: ${targetMode}]...\n`);
+  process.exit(runTestFiles(sec.drills.map(d => d.testPath), testEnv));
+}
+
+let matched = null;
+const isNumeric = /^\d+$/.test(target);
+if (isNumeric) {
+  const num = parseInt(target, 10);
+  matched = allDrills.find(d => d.num === num) || allDrills[num - 1] || null;
+} else {
+  matched = allDrills.find(d => d.name.toLowerCase().includes(target) || d.relPath.toLowerCase().includes(target));
+}
+
+if (!matched && !isNumeric) {
+  const sec = findSection(sections, target);
+  if (sec) {
+    console.log(`\n📂 Running Section: ${sec.name} (${sec.drills.length} drills) [Target: ${targetMode}]...\n`);
+    process.exit(runTestFiles(sec.drills.map(d => d.testPath), testEnv));
+  }
+}
+
+if (!matched) {
+  console.error(`\n❌ No drill or section matched "${target}". Run "node runner.js list" to see options.\n`);
+  process.exit(1);
+}
+
+console.log(`\n🧪 Testing Drill: ${matched.relPath} [Target: ${targetMode}]...\n`);
+process.exit(runTestFiles([matched.testPath], testEnv));

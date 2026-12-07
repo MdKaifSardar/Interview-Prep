@@ -1,0 +1,13 @@
+{
+  "name": "javascript-interview-lab",
+  "version": "1.0.0",
+  "description": "Zero-dependency hands-on JavaScript interview coding, debugging & polyfill lab",
+  "main": "runner.js",
+  "scripts": {
+    "test": "node runner.js all",
+    "test:solution": "node runner.js all --solution",
+    "lab": "node runner.js"
+  },
+  "keywords": ["javascript", "interview-prep", "polyfills", "coding-drills"],
+  "license": "ISC"
+}
