@@ -1,0 +1,3 @@
+-- Write both CREATE INDEX statements below:
+-- 1. Partial index for active non-deleted jobs
+-- 2. Expression index for LOWER(email)

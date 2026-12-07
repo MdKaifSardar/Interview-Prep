@@ -17,18 +17,27 @@ function getDrills() {
 
 function printHelp(drills) {
   console.log('\n======================================================');
-  console.log('       SQL TECHNICAL INTERVIEW DRILLS RUNNER          ');
+  console.log('    SQL OPTIMIZATION & ENGINE INTERNALS LAB RUNNER    ');
   console.log('======================================================');
   console.log('Usage:');
-  console.log('  node runner.js <drill-number-or-name>         Run tests for a single drill');
-  console.log('  node runner.js <drill-number-or-name> --run   Execute query & view ASCII output table');
-  console.log('  node runner.js all                            Run tests for all drills');
-  console.log('  node runner.js list                           List all available drills\n');
+  console.log('  node runner.js <drill-number-or-name>             Grade starter.sql');
+  console.log('  node runner.js <drill-number-or-name> --run       Execute & show EXPLAIN QUERY PLAN');
+  console.log('  node runner.js <drill-number-or-name> --solution  Run reference solution & show plan');
+  console.log('  node runner.js all                                Grade all starter.sql drills');
+  console.log('  node runner.js test-solutions                     Verify all reference solutions');
+  console.log('  node runner.js list                               List all available drills\n');
   console.log('Available Drills:');
   drills.forEach((drill, idx) => {
     console.log(`  [${String(idx + 1).padStart(2, '0')}] ${drill}`);
   });
   console.log('======================================================\n');
+}
+
+function splitSqlStatements(sql) {
+  return sql
+    .split(';')
+    .map(s => s.trim())
+    .filter(Boolean);
 }
 
 const args = process.argv.slice(2);
@@ -43,26 +52,19 @@ const target = args[0].toLowerCase();
 const isRunOnly = args.includes('--run');
 const isSolution = args.includes('--solution');
 
-if (target === 'all') {
-  console.log('\n🚀 Running validation across ALL SQL drills...\n');
-  const res = spawnSync('node', ['--test', 'exercises/**/test.js'], {
-    stdio: 'inherit',
-    cwd: __dirname
-  });
-  process.exit(res.status || 0);
-}
-
-if (target === 'test-solutions') {
-  console.log('\n🚀 Running validation against REFERENCE SOLUTIONS across ALL drills...\n');
-  const res = spawnSync('node', ['--test', 'exercises/**/test.js'], {
+if (target === 'all' || target === 'test-solutions') {
+  const solMode = target === 'test-solutions';
+  console.log(`\n🚀 Running validation across ALL ${drills.length} SQL drills [${solMode ? 'Reference Solutions' : 'starter.sql'}]...\n`);
+  const testFiles = drills.map(d => path.join('exercises', d, 'test.js'));
+  const env = solMode ? { ...process.env, TEST_SOLUTION: '1' } : process.env;
+  const res = spawnSync('node', ['--test', '--test-reporter=spec', ...testFiles], {
     stdio: 'inherit',
     cwd: __dirname,
-    env: { ...process.env, TEST_SOLUTION: '1' }
+    env
   });
-  process.exit(res.status || 0);
+  process.exit(res.status ?? 1);
 }
 
-// Find matching drill by index or partial string match
 let matched = null;
 const numeric = parseInt(target, 10);
 if (!isNaN(numeric) && numeric >= 1 && numeric <= drills.length) {
@@ -79,35 +81,49 @@ if (!matched) {
 const drillDir = path.join(EXERCISES_DIR, matched);
 
 if (isRunOnly || isSolution) {
-  const queryFileName = isSolution ? 'solution.sql' : 'starter.sql';
-  console.log(`\n📊 Executing SQL query from: exercises/${matched}/${queryFileName}\n`);
-  
-  const schemaPath = path.join(drillDir, 'schema.sql');
-  const queryPath = path.join(drillDir, queryFileName);
+  const sqlFileName = isSolution ? 'solution.sql' : 'starter.sql';
+  console.log(`\n📊 Inspecting SQL from: exercises/${matched}/${sqlFileName}\n`);
 
-  if (!fs.existsSync(queryPath)) {
-    console.error(`❌ Query file not found: ${queryPath}`);
+  const schemaPath = path.join(drillDir, 'schema.sql');
+  const userSqlPath = path.join(drillDir, sqlFileName);
+  const queryPath = path.join(drillDir, 'query.sql');
+
+  if (!fs.existsSync(userSqlPath)) {
+    console.error(`❌ File not found: ${userSqlPath}`);
     process.exit(1);
   }
 
   const schemaSql = fs.readFileSync(schemaPath, 'utf8');
-  const rawQuery = fs.readFileSync(queryPath, 'utf8');
-  const cleanQuery = rawQuery.replace(/--.*$/gm, '').trim();
+  const rawUserSql = fs.readFileSync(userSqlPath, 'utf8').replace(/--.*$/gm, '').trim();
 
-  if (!cleanQuery) {
-    console.log(`⚠️  ${queryFileName} is empty! Please write your SELECT query in that file.\n`);
+  if (!rawUserSql) {
+    console.log(`⚠️  ${sqlFileName} is empty! Write your SQL in that file first.\n`);
     process.exit(0);
   }
 
   try {
     const db = new DatabaseSync(':memory:');
     db.exec(schemaSql);
-    const rows = db.prepare(cleanQuery).all();
-    console.log(`✅ Query returned ${rows.length} row(s):\n`);
-    if (rows.length > 0) {
-      console.table(rows);
+
+    if (fs.existsSync(queryPath)) {
+      db.exec(rawUserSql);
+      const queries = splitSqlStatements(fs.readFileSync(queryPath, 'utf8').replace(/--.*$/gm, ''));
+      queries.forEach((q, idx) => {
+        console.log(`🔎 EXPLAIN QUERY PLAN (Query ${idx + 1}):`);
+        console.table(db.prepare(`EXPLAIN QUERY PLAN ${q}`).all().map(r => ({ detail: r.detail })));
+        const rows = db.prepare(q).all();
+        console.log(`✅ Returned ${rows.length} row(s):\n`);
+        if (rows.length > 0) console.table(rows.slice(0, 10));
+      });
+    } else if (/^\s*select\b/i.test(rawUserSql)) {
+      console.log('🔎 EXPLAIN QUERY PLAN:');
+      console.table(db.prepare(`EXPLAIN QUERY PLAN ${rawUserSql}`).all().map(r => ({ detail: r.detail })));
+      const rows = db.prepare(rawUserSql).all();
+      console.log(`✅ Query returned ${rows.length} row(s):\n`);
+      if (rows.length > 0) console.table(rows.slice(0, 10));
     } else {
-      console.log('(Empty result set)');
+      db.exec(rawUserSql);
+      console.log('✅ DDL / DML statements executed cleanly.\n');
     }
   } catch (err) {
     console.error(`❌ SQL Execution Error: ${err.message}\n`);
@@ -118,9 +134,9 @@ if (isRunOnly || isSolution) {
 
 console.log(`\n🧪 Testing SQL Drill: ${matched}...\n`);
 const testPath = path.join('exercises', matched, 'test.js');
-const res = spawnSync('node', ['--test', testPath], {
+const res = spawnSync('node', ['--test', '--test-reporter=spec', testPath], {
   stdio: 'inherit',
   cwd: __dirname,
   env: process.env
 });
-process.exit(res.status || 0);
+process.exit(res.status ?? 1);

@@ -1,58 +1,33 @@
-# SQL Technical Interview Lab & Local Practice Engine
+# SQL Optimization & Database Engine Lab
 
-An ultra-fast, local in-memory SQL coding practice lab built on Node.js v22's native `node:sqlite` engine. Designed specifically to practice the critical SQL interview patterns that **either have no direct LeetCode problem or are paywalled behind LeetCode Premium ($35/mo)**.
+An ultra-fast, zero-config local SQL practice lab built on Node.js (`node:sqlite`). Designed strictly for **indexing, `EXPLAIN QUERY PLAN` tuning, SARGability, keyset pagination, constraints, upserts, and triggers** — the database engineering skills **LeetCode cannot test**.
 
----
-
-## ⚡ Key Highlights
-- **Zero Configuration:** No PostgreSQL server, no MySQL daemon, no Docker, and no `npm install` needed.
-- **In-Memory Speed:** Spins up a fresh, isolated database in RAM and runs your query in under **5 milliseconds**.
-- **Instant Visual Feedback:** Inspect ASCII tables of your query output or run automated tests with edge-case assertion grading.
+*(For standard `SELECT` / `JOIN` / Window Function / CTE query drills, use the LeetCode blueprints in [sql-interview-questions.md](../sql-interview-questions.md).)*
 
 ---
 
-## 📋 The 5 Essential Drills
+## ⚡ Quick Start
 
-| Drill # | Question | Pattern | Why It's in the Local Lab |
-| :---: | :---: | :--- | :--- |
-| **01** | **Q10** | **Department Summary Multi-Aggregates** | **Missing on LeetCode:** Tests multi-metric aggregation (`AVG`, `MIN`, `MAX`, `COUNT(*)`) with rounding and empty group retention. |
-| **02** | **Q20** | **Recursive CTE Org-Tree Traversal** | **Paywalled:** [LC 1270](https://leetcode.com/problems/all-people-report-to-the-given-manager/) requires LeetCode Premium. |
-| **03** | **Q26** | **Partitioned Running Cumulative Sum** | **Paywalled:** [LC 534](https://leetcode.com/problems/game-play-analysis-iii/) requires LeetCode Premium. |
-| **04** | **Q30** | **Gaps and Islands (Login Streaks)** | **Paywalled:** [LC 1285](https://leetcode.com/problems/find-the-start-and-end-number-of-continuous-ranges/) & [LC 1454](https://leetcode.com/problems/active-users/) require LeetCode Premium. |
-| **05** | **Q35** | **12-Month Financial Pivot** | **Real-World Drill:** Full annual calendar pivot using conditional aggregation. |
+```bash
+cd "e:\CSE\interview prep\sql\lab"
+
+node runner.js list            # List all 6 drills
+node runner.js 1 --run         # Execute starter.sql & inspect EXPLAIN QUERY PLAN
+node runner.js 1               # Grade starter.sql assertions
+node runner.js test-solutions  # Verify all reference solutions pass
+```
 
 ---
 
-## 🚀 How to Practice
+## 📋 Lab Catalog (6 Optimization & Engine Drills)
 
-### 1. List All Available Drills
-```bash
-cd "sql/lab"
-node runner.js list
-```
+### 1. SQL Indexing, Optimization & Engine Mechanics (6 Drills)
 
-### 2. View Problem Requirements
-Each drill has its own dedicated folder under `exercises/` with a `README.md` explaining the problem statement, table schemas, and expected output.
-
-### 3. Write Your Query
-Open `exercises/<drill_name>/starter.sql` in VS Code and write your `SELECT` query.
-
-### 4. Execute & Inspect Visual Output (`--run`)
-Run your query against the test database and print a formatted ASCII table:
-```bash
-node runner.js 1 --run
-# or by name:
-node runner.js dept --run
-```
-
-### 5. Run Automated Tests
-Grade your query against test assertions (handling edge cases like NULLs, empty departments, and streak gaps):
-```bash
-node runner.js 1
-```
-
-### 6. Run All Tests
-```bash
-node runner.js all
-```
-*(Tip: Run `node runner.js test-solutions` to verify all reference solutions)*
+| # | Folder | Target Questions | Skills Tested |
+| :-: | :--- | :--- | :--- |
+| **01** | [`01_composite_index_prefix`](./exercises/01_composite_index_prefix/) | Q39 | Composite index design & Leftmost Prefix Rule eliminating `SCAN` + `TEMP B-TREE` |
+| **02** | [`02_sargable_query_rewrite`](./exercises/02_sargable_query_rewrite/) | Q38 | SARGable predicate rewrites turning full scans into index seeks |
+| **03** | [`03_covering_index_only_scan`](./exercises/03_covering_index_only_scan/) | DBMS Q27 | Covering index design achieving `USING COVERING INDEX` (index-only scan) |
+| **04** | [`04_partial_and_expression_index`](./exercises/04_partial_and_expression_index/) | PG Q9 | Partial index (`WHERE deleted_at IS NULL`) and `LOWER(email)` expression index |
+| **05** | [`05_keyset_pagination_seek`](./exercises/05_keyset_pagination_seek/) | Q40 | Tie-safe keyset cursor pagination `(created_at, id)` via index seek |
+| **06** | [`06_constraints_upsert_triggers`](./exercises/06_constraints_upsert_triggers/) | PG Q13, DBMS Q53 | `CHECK` constraints, atomic `ON CONFLICT DO UPDATE` upsert & `AFTER UPDATE` triggers |

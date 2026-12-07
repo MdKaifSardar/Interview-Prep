@@ -1,0 +1,1 @@
+-- Write your covering CREATE INDEX statement below:
