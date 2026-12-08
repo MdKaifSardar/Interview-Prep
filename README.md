@@ -8,7 +8,7 @@ Curated, high-yield interview preparation modules for Software Engineering, Full
 
 | Topic | Questions Sheet | Answers Master Key | Hands-On Lab | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **🟨 JavaScript** | [Questions](file:///e:/CSE/interview%20prep/javascript/javascript-interview-questions.md) | [Master Answer Key](file:///e:/CSE/interview%20prep/javascript/javascript-interview-answers.md) | — | ✅ Complete (95 Qs) |
+| **🟨 JavaScript** | [Questions](file:///e:/CSE/interview%20prep/javascript/javascript-interview-questions.md) | [Master Answer Key](file:///e:/CSE/interview%20prep/javascript/javascript-interview-answers.md) | [🧪 JS Lab (19 Drills)](file:///e:/CSE/interview%20prep/javascript/lab/README.md) | ✅ Complete (95 Qs) |
 | **🟡 JS Fundamentals for DSA** | — | — | [📖 Syntax Handbook](file:///e:/CSE/interview%20prep/js%20dsa%20fundamentals/js-dsa-revision-handbook.md) | ✅ Complete Reference |
 | **🟢 Node.js & Express.js** | [Questions](file:///e:/CSE/interview%20prep/nodejs/nodejs-interview-questions.md) | [Master Answer Key](file:///e:/CSE/interview%20prep/nodejs/nodejs-interview-answers.md) | [🧪 Node Lab (31 Drills)](file:///e:/CSE/interview%20prep/nodejs/lab/README.md) | ✅ Complete (66 Qs) |
 | **🍃 MongoDB** | [Questions](file:///e:/CSE/interview%20prep/mongodb/mongodb-interview-questions.md) | [Master Answer Key](file:///e:/CSE/interview%20prep/mongodb/mongodb-interview-answers.md) | — | ✅ Complete (100 Qs) |

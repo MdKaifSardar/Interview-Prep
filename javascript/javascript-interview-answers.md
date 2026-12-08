@@ -43,5 +43,6 @@ Answers are split into one page per topic & pattern group so they load fast and 
 - **Core Interview Fast-Sweep:** all 🔴 P0 questions (Essential concepts, How JavaScript Works, Event Loop, Closures, `this`, Promises, Polyfills, Practical JS Modules)
 - **Full Coverage:** 🔴 P0 + 🟠 P1
 - **Machine Coding / Output Round:** Focus on [07 · Output & Debugging Questions](answers/07-output-and-debugging-questions.md), [08 · Polyfills & Utilities](answers/08-coding-challenges-and-polyfills.md), and [09 · Practical JS Modules](answers/09-practical-js-modules-and-web-coding.md)
+- **Hands-On Interactive Drills:** Practice all 19 non-LeetCode coding drills locally in [Local JS Lab](lab/README.md)
 - **Array & String Coding Drills:** Focus on [10 · Array & String Practice](answers/10-array-and-string-practice.md) (#74 – #95)
 - **TypeScript Round:** Switch to [TypeScript Master Answer Key](../typescript/typescript-interview-answers.md)
