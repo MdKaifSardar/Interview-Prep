@@ -18,3 +18,13 @@ Implement `createAbortableSearch(fetcher)` and `createTtlStorage(storage)` in `s
    - `set(key, value, ttlMs)`: persists JSON `{ value, expiresAt: Date.now() + ttlMs }`.
    - `get(key)`: returns stored value if present and not expired (`Date.now() < expiresAt`), otherwise calls `removeItem(key)` and returns `null`.
    - `remove(key)`: delegates to `storage.removeItem(key)`.
+
+## Visual Example
+```text
+search('slow') ──(starts fetch 1, signal1)
+search('fast') ──▶ aborts signal1 (p1 resolves undefined) ──▶ fetch 2 resolves 'res:fast'
+
+ttlStore.set('token', { user: 'kaif' }, 30)
+  t=10ms -> ttlStore.get('token') === { user: 'kaif' }
+  t=45ms -> ttlStore.get('token') === null  (expired & deleted from storage)
+```

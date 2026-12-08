@@ -9,3 +9,14 @@ Implement `memoize(fn, keyResolver)` in `starter.js`:
 - Supports multiple arguments (defaults to `JSON.stringify(args)` when no `keyResolver` is provided; calls `keyResolver(...args)` when provided).
 - Preserves `this` context (`fn.apply(this, args)`).
 - Exposes `.cache` on the returned wrapper for inspection/clearing if needed.
+
+## Visual Example
+```js
+const add = memoize((a, b) => a + b);
+add(0, 0); // computes 0 -> cache.set('[0,0]', 0)
+add(0, 0); // cache.has('[0,0]') === true -> returns 0 immediately (no recompute!)
+
+const byId = memoize((u) => u.name.toUpperCase(), (u) => u.id);
+byId({ id: 1, name: 'alice' });   // -> 'ALICE' (cached under key 1)
+byId({ id: 1, name: 'ignored' }); // -> 'ALICE' (cache hit on key 1)
+```

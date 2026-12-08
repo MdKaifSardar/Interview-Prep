@@ -1,6 +1,6 @@
 function flatten(arr, depth = Infinity) {
-  let result = new Array();
-  if (depth == 0) {
+  let result = [];
+  if (depth <= 0) {
     return arr;
   }
   for (let item of arr) {

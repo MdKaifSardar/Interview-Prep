@@ -1,5 +1,6 @@
 function groupBy(arr, keyOrFn) {
-  const getKey = typeof keyOrFn === 'function' ? keyOrFn : (item) => item[keyOrFn];
+  const getKey =
+    typeof keyOrFn === "function" ? keyOrFn : (item) => item[keyOrFn];
   return arr.reduce((acc, item) => {
     const k = String(getKey(item));
     if (!Object.prototype.hasOwnProperty.call(acc, k)) {

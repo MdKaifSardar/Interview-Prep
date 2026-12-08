@@ -8,3 +8,15 @@ Implement `buildTree(items)` in `starter.js`:
 - Runs in $O(n)$ using a lookup `Map`.
 - Clones items (adding `children: []`) so input objects are **not mutated**.
 - Attaches any node whose `parentId == null` (or whose `parentId` doesn't exist) to the top-level roots array, preserving order.
+
+## Visual Example
+```text
+Input:  [{ id: 1, parentId: null }, { id: 2, parentId: 1 }, { id: 3, parentId: 2 }]
+
+Output:
+  [{ id: 1, parentId: null, children: [
+       { id: 2, parentId: 1, children: [
+           { id: 3, parentId: 2, children: [] }
+       ]}
+  ]}]
+```

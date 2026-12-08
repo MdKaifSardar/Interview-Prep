@@ -11,3 +11,15 @@ Fix all three functions in `starter.js`:
 1. **`processSequentially(items, asyncWorker)`** — executes `asyncWorker(item)` one by one in order and returns the collected array of results (do not return early while `forEach` is still pending).
 2. **`collectSafeResults(tasks)`** — awaits all task functions concurrently and returns `{ fulfilled: [...], rejected: [...] }` without crashing on rejections.
 3. **`createLatestOnly(asyncFn)`** — wraps `asyncFn`; if multiple calls overlap, earlier slower calls do not overwrite later ones (`{ value, isStale }` or returns only latest / ignores stale — here return `{ call(arg) }` resolving to `undefined` if superseded by a newer call, or the value if still latest!).
+
+## Visual Example
+```js
+await processSequentially([30, 5, 10], worker); // runs 30ms, then 5ms, then 10ms -> [60, 10, 20]
+
+await collectSafeResults([() => 'a', () => Promise.reject(err), () => 'b']);
+// -> { fulfilled: ['a', 'b'], rejected: [err] }
+
+// Overlap race:
+// t=0ms: call('stale', 40ms) ──┐
+// t=0ms: call('fresh', 10ms) ──┴─▶ fast resolves 'fresh'; slow later resolves undefined
+```

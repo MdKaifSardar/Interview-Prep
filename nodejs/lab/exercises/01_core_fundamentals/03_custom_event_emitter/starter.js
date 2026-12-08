@@ -1,55 +1,68 @@
 // starter.js
 class MyEventEmitter {
   constructor() {
-    this._events = new Map();
+    this.events = new Map();
   }
 
   on(event, listener) {
-    // TODO
-    if(!listener.type === 'function'){
-      throw new TypeError ('listener must be a function');
+    if (typeof listener !== "function") {
+      throw new TypeError("listener must be a function");
     }
-
-    if(!this._events.has(event)){
-      this._events.set(event, []);
+    if (this.events.has(event)) {
+      let listeners = this.events.get(event);
+      listeners.push(listener);
+    } else {
+      this.events.set(event, [listener]);
     }
-    this._events.get(event).push(listener);
+    return this;
   }
 
   emit(event, ...args) {
-    const listeners = this._events.get(event);
-    if (!listeners || listeners.length === 0) return false;
-    if(listeners.length === 0){
-      this._events.set(event, []);
+    let listeners = this.events.get(event);
+    if (!listeners || listeners.length == 0) {
+      return false;
+    } else {
+      [...listeners].forEach((fn) => fn.apply(this, args));
+      return true;
     }
-    this._events.get(event).forEach((fn) => fn(...args));
-    return true;
   }
 
   once(event, listener) {
-    if (typeof listener !== 'function') throw new TypeError('Listener must be a function');
+    if (typeof listener !== "function") {
+      throw new TypeError("listener is not a function");
+    }
     const wrapper = (...args) => {
       this.off(event, wrapper);
       listener(...args);
     };
     wrapper._original = listener;
+
     return this.on(event, wrapper);
   }
 
   off(event, listener) {
-     const listeners = this._events.get(event);
-    if (!listeners) return this;
-    const index = listeners.findIndex((fn) => fn === listener || fn._original === listener);
-    if (index !== -1) {
+    let listeners = this.events.get(event);
+    if (!listeners || listeners.length == 0) {
+      this.events.delete(event);
+      return "no listeners found";
+    } else {
+      let index = listeners.findIndex(
+        (fn) => fn == listener || fn._original == listener,
+      );
       listeners.splice(index, 1);
-      if (listeners.length === 0) this._events.delete(event);
+      return this;
     }
-    return this;
   }
 
   listenerCount(event) {
-    const listeners = this._events.get(event);
-    return listeners ? listeners.length : 0;
+    if (!this.events.has(event)) {
+      throw new TypeError("event does not exist");
+    }
+    let listeners = this.events.get(event);
+    if (!listeners) {
+      throw new TypeError("no listeners found");
+    }
+    return listeners.length;
   }
 }
 

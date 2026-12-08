@@ -8,3 +8,9 @@ Implement `throttle(fn, limit)` in `starter.js`:
 - Invokes `fn` immediately on the first call, then ignores or trails subsequent calls until `limit` ms have passed.
 - Preserves `this` context and forwards arguments.
 - Supports a trailing invocation with the latest args if calls happened during cooldown (after `limit` ms elapses, the last pending call runs).
+
+## Visual Example
+```text
+Calls (limit=45ms): fire(1)  fire(2)  fire(3)  ---45ms--->  ---65ms---> fire(4)
+Executed:            [1]      (saved)  (saved)  flushes [3]              [4]
+```
