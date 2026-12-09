@@ -9,9 +9,7 @@ Implement `sleep(ms)` and `retryWithBackoff(fn, retries = 3, delayMs = 20)` in `
 - `retryWithBackoff(fn, retries, delayMs)`: calls `fn()`, waiting `delayMs * (2 ** attempt)` ms between failed attempts up to `retries` retries (`1 + retries` total attempts). Re-throws the last error if all attempts fail.
 
 ## Visual Example
-```text
-retryWithBackoff(fn, retries=3, delayMs=15):
-  Attempt 1 (0ms)   -> fails ──▶ wait 15ms (15 * 2^0)
-  Attempt 2 (15ms)  -> fails ──▶ wait 30ms (15 * 2^1)
-  Attempt 3 (45ms)  -> succeeds -> returns 'success'!
-```
+- `retryWithBackoff(fn, retries = 3, delayMs = 15)`:
+  - **Attempt 1 (`0ms`):** fails → wait `15ms` (`15 * 2^0`)
+  - **Attempt 2 (`15ms`):** fails → wait `30ms` (`15 * 2^1`)
+  - **Attempt 3 (`45ms`):** succeeds → returns `'success'`!

@@ -12,16 +12,6 @@ Implement `groupBy(arr, keyOrFn)` and `dedupeById(arr)` in `starter.js`:
    - Removes duplicate objects sharing the same `.id`, keeping the **first** occurrence in original order (or updating cleanly via `Map` without losing order).
 
 ## Visual Example
-```js
-const users = [
-  { id: 1, role: 'admin', name: 'A' },
-  { id: 2, role: 'user',  name: 'B' },
-  { id: 1, role: 'admin', name: 'Dup' },
-];
-
-groupBy(users, 'role');
-// -> { admin: [ {id:1, name:'A'}, {id:1, name:'Dup'} ], user: [ {id:2, name:'B'} ] }
-
-dedupeById(users);
-// -> [ { id: 1, role: 'admin', name: 'A' }, { id: 2, role: 'user', name: 'B' } ]
-```
+- Given `users = [{ id: 1, role: 'admin', name: 'A' }, { id: 2, role: 'user', name: 'B' }, { id: 1, role: 'admin', name: 'Dup' }]`
+- `groupBy(users, 'role')` → `{ admin: [{ id: 1, role: 'admin', name: 'A' }, { id: 1, role: 'admin', name: 'Dup' }], user: [{ id: 2, role: 'user', name: 'B' }] }`
+- `dedupeById(users)` → `[{ id: 1, role: 'admin', name: 'A' }, { id: 2, role: 'user', name: 'B' }]`

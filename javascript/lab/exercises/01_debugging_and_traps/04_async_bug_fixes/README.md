@@ -13,13 +13,6 @@ Fix all three functions in `starter.js`:
 3. **`createLatestOnly(asyncFn)`** — wraps `asyncFn`; if multiple calls overlap, earlier slower calls do not overwrite later ones (`{ value, isStale }` or returns only latest / ignores stale — here return `{ call(arg) }` resolving to `undefined` if superseded by a newer call, or the value if still latest!).
 
 ## Visual Example
-```js
-await processSequentially([30, 5, 10], worker); // runs 30ms, then 5ms, then 10ms -> [60, 10, 20]
-
-await collectSafeResults([() => 'a', () => Promise.reject(err), () => 'b']);
-// -> { fulfilled: ['a', 'b'], rejected: [err] }
-
-// Overlap race:
-// t=0ms: call('stale', 40ms) ──┐
-// t=0ms: call('fresh', 10ms) ──┴─▶ fast resolves 'fresh'; slow later resolves undefined
-```
+- `await processSequentially([30, 5, 10], worker)` → runs `30ms`, then `5ms`, then `10ms` → `[60, 10, 20]`
+- `await collectSafeResults([() => 'a', () => Promise.reject(err), () => 'b'])` → `{ fulfilled: ['a', 'b'], rejected: [err] }`
+- **Overlap race:** `call('stale', 40ms)` at `t=0ms` and `call('fresh', 10ms)` at `t=0ms` → fast call resolves `'fresh'`, slow call later resolves `undefined`

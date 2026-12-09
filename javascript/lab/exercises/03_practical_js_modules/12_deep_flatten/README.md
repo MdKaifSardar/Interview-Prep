@@ -10,11 +10,8 @@ Implement `flatten(arr, depth = Infinity)` in `starter.js`:
 - Does not mutate the input array.
 
 ## Visual Example
-```js
-const input = [1, [2, [3, [4]], 5]];
-
-flatten(input, 0)         // -> [1, [2, [3, [4]], 5]]
-flatten(input, 1)         // -> [1, 2, [3, [4]], 5]
-flatten(input, 2)         // -> [1, 2, 3, [4], 5]
-flatten(input)            // -> [1, 2, 3, 4, 5]  (depth = Infinity)
-```
+- Given `const input = [1, [2, [3, [4]], 5]];`
+- `flatten(input, 0)` → `[1, [2, [3, [4]], 5]]`
+- `flatten(input, 1)` → `[1, 2, [3, [4]], 5]`
+- `flatten(input, 2)` → `[1, 2, 3, [4], 5]`
+- `flatten(input)` → `[1, 2, 3, 4, 5]` (`depth = Infinity`)

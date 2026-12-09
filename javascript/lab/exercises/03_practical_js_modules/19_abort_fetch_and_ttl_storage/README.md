@@ -20,11 +20,9 @@ Implement `createAbortableSearch(fetcher)` and `createTtlStorage(storage)` in `s
    - `remove(key)`: delegates to `storage.removeItem(key)`.
 
 ## Visual Example
-```text
-search('slow') ──(starts fetch 1, signal1)
-search('fast') ──▶ aborts signal1 (p1 resolves undefined) ──▶ fetch 2 resolves 'res:fast'
-
-ttlStore.set('token', { user: 'kaif' }, 30)
-  t=10ms -> ttlStore.get('token') === { user: 'kaif' }
-  t=45ms -> ttlStore.get('token') === null  (expired & deleted from storage)
-```
+- **Abortable search:**
+  - `search('slow')` → starts fetch 1 (`signal1`)
+  - `search('fast')` → aborts `signal1` (`p1` resolves `undefined`) → fetch 2 resolves `'res:fast'`
+- **TTL storage:** `ttlStore.set('token', { user: 'kaif' }, 30)`
+  - `t = 10ms` → `ttlStore.get('token')` === `{ user: 'kaif' }`
+  - `t = 45ms` → `ttlStore.get('token')` === `null` *(expired & deleted from storage)*

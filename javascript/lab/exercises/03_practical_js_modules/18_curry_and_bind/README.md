@@ -12,11 +12,8 @@ Implement `curry(fn)` and `Function.prototype.myBind` in `starter.js`:
    - When invoked with `new` (`this instanceof boundFn`), keeps the newly constructed `this` rather than overriding it with `context`!
 
 ## Visual Example
-```js
-const sum = curry((a, b, c) => a + b + c);
-sum(1)(2)(3) === 6   &&   sum(1, 2)(3) === 6
-
-function greet(greeting, end) { return `${greeting}, ${this.name}${end}`; }
-const sayHi = greet.myBind({ name: 'Kaif' }, 'Hi');
-sayHi('!')  // -> 'Hi, Kaif!'
-```
+- `const sum = curry((a, b, c) => a + b + c);`
+  - `sum(1)(2)(3) === 6` and `sum(1, 2)(3) === 6`
+- `function greet(greeting, end) { return `${greeting}, ${this.name}${end}`; }`
+  - `const sayHi = greet.myBind({ name: 'Kaif' }, 'Hi');`
+  - `sayHi('!')` → `'Hi, Kaif!'`

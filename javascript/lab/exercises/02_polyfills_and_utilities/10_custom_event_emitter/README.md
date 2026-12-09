@@ -12,12 +12,9 @@ Implement `class EventEmitter` in `starter.js`:
 - `listenerCount(event)` — returns active count for `event` (`0` if none).
 
 ## Visual Example
-```js
-const emitter = new EventEmitter();
-emitter.on('msg', fn1).on('msg', fn2); // events: Map { 'msg' => [fn1, fn2] }
-emitter.emit('msg', 'hi');             // runs fn1('hi'), fn2('hi') -> true
-
-emitter.once('step', fnOnce);          // stores wrapper (wrapper._original = fnOnce)
-emitter.emit('step');                  // unregisters itself, runs fnOnce
-emitter.emit('step');                  // fnOnce does NOT run again
-```
+- `const emitter = new EventEmitter();`
+- `emitter.on('msg', fn1).on('msg', fn2)` → `events: Map { 'msg' => [fn1, fn2] }`
+- `emitter.emit('msg', 'hi')` → runs `fn1('hi')`, `fn2('hi')` → returns `true`
+- `emitter.once('step', fnOnce)` → stores wrapper (`wrapper._original = fnOnce`)
+- `emitter.emit('step')` → unregisters itself, runs `fnOnce`
+- `emitter.emit('step')` → `fnOnce` does **not** run again

@@ -11,10 +11,5 @@ Implement `debounce(fn, delay, { leading = false } = {})` in `starter.js`:
 - Attaches a `.cancel()` method on the debounced function to clear any scheduled timer.
 
 ## Visual Example
-```text
-Calls:   run('a')  run('b')  run('c')  ----(30ms quiet)---->
-Timer:   [reset]   [reset]   [30ms....] ──▶ fires once with ('c')
-
-With { leading: true }:
-Calls:   fn('1') ──▶ fires immediately ('1') | fn('2') ignored during 30ms window
-```
+- **Trailing (default):** `run('a')` → `run('b')` → `run('c')` → *(30ms quiet)* → fires once with `('c')`
+- **With `{ leading: true }`:** `fn('1')` → fires immediately with `('1')`; `fn('2')` is ignored during the `30ms` window

@@ -11,9 +11,7 @@ Implement `Array.prototype.myReduce` inside `starter.js` (also exported as `{ in
 - Calls `callback(acc, value, index, array)` for each present element.
 
 ## Visual Example
-```js
-[1, 2, 3, 4].myReduce((acc, v) => acc + v)      // -> 10  (acc starts at 1, index=1)
-[1, 2, 3].myReduce((acc, v) => acc + v, 100)    // -> 106 (acc starts at 100, index=0)
-[, , 5, , 10].myReduce((a, b) => a + b)         // -> 15  (skips sparse holes)
-[].myReduce((a, b) => a + b)                    // -> throws TypeError
-```
+- `[1, 2, 3, 4].myReduce((acc, v) => acc + v)` → `10` (`acc` starts at `1`, `index = 1`)
+- `[1, 2, 3].myReduce((acc, v) => acc + v, 100)` → `106` (`acc` starts at `100`, `index = 0`)
+- `[, , 5, , 10].myReduce((a, b) => a + b)` → `15` (skips sparse holes)
+- `[].myReduce((a, b) => a + b)` → throws `TypeError`

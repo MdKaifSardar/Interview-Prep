@@ -12,11 +12,5 @@ Implement `myPromiseAll(iterable)` in `starter.js`:
 - Rejects immediately with the reason of the **first** rejected item.
 
 ## Visual Example
-```js
-await myPromiseAll([delayed('slow', 35), 42, delayed('fast', 5)]);
-// fast resolves at 5ms, slow resolves at 35ms
-// output still matches input order -> ['slow', 42, 'fast']
-
-await myPromiseAll([delayed('ok', 40), Promise.reject(new Error('fail'))]);
-// rejects immediately at 0ms with Error('fail')
-```
+- `await myPromiseAll([delayed('slow', 35), 42, delayed('fast', 5)])` → `fast` finishes at `5ms`, `slow` at `35ms`, output preserves input order: `['slow', 42, 'fast']`
+- `await myPromiseAll([delayed('ok', 40), Promise.reject(new Error('fail'))])` → rejects immediately at `0ms` with `Error('fail')`

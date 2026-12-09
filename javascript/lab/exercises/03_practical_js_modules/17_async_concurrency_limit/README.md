@@ -11,10 +11,7 @@ Implement `runWithConcurrencyLimit(tasks, limit)` in `starter.js`:
 - Resolves to results array matching original `tasks` order.
 
 ## Visual Example
-```text
-5 tasks with limit = 2:
-  Worker 1: [task 0 (30ms)] ──▶ [task 3 (5ms)]  ──▶ [task 4 (15ms)]
-  Worker 2: [task 1 (10ms)] ──▶ [task 2 (25ms)] ──▶ done
-
-Active count never exceeds 2; result order stays [res0, res1, res2, res3, res4]
-```
+- **5 tasks with `limit = 2`:**
+  - **Worker 1:** `[task 0 (30ms)]` → `[task 3 (5ms)]` → `[task 4 (15ms)]`
+  - **Worker 2:** `[task 1 (10ms)]` → `[task 2 (25ms)]` → done
+- Active count never exceeds `2`; result order stays `[res0, res1, res2, res3, res4]`

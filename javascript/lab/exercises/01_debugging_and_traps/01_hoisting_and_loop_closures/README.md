@@ -11,9 +11,6 @@ Fix the two buggy functions in `starter.js`:
 - `collectDelayedIndices(count)` — schedules `count` timers with `setTimeout` and resolves to `[0, 1, ..., count - 1]`.
 
 ## Visual Example
-```text
-❌ With var i:  [ () => i*2, () => i*2, ... ]  ──▶ all read shared i=4 ──▶ [8, 8, 8, 8]
-✅ With let i:  [ () => 0*2, () => 1*2, ... ]  ──▶ per-iteration scope  ──▶ [0, 2, 4, 6]
-
-await collectDelayedIndices(4) ──▶ [0, 1, 2, 3]
-```
+- ❌ With `var i`: `[() => i * 2, () => i * 2, ...]` → all read shared `i = 4` → `[8, 8, 8, 8]`
+- ✅ With `let i`: `[() => 0 * 2, () => 1 * 2, ...]` → per-iteration scope → `[0, 2, 4, 6]`
+- `await collectDelayedIndices(4)` → `[0, 1, 2, 3]`
