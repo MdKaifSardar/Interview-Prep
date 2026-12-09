@@ -840,6 +840,159 @@ var isValid = function(s) {
 
 ---
 
+### 96. 🟠 P1 [Q] [LeetCode 56: Merge Intervals](https://leetcode.com/problems/merge-intervals/)
+
+**📜 Problem Statement & LeetCode Link**
+- **LeetCode Link:** [LeetCode 56: Merge Intervals](https://leetcode.com/problems/merge-intervals/)
+- **Description:** Given an array of `intervals` where `intervals[i] = [start_i, end_i]`, merge all overlapping intervals and return an array of the non-overlapping intervals.
+
+**🧠 Solution Summary & JS Built-ins**
+- **Pattern:** Custom Numeric `.sort((a, b) => a[0] - b[0])` + Linear Merge.
+
+**🚀 Optimal Approach**
+- **Complexity:** **Time:** $O(n \log n)$ | **Space:** $O(n)$
+```javascript
+var merge = function(intervals) {
+  if (intervals.length <= 1) return intervals;
+
+  intervals.sort((a, b) => a[0] - b[0]);
+  const res = [intervals[0]];
+
+  for (let i = 1; i < intervals.length; i++) {
+    const last = res[res.length - 1];
+    const [start, end] = intervals[i];
+
+    if (start <= last[1]) {
+      last[1] = Math.max(last[1], end);
+    } else {
+      res.push([start, end]);
+    }
+  }
+
+  return res;
+};
+```
+
+**⚠️ Edge Cases & Interview Gotchas**
+- **Default `.sort()` Trap:** Never call `intervals.sort()` without a comparator — JS converts elements to strings (`[10, 12]` would sort before `[2, 5]`).
+
+---
+
+### 97. 🟠 P1 [Q] [LeetCode 347: Top K Frequent Elements](https://leetcode.com/problems/top-k-frequent-elements/)
+
+**📜 Problem Statement & LeetCode Link**
+- **LeetCode Link:** [LeetCode 347: Top K Frequent Elements](https://leetcode.com/problems/top-k-frequent-elements/)
+- **Description:** Given an integer array `nums` and an integer `k`, return the `k` most frequent elements.
+
+**🧠 Solution Summary & JS Built-ins**
+- **Pattern:** Frequency `Map` + Bucket Array (`Array.from`) for $O(n)$ time.
+
+**🚀 Optimal Approach**
+- **Complexity:** **Time:** $O(n)$ | **Space:** $O(n)$
+```javascript
+var topKFrequent = function(nums, k) {
+  const freq = new Map();
+  for (const n of nums) {
+    freq.set(n, (freq.get(n) || 0) + 1);
+  }
+
+  const buckets = Array.from({ length: nums.length + 1 }, () => []);
+  for (const [num, count] of freq.entries()) {
+    buckets[count].push(num);
+  }
+
+  const res = [];
+  for (let i = buckets.length - 1; i >= 0 && res.length < k; i--) {
+    for (const num of buckets[i]) {
+      res.push(num);
+      if (res.length === k) break;
+    }
+  }
+
+  return res;
+};
+```
+
+**⚠️ Edge Cases & Interview Gotchas**
+- **Shared Bucket Pitfall:** Never use `new Array(n + 1).fill([])` — every index would share the **same** array reference! Always use `Array.from({ length: n + 1 }, () => [])`.
+
+---
+
+### 98. 🟠 P1 [Q] [LeetCode 560: Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/)
+
+**📜 Problem Statement & LeetCode Link**
+- **LeetCode Link:** [LeetCode 560: Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/)
+- **Description:** Given an integer array `nums` and an integer `k`, return the total number of continuous subarrays whose sum equals `k`.
+
+**🧠 Solution Summary & JS Built-ins**
+- **Pattern:** Running Prefix Sum + Frequency `Map` (`prefixCount.get(sum - k)`).
+
+**🚀 Optimal Approach**
+- **Complexity:** **Time:** $O(n)$ | **Space:** $O(n)$
+```javascript
+var subarraySum = function(nums, k) {
+  const prefixCount = new Map([[0, 1]]);
+  let sum = 0;
+  let count = 0;
+
+  for (const n of nums) {
+    sum += n;
+    count += prefixCount.get(sum - k) || 0;
+    prefixCount.set(sum, (prefixCount.get(sum) || 0) + 1);
+  }
+
+  return count;
+};
+```
+
+**⚠️ Edge Cases & Interview Gotchas**
+- **Seed `new Map([[0, 1]])`:** Without `{ 0 => 1 }`, any subarray starting at index `0` whose prefix equals `k` would be missed. Also sliding window fails here because `nums` can contain negative numbers.
+
+---
+
+### 99. 🔴 P0 [D] [LeetCode 146: LRU Cache](https://leetcode.com/problems/lru-cache/)
+
+**📜 Problem Statement & LeetCode Link**
+- **LeetCode Link:** [LeetCode 146: LRU Cache](https://leetcode.com/problems/lru-cache/)
+- **Description:** Design a data structure following Least Recently Used (LRU) eviction with $O(1)$ average time complexity for `get(key)` and `put(key, value)`.
+
+**🧠 Solution Summary & JS Built-ins**
+- **Pattern:** JavaScript `Map` Insertion-Order Trick (`delete` + `set` moves a key to most-recently-used; `map.keys().next().value` gives the oldest key in $O(1)$).
+
+**🚀 Optimal Approach**
+- **Complexity:** **Time:** $O(1)$ per `get`/`put` | **Space:** $O(\text{capacity})$
+```javascript
+class LRUCache {
+  constructor(capacity) {
+    this.capacity = capacity;
+    this.cache = new Map();
+  }
+
+  get(key) {
+    if (!this.cache.has(key)) return -1;
+    const val = this.cache.get(key);
+    this.cache.delete(key);
+    this.cache.set(key, val);
+    return val;
+  }
+
+  put(key, value) {
+    if (this.cache.has(key)) {
+      this.cache.delete(key);
+    } else if (this.cache.size >= this.capacity) {
+      const oldestKey = this.cache.keys().next().value;
+      this.cache.delete(oldestKey);
+    }
+    this.cache.set(key, value);
+  }
+}
+```
+
+**⚠️ Edge Cases & Interview Gotchas**
+- **Updating an Existing Key:** `map.set(existingKey, newVal)` alone does **not** move `existingKey` to the end in JS `Map` — you must `delete(key)` before `set(key, value)`! Also be ready to explain how you'd implement it with a Doubly Linked List + `Map` if the interviewer disallows relying on `Map` ordering.
+
+---
+
 ---
 
 [⬅️ Previous: 09 · Practical JS Modules](09-practical-js-modules-and-web-coding.md) &nbsp;|&nbsp; [📋 Index](../javascript-interview-answers.md) &nbsp;|&nbsp; ⏭️ (end)

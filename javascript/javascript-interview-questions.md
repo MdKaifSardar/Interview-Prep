@@ -1,4 +1,4 @@
-# JavaScript Technical Interview Master List (95 Questions)
+# JavaScript Technical Interview Master List (99 Questions)
 
 **Track:** Fresher → 0–1 YOE → Junior Full Stack / Backend / Frontend / Startup
 
@@ -155,6 +155,10 @@
 93. 🔴 P0 [Q] [LeetCode 53: Maximum Subarray](https://leetcode.com/problems/maximum-subarray/) — Find the maximum contiguous subarray sum in $O(n)$ time using Kadane's algorithm.
 94. 🔴 P0 [Q] [LeetCode 3: Longest Substring Without Repeating Characters](https://leetcode.com/problems/longest-substring-without-repeating-characters/) — Maintain a sliding window with last-seen character indices in a `Map`.
 95. 🟠 P1 [Q] [LeetCode 20: Valid Parentheses](https://leetcode.com/problems/valid-parentheses/) — Validate nested bracket matching in $O(n)$ time using a stack (`push`/`pop`).
+96. 🟠 P1 [Q] [LeetCode 56: Merge Intervals](https://leetcode.com/problems/merge-intervals/) — Sort intervals with a numeric comparator and merge overlapping `[start, end]` ranges in $O(n \log n)$ time.
+97. 🟠 P1 [Q] [LeetCode 347: Top K Frequent Elements](https://leetcode.com/problems/top-k-frequent-elements/) — Count element frequencies with a `Map` and extract the $k$ most frequent items via bucket sort or entry sorting.
+98. 🟠 P1 [Q] [LeetCode 560: Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/) — Count contiguous subarrays summing to $k$ in $O(n)$ time using a running prefix sum and frequency `Map`.
+99. 🔴 P0 [D] [LeetCode 146: LRU Cache](https://leetcode.com/problems/lru-cache/) — Implement $O(1)$ `get` and `put` with least-recently-used eviction leveraging JavaScript `Map` insertion order.
 
 ---
 
@@ -168,6 +172,6 @@
 
 - **Core Interview Fast-Sweep:** all 🔴 P0 questions (Essential concepts, How JavaScript Works, Event Loop, Closures, `this`, Promises, Polyfills, Practical JS Modules, Array & String Drills)
 - **Full Coverage:** 🔴 P0 + 🟠 P1
-- **Machine Coding / Output Round:** Focus on Output & Debugging (#52–#58), Polyfills (#59–#65), Practical JS Modules (#66–#73), and Array & String Practice (#74–#95)
+- **Machine Coding / Output Round:** Focus on Output & Debugging (#52–#58), Polyfills (#59–#65), Practical JS Modules (#66–#73), and Array & String Practice (#74–#99)
 - **TypeScript Round:** Switch to [TypeScript Master List](../typescript/typescript-interview-questions.md)
 
