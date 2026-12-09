@@ -14,6 +14,9 @@ node runner.js 06                # Test your starter.js for Drill 06 (debounce)
 node runner.js section 2         # Run all Polyfills & Utilities drills
 node runner.js all               # Run all 19 drills
 node runner.js all --solution    # Verify all reference solutions
+node runner.js reset 15          # Reset Drill 15 starter.js to original template
+node runner.js reset section 3   # Reset all Section 3 starter.js files
+node runner.js reset all         # Reset all 19 starter.js files
 ```
 
 ---
