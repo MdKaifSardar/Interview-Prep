@@ -31,4 +31,41 @@ test('JS-16: sleep and retryWithBackoff retry failures with exponential delay', 
     /always-fails/
   );
   assert.strictEqual(failCount, 3);
+
+  // Edge case 1: retries = 0 runs once and rejects immediately without sleeping
+  let zeroRetryCalls = 0;
+  const zeroStart = Date.now();
+  await assert.rejects(
+    () =>
+      retryWithBackoff(async () => {
+        zeroRetryCalls++;
+        throw new Error('no-retries');
+      }, 0, 50),
+    /no-retries/
+  );
+  assert.strictEqual(zeroRetryCalls, 1);
+  assert.ok(Date.now() - zeroStart < 40);
+
+  // Edge case 2: immediate success on first try without backoff delay
+  let fastCalls = 0;
+  const fastStart = Date.now();
+  const fastVal = await retryWithBackoff(async () => {
+    fastCalls++;
+    return 'instant';
+  }, 3, 50);
+  assert.strictEqual(fastVal, 'instant');
+  assert.strictEqual(fastCalls, 1);
+  assert.ok(Date.now() - fastStart < 40);
+
+  // Edge case 3: re-throws the LAST error when attempts throw different errors
+  let errIndex = 0;
+  await assert.rejects(
+    () =>
+      retryWithBackoff(async () => {
+        errIndex++;
+        throw new Error(`err-${errIndex}`);
+      }, 2, 5),
+    /err-3/
+  );
+  assert.strictEqual(errIndex, 3);
 });
