@@ -3,6 +3,7 @@ const path = require('path');
 const { spawnSync } = require('child_process');
 
 const EXERCISES_DIR = path.join(__dirname, 'exercises');
+const TEMPLATES_DIR = path.join(__dirname, 'templates');
 
 function getSections() {
   if (!fs.existsSync(EXERCISES_DIR)) return [];
@@ -67,6 +68,7 @@ function printHelp(sections) {
   console.log('  node runner.js <drill-number-or-name> --solution   Run tests for solution.js');
   console.log('  node runner.js section <1|2|3|name> [--solution]   Run all drills in a section');
   console.log('  node runner.js all [--solution]                    Run tests for all drills');
+  console.log('  node runner.js reset <drill|section <n>|all>       Reset starter.js from templates/');
   console.log('  node runner.js list                                List all sections & drills\n');
   console.log('Flags:');
   console.log('  --solution, -s    Validate solution.js instead of starter.js\n');
@@ -99,6 +101,36 @@ function findSection(sections, query) {
   return sections.find(s => s.name.toLowerCase().includes(q)) || null;
 }
 
+function findDrill(allDrills, query) {
+  const q = query.toLowerCase();
+  if (/^\d+$/.test(q)) {
+    const num = parseInt(q, 10);
+    return allDrills.find(d => d.num === num) || allDrills[num - 1] || null;
+  }
+  return allDrills.find(d => d.name.toLowerCase().includes(q) || d.relPath.toLowerCase().includes(q)) || null;
+}
+
+function resetDrills(drills) {
+  let resetCount = 0;
+  for (const d of drills) {
+    const tplPath = d.section
+      ? path.join(TEMPLATES_DIR, d.section, d.name, 'starter.js')
+      : path.join(TEMPLATES_DIR, d.name, 'starter.js');
+    const destPath = d.section
+      ? path.join(EXERCISES_DIR, d.section, d.name, 'starter.js')
+      : path.join(EXERCISES_DIR, d.name, 'starter.js');
+    if (!fs.existsSync(tplPath)) {
+      console.error(`  ❌ Missing template for ${d.relPath}`);
+      continue;
+    }
+    fs.copyFileSync(tplPath, destPath);
+    console.log(`  ↺ Reset ${d.relPath}/starter.js`);
+    resetCount++;
+  }
+  console.log(`\n✅ Reset ${resetCount}/${drills.length} starter file(s) from templates/.\n`);
+  return resetCount === drills.length ? 0 : 1;
+}
+
 const args = process.argv.slice(2);
 const sections = getSections();
 const allDrills = sections.flatMap(s => s.drills);
@@ -116,6 +148,46 @@ const targetMode = isSolution ? 'solution.js' : 'starter.js';
 const testEnv = { ...process.env };
 if (isSolution) {
   testEnv.TEST_SOLUTION = '1';
+}
+
+if (target === 'reset') {
+  const sub = (cleanArgs[1] || '').toLowerCase();
+  if (!sub) {
+    console.error('\n❌ Specify a drill, section, or "all" (e.g. "node runner.js reset 02", "node runner.js reset section 1", "node runner.js reset all").\n');
+    process.exit(1);
+  }
+  if (sub === 'all') {
+    console.log(`\n↺ Resetting ALL ${allDrills.length} Node.js drills...\n`);
+    process.exit(resetDrills(allDrills));
+  }
+  if (sub === 'section' || sub === 'sec') {
+    const secQuery = cleanArgs[2];
+    if (!secQuery) {
+      console.error('\n❌ Specify a section number or name (e.g. "node runner.js reset section 1").\n');
+      process.exit(1);
+    }
+    const sec = findSection(sections, secQuery);
+    if (!sec) {
+      console.error(`\n❌ No section matched "${secQuery}". Run "node runner.js list" to see options.\n`);
+      process.exit(1);
+    }
+    console.log(`\n↺ Resetting Section: ${sec.name} (${sec.drills.length} drills)...\n`);
+    process.exit(resetDrills(sec.drills));
+  }
+  const drill = findDrill(allDrills, sub);
+  if (drill) {
+    console.log(`\n↺ Resetting Drill: ${drill.relPath}...\n`);
+    process.exit(resetDrills([drill]));
+  }
+  if (!/^\d+$/.test(sub)) {
+    const sec = findSection(sections, sub);
+    if (sec) {
+      console.log(`\n↺ Resetting Section: ${sec.name} (${sec.drills.length} drills)...\n`);
+      process.exit(resetDrills(sec.drills));
+    }
+  }
+  console.error(`\n❌ No drill or section matched "${cleanArgs[1]}". Run "node runner.js list" to see options.\n`);
+  process.exit(1);
 }
 
 if (target === 'all') {

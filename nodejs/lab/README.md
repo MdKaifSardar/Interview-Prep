@@ -23,6 +23,11 @@ node runner.js systems
 
 # 5. Or validate all drills simultaneously
 node runner.js all
+
+# 6. Reset starter.js back to original template (single drill, section, or all)
+node runner.js reset 02
+node runner.js reset section 1
+node runner.js reset all
 ```
 
 ---
