@@ -1,5 +1,5 @@
 // starter.js
-const bcrypt = require("bcryptjs");
+const bcrypt = require('bcryptjs');
 
 /**
  * Hashes a plaintext password securely.
@@ -8,19 +8,8 @@ const bcrypt = require("bcryptjs");
  * @returns {Promise<string>}
  */
 async function hashPassword(plainText, saltRounds = 10) {
-  if (!plainText) {
-    return "text not found";
-  }
-  try {
-    let hash = await bcrypt.hash(plainText, saltRounds);
-    if (hash) {
-      return hash;
-    } else {
-      return "hashing failed";
-    }
-  } catch (err) {
-    return err;
-  }
+  // TODO
+  return '';
 }
 
 /**
@@ -30,15 +19,8 @@ async function hashPassword(plainText, saltRounds = 10) {
  * @returns {Promise<boolean>}
  */
 async function verifyPassword(plainText, hash) {
-  if (!plainText || !hash) {
-    return "plaintext or hash missing";
-  }
-  try {
-    let validation = await bcrypt.compare(plainText, hash);
-    return validation;
-  } catch (err) {
-    return err;
-  }
+  // TODO
+  return false;
 }
 
 module.exports = { hashPassword, verifyPassword };

@@ -1,17 +1,12 @@
+// starter.js
+/**
+ * Creates a request logger middleware.
+ * @param {(logData: { method: string, url: string, status: number, durationMs: number }) => void} logFn
+ * @returns {import('express').RequestHandler}
+ */
 function createRequestLogger(logFn) {
   return (req, res, next) => {
-    startTime = Date.now();
-
-    res.on("finished", () => {
-      duration = Date.now() - startTime;
-      logFn({
-        method: req.method,
-        url: req.originalUrl || req.url,
-        status: res.statusCode,
-        duration,
-      });
-    });
-
+    // TODO: Record start time and listen for 'finish'
     next();
   };
 }
