@@ -446,6 +446,46 @@ public:
 
 ---
 
+#### Extra Practice Drills (Same Patterns — C++ Blueprints)
+
+### 140. 🟠 P1 [Q] [LC 252: Meeting Rooms](https://leetcode.com/problems/meeting-rooms/) [EASY] *(Sort by Start)*
+- Sort `intervals` by start time; if any `intervals[i][0] < intervals[i - 1][1]`, return `false`.
+
+### 141. 🟠 P1 [Q] [LC 452: Minimum Number of Arrows to Burst Balloons](https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/) [MEDIUM] *(Greedy Sort by End)*
+   ```cpp
+   int findMinArrowShots(vector<vector<int>>& points) {
+       sort(points.begin(), points.end(), [](const auto& a, const auto& b) {
+           return a[1] < b[1];
+       });
+       int arrows = 1, prevEnd = points[0][1];
+       for (int i = 1; i < (int)points.size(); i++) {
+           if (points[i][0] > prevEnd) {
+               arrows++;
+               prevEnd = points[i][1];
+           }
+       }
+       return arrows;
+   }
+   ```
+### 142. 🟠 P1 [Q] [LC 1288: Remove Covered Intervals](https://leetcode.com/problems/remove-covered-intervals/) [MEDIUM] *(Sort Start Asc, End Desc)*
+   ```cpp
+   int removeCoveredIntervals(vector<vector<int>>& intervals) {
+       sort(intervals.begin(), intervals.end(), [](const auto& a, const auto& b) {
+           return a[0] == b[0] ? a[1] > b[1] : a[0] < b[0];
+       });
+       int count = 0, maxEnd = 0;
+       for (const auto& iv : intervals) {
+           if (iv[1] > maxEnd) {
+               count++;
+               maxEnd = iv[1];
+           }
+       }
+       return count;
+   }
+   ```
+
+---
+
 ---
 
 [⬅️ Previous: 09 · Binary Search](09-binary-search.md) &nbsp;|&nbsp; [📋 Index](../dsa-interview-answers.md) &nbsp;|&nbsp; [Next: 11 · Linked List Manipulation ➡️](11-linked-list-manipulation.md)

@@ -1786,6 +1786,42 @@ Return the intersection of these two interval lists.
 
 ---
 
+### 140. 🟠 P1 [Q] LC 252: Meeting Rooms [EASY]
+- **LeetCode Link:** [LC 252: Meeting Rooms](https://leetcode.com/problems/meeting-rooms/)
+- **Category / Sub-Pattern:** Sub-Pattern 10.1 (Interval Merging & Insertion)
+
+**📜 Problem Statement & Explanation**
+Given an array of meeting time intervals `intervals` where `intervals[i] = [start_i, end_i]`, determine if a person could attend all meetings.
+
+**💡 Key Concepts & Core Blueprint:**
+- **Key Takeaway:** Sort by `start` and check if any `intervals[i][0] < intervals[i - 1][1]`.
+
+---
+
+### 141. 🟠 P1 [Q] LC 452: Minimum Number of Arrows to Burst Balloons [MEDIUM]
+- **LeetCode Link:** [LC 452: Minimum Number of Arrows to Burst Balloons](https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/)
+- **Category / Sub-Pattern:** Sub-Pattern 10.2 (Greedy Interval Scheduling & Sweep Line)
+
+**📜 Problem Statement & Explanation**
+Given balloon horizontal diameter intervals `points`, return the minimum number of arrows needed to burst all balloons.
+
+**💡 Key Concepts & Core Blueprint:**
+- **Key Takeaway:** Greedy sort by `end` (same as LC 435); shoot a new arrow whenever `point[0] > prevEnd`.
+
+---
+
+### 142. 🟠 P1 [Q] LC 1288: Remove Covered Intervals [MEDIUM]
+- **LeetCode Link:** [LC 1288: Remove Covered Intervals](https://leetcode.com/problems/remove-covered-intervals/)
+- **Category / Sub-Pattern:** Sub-Pattern 10.1 (Interval Merging & Insertion)
+
+**📜 Problem Statement & Explanation**
+Given an array `intervals`, remove all intervals that are covered by another interval in the list and return the number of remaining intervals.
+
+**💡 Key Concepts & Core Blueprint:**
+- **Key Takeaway:** Sort by `start` ascending, then `end` descending, and count intervals where `end > maxEnd`.
+
+---
+
 
 ## 11. LINKED LIST MANIPULATION
 
