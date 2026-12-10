@@ -1,19 +1,25 @@
 async function runWithConcurrencyLimit(tasks, limit) {
   if (!Number.isInteger(limit) || limit < 1) {
-    return "limit must be a positive integer";
+    throw new RangeError("Limit must be a positive integer");
+  }
+  if (tasks.length == 0) {
+    return [];
+  }
+  let result = [];
+  let idx = 0;
+  async function worker() {
+    while (idx < tasks.length) {
+      const curr = idx++;
+      result[curr] = await tasks[curr]();
+    }
   }
 
-  if (tasks.length == 0) return [];
+  const workers = Array.from({ length: Math.min(limit, tasks.length) }, () =>
+    worker(),
+  );
 
-  let results = new Array(tasks.length);
-
-  for (let i = 0; i < tasks.length; i += limit) {
-    const batch = tasks.slice(i, i + limit);
-    const batchResult = await Promise.all(batch.map((fn) => fn()));
-    results.push(batchResult);
-  }
-
-  return results;
+  await Promise.all(workers);
+  return result;
 }
 
 module.exports = { runWithConcurrencyLimit };
