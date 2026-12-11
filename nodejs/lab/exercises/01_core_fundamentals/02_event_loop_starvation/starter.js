@@ -6,19 +6,16 @@
  * @returns {Promise<number>}
  */
 
-const { setImmediate } = require("node:timers/promises");
+const { setImmediate } = require('node:timers/promises');
 
 async function chunkedSum(numbers, chunkSize) {
-  let total = 0;
-  for (let i = 0; i < numbers.length; i += chunkSize) {
-    const end = Math.min(i + chunkSize, numbers.length);
-    for (let j = i; j < end; j++) {
-      total += numbers[j];
+    let total = 0;
+    for (let index = 0; index < numbers.length; index++) {
+      total += numbers[index];
+      if (index > 0 && index % chunkSize === 0) {
+        await setImmediate(); // Safe! No arguments needed
+      }
     }
-    if (end < numbers.length) {
-      await setImmediate();
-    }
-  }
-  return total;
+    return total;
 }
 module.exports = { chunkedSum };
