@@ -446,43 +446,228 @@ public:
 
 ---
 
-**📌 Extra Practice Drills (Same Patterns — C++ Blueprints)**
+### 140. 🟠 P1 [Q] LC 252: Meeting Rooms [EASY]
+- **LeetCode Link:** [LC 252: Meeting Rooms](https://leetcode.com/problems/meeting-rooms/)
+- **Category / Sub-Pattern:** Sub-Pattern 10.1 (Interval Merging & Insertion)
 
-### 140. 🟠 P1 [Q] [LC 252: Meeting Rooms](https://leetcode.com/problems/meeting-rooms/) [EASY] *(Sort by Start)*
-- Sort `intervals` by start time; if any `intervals[i][0] < intervals[i - 1][1]`, return `false`.
+**📜 Problem Statement & Explanation**
+Given an array of meeting time intervals where `intervals[i] = [start_i, end_i]`, determine if a person could attend all meetings without any overlap.
 
-### 141. 🟠 P1 [Q] [LC 452: Minimum Number of Arrows to Burst Balloons](https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/) [MEDIUM] *(Greedy Sort by End)*
-   ```cpp
-   int findMinArrowShots(vector<vector<int>>& points) {
-       sort(points.begin(), points.end(), [](const auto& a, const auto& b) {
-           return a[1] < b[1];
-       });
-       int arrows = 1, prevEnd = points[0][1];
-       for (int i = 1; i < (int)points.size(); i++) {
-           if (points[i][0] > prevEnd) {
-               arrows++;
-               prevEnd = points[i][1];
-           }
-       }
-       return arrows;
-   }
-   ```
-### 142. 🟠 P1 [Q] [LC 1288: Remove Covered Intervals](https://leetcode.com/problems/remove-covered-intervals/) [MEDIUM] *(Sort Start Asc, End Desc)*
-   ```cpp
-   int removeCoveredIntervals(vector<vector<int>>& intervals) {
-       sort(intervals.begin(), intervals.end(), [](const auto& a, const auto& b) {
-           return a[0] == b[0] ? a[1] > b[1] : a[0] < b[0];
-       });
-       int count = 0, maxEnd = 0;
-       for (const auto& iv : intervals) {
-           if (iv[1] > maxEnd) {
-               count++;
-               maxEnd = iv[1];
-           }
-       }
-       return count;
-   }
-   ```
+**Example 1:**
+- **Input:** `intervals = [[0,30],[5,10],[15,20]]`
+- **Output:** `false`
+- **Explanation:** `[0,30]` overlaps with `[5,10]` and `[15,20]`.
+
+**Example 2:**
+- **Input:** `intervals = [[7,10],[2,4]]`
+- **Output:** `true`
+
+---
+**🧠 Short Solution Summary & Revision Notes**
+- **Main Pattern:** Sub-Pattern 10.1 (Interval Merging & Insertion)
+- **Memory Mnemonic:** *"Sort by start time; if any meeting starts before the previous one ends (`intervals[i][0] < intervals[i-1][1]`), return false."*
+
+---
+**🐢 Brute Force Approach**
+- **Complexity:** **Time:** O(N^2) | **Space:** O(1)
+- **Explanation:** Compare every pair `(i, j)` of meetings and check if they overlap (`max(s1, s2) < min(e1, e2)`).
+
+```cpp
+class Solution {
+public:
+    bool canAttendMeetings(vector<vector<int>>& intervals) {
+        int n = intervals.size();
+        for (int i = 0; i < n; i++) {
+            for (int j = i + 1; j < n; j++) {
+                if (min(intervals[i][1], intervals[j][1]) > max(intervals[i][0], intervals[j][0])) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+};
+```
+
+---
+**🚀 Optimal Approach**
+- **Complexity:** **Time:** O(N log N) | **Space:** O(1) auxiliary
+- **Explanation:** Sort `intervals` by start time. Once sorted, any overlap must occur between two adjacent intervals. Check if `intervals[i][0] < intervals[i - 1][1]`.
+
+```cpp
+class Solution {
+public:
+    bool canAttendMeetings(vector<vector<int>>& intervals) {
+        sort(intervals.begin(), intervals.end());
+        for (int i = 1; i < (int)intervals.size(); i++) {
+            if (intervals[i][0] < intervals[i - 1][1]) {
+                return false;
+            }
+        }
+        return true;
+    }
+};
+```
+
+---
+**⚠️ Edge Cases & Interview Gotchas**
+- Touching boundaries (`[0, 5]` and `[5, 10]`) are **valid** (not overlapping), so use strict `<` (`intervals[i][0] < intervals[i - 1][1]`).
+- Empty or single-meeting input returns `true`.
+
+---
+
+### 141. 🟠 P1 [Q] LC 452: Minimum Number of Arrows to Burst Balloons [MEDIUM]
+- **LeetCode Link:** [LC 452: Minimum Number of Arrows to Burst Balloons](https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/)
+- **Category / Sub-Pattern:** Sub-Pattern 10.2 (Greedy Interval Scheduling & Sweep Line)
+
+**📜 Problem Statement & Explanation**
+Given a 2D integer array `points` where `points[i] = [x_start, x_end]` represents a balloon's horizontal diameter, an arrow shot vertically at `x` bursts every balloon with `x_start <= x <= x_end`. Return the minimum number of arrows needed to burst all balloons.
+
+**Example 1:**
+- **Input:** `points = [[10,16],[2,8],[1,6],[7,12]]`
+- **Output:** `2`
+- **Explanation:** Shoot at `x = 6` (bursts `[2,8]`, `[1,6]`) and `x = 11` (bursts `[10,16]`, `[7,12]`).
+
+**Example 2:**
+- **Input:** `points = [[1,2],[3,4],[5,6],[7,8]]`
+- **Output:** `4`
+
+---
+**🧠 Short Solution Summary & Revision Notes**
+- **Main Pattern:** Sub-Pattern 10.2 (Greedy Interval Scheduling & Sweep Line)
+- **Memory Mnemonic:** *"Sort by end coordinate; shoot at `prevEnd` and only fire a new arrow when `start > prevEnd`."*
+
+---
+**🐢 Brute Force Approach**
+- **Complexity:** **Time:** O(N log N + N^2) | **Space:** O(N)
+- **Explanation:** Sort balloons by `start`, repeatedly pick the rightmost overlap point of the active group and mark all burst balloons as visited before scanning for the next unburst balloon.
+
+```cpp
+class Solution {
+public:
+    int findMinArrowShots(vector<vector<int>>& points) {
+        sort(points.begin(), points.end());
+        int n = points.size(), arrows = 0;
+        vector<bool> burst(n, false);
+        for (int i = 0; i < n; i++) {
+            if (burst[i]) continue;
+            arrows++;
+            int reach = points[i][1];
+            for (int j = i; j < n && points[j][0] <= reach; j++) {
+                reach = min(reach, points[j][1]);
+                burst[j] = true;
+            }
+        }
+        return arrows;
+    }
+};
+```
+
+---
+**🚀 Optimal Approach**
+- **Complexity:** **Time:** O(N log N) | **Space:** O(1) auxiliary
+- **Explanation:** Sort `points` by end coordinate (`a[1] < b[1]`). Shoot the first arrow at `prevEnd = points[0][1]`. Any subsequent balloon with `points[i][0] <= prevEnd` is burst by the same arrow; otherwise increment `arrows` and update `prevEnd = points[i][1]`.
+
+```cpp
+class Solution {
+public:
+    int findMinArrowShots(vector<vector<int>>& points) {
+        sort(points.begin(), points.end(), [](const auto& a, const auto& b) {
+            return a[1] < b[1];
+        });
+        int arrows = 1;
+        int prevEnd = points[0][1];
+        for (int i = 1; i < (int)points.size(); i++) {
+            if (points[i][0] > prevEnd) {
+                arrows++;
+                prevEnd = points[i][1];
+            }
+        }
+        return arrows;
+    }
+};
+```
+
+---
+**⚠️ Edge Cases & Interview Gotchas**
+- **Integer Overflow in Comparators:** Coordinates can span `[-2^31, 2^31 - 1]`. Always use `a[1] < b[1]` in C++ (and in JS avoid `a[1] - b[1]` if overflow is possible; prefer `a[1] < b[1] ? -1 : 1`).
+- Touching edges (`[1, 2]` and `[2, 3]`) **do** burst with one arrow at `x = 2`, so only fire a new arrow on strict `>`.
+
+---
+
+### 142. 🟠 P1 [Q] LC 1288: Remove Covered Intervals [MEDIUM]
+- **LeetCode Link:** [LC 1288: Remove Covered Intervals](https://leetcode.com/problems/remove-covered-intervals/)
+- **Category / Sub-Pattern:** Sub-Pattern 10.1 (Interval Merging & Insertion)
+
+**📜 Problem Statement & Explanation**
+Given an array `intervals` where `intervals[i] = [l_i, r_i]`, remove all intervals that are covered by another interval (`c <= a` and `b <= d`), and return the number of remaining intervals.
+
+**Example 1:**
+- **Input:** `intervals = [[1,4],[3,6],[2,8]]`
+- **Output:** `2`
+- **Explanation:** `[3,6]` is covered by `[2,8]`, leaving `[1,4]` and `[2,8]`.
+
+**Example 2:**
+- **Input:** `intervals = [[1,4],[2,3]]`
+- **Output:** `1`
+
+---
+**🧠 Short Solution Summary & Revision Notes**
+- **Main Pattern:** Sub-Pattern 10.1 (Interval Merging & Insertion)
+- **Memory Mnemonic:** *"Sort `start` ascending, `end` descending; an interval survives only if its `end > maxEnd`."*
+
+---
+**🐢 Brute Force Approach**
+- **Complexity:** **Time:** O(N^2) | **Space:** O(1)
+- **Explanation:** For each interval `i`, check every other interval `j != i` to see if `j` covers `i` (`intervals[j][0] <= intervals[i][0] && intervals[i][1] <= intervals[j][1]`). Count those not covered by any other interval.
+
+```cpp
+class Solution {
+public:
+    int removeCoveredIntervals(vector<vector<int>>& intervals) {
+        int n = intervals.size(), remaining = 0;
+        for (int i = 0; i < n; i++) {
+            bool covered = false;
+            for (int j = 0; j < n; j++) {
+                if (i != j && intervals[j][0] <= intervals[i][0] && intervals[i][1] <= intervals[j][1]) {
+                    covered = true;
+                    break;
+                }
+            }
+            if (!covered) remaining++;
+        }
+        return remaining;
+    }
+};
+```
+
+---
+**🚀 Optimal Approach**
+- **Complexity:** **Time:** O(N log N) | **Space:** O(1) auxiliary
+- **Explanation:** Sort by `start` ascending, and tie-break equal `start` by `end` **descending** so the wider interval comes first. Track `maxEnd = 0`: if `iv[1] > maxEnd`, this interval is not covered, so increment `count` and set `maxEnd = iv[1]`.
+
+```cpp
+class Solution {
+public:
+    int removeCoveredIntervals(vector<vector<int>>& intervals) {
+        sort(intervals.begin(), intervals.end(), [](const auto& a, const auto& b) {
+            return a[0] == b[0] ? a[1] > b[1] : a[0] < b[0];
+        });
+        int count = 0, maxEnd = 0;
+        for (const auto& iv : intervals) {
+            if (iv[1] > maxEnd) {
+                count++;
+                maxEnd = iv[1];
+            }
+        }
+        return count;
+    }
+};
+```
+
+---
+**⚠️ Edge Cases & Interview Gotchas**
+- **Tie-Break Trap (`a[0] == b[0]`):** If you sort equal `start` ascending instead of descending, `[1, 2]` appears before `[1, 4]`, falsely counting `[1, 2]` as uncovered! Always put the larger `end` first when `start` ties.
 
 ---
 

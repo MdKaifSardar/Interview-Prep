@@ -1,6 +1,6 @@
-# Data Structures & Algorithms Master Question Bank (112 Core + 22 Bonus Blueprints)
+# Data Structures & Algorithms Master Question Bank (115 Core + 22 Bonus Blueprints)
 
-Master repository of 134 high-yield, curated interview questions (112 Core Blueprints + 22 Advanced Bonus Blueprints), plus 5 Follow-up Variants embedded inside their parent problems. Designed for rapid pattern recognition and deep algorithmic preparation.
+Master repository of 137 high-yield, curated interview questions (115 Core Blueprints + 22 Advanced Bonus Blueprints), plus 5 Follow-up Variants embedded inside their parent problems. Designed for rapid pattern recognition and deep algorithmic preparation.
 
 **Priority Legend:** 🔴 P0 = must-know, asked constantly | 🟠 P1 = daily baseline | 🟢 P2 = optional / low-frequency (rarely asked at mid-level companies; practice after P0 + P1 are solid)
 
@@ -1791,10 +1791,26 @@ Return the intersection of these two interval lists.
 - **Category / Sub-Pattern:** Sub-Pattern 10.1 (Interval Merging & Insertion)
 
 **📜 Problem Statement & Explanation**
-Given an array of meeting time intervals `intervals` where `intervals[i] = [start_i, end_i]`, determine if a person could attend all meetings.
+Given an array of meeting time intervals where `intervals[i] = [start_i, end_i]`, determine if a person could attend all meetings without any overlap.
 
+**Example 1:**
+- **Input:** `intervals = [[0,30],[5,10],[15,20]]`
+- **Output:** `false`
+- **Explanation:** `[0,30]` overlaps with `[5,10]` and `[15,20]`.
+
+**Example 2:**
+- **Input:** `intervals = [[7,10],[2,4]]`
+- **Output:** `true`
+
+**Constraints:**
+- `0 <= intervals.length <= 10^4`
+- `intervals[i].length == 2`
+- `0 <= start_i < end_i <= 10^6`
+
+---
 **💡 Key Concepts & Core Blueprint:**
-- **Key Takeaway:** Sort by `start` and check if any `intervals[i][0] < intervals[i - 1][1]`.
+- **Pattern:** Sub-Pattern 10.1 (Interval Merging & Insertion)
+- **Key Takeaway:** Sort by `start` and check if any adjacent pair overlaps (`intervals[i][0] < intervals[i - 1][1]`).
 
 ---
 
@@ -1803,10 +1819,28 @@ Given an array of meeting time intervals `intervals` where `intervals[i] = [star
 - **Category / Sub-Pattern:** Sub-Pattern 10.2 (Greedy Interval Scheduling & Sweep Line)
 
 **📜 Problem Statement & Explanation**
-Given balloon horizontal diameter intervals `points`, return the minimum number of arrows needed to burst all balloons.
+There are some spherical balloons taped onto a flat wall that represents the XY-plane. The balloons are represented as a 2D integer array `points` where `points[i] = [x_start, x_end]` denotes a balloon whose horizontal diameter stretches between `x_start` and `x_end`.
 
+An arrow shot vertically up from coordinate `x` bursts any balloon with `x_start <= x <= x_end`. Return the minimum number of arrows that must be shot to burst all balloons.
+
+**Example 1:**
+- **Input:** `points = [[10,16],[2,8],[1,6],[7,12]]`
+- **Output:** `2`
+- **Explanation:** One arrow at `x = 6` bursts `[2,8]` and `[1,6]`, and another at `x = 11` bursts `[10,16]` and `[7,12]`.
+
+**Example 2:**
+- **Input:** `points = [[1,2],[3,4],[5,6],[7,8]]`
+- **Output:** `4`
+
+**Constraints:**
+- `1 <= points.length <= 10^5`
+- `points[i].length == 2`
+- `-2^31 <= x_start < x_end <= 2^31 - 1`
+
+---
 **💡 Key Concepts & Core Blueprint:**
-- **Key Takeaway:** Greedy sort by `end` (same as LC 435); shoot a new arrow whenever `point[0] > prevEnd`.
+- **Pattern:** Sub-Pattern 10.2 (Greedy Interval Scheduling & Sweep Line)
+- **Key Takeaway:** Greedy sort by `end` (same as LC 435); shoot a new arrow only when `points[i][0] > prevEnd`.
 
 ---
 
@@ -1815,10 +1849,28 @@ Given balloon horizontal diameter intervals `points`, return the minimum number 
 - **Category / Sub-Pattern:** Sub-Pattern 10.1 (Interval Merging & Insertion)
 
 **📜 Problem Statement & Explanation**
-Given an array `intervals`, remove all intervals that are covered by another interval in the list and return the number of remaining intervals.
+Given an array `intervals` where `intervals[i] = [l_i, r_i]` represent the interval `[l_i, r_i)`, remove all intervals that are covered by another interval in the list.
 
+Interval `[a, b)` is covered by interval `[c, d)` if and only if `c <= a` and `b <= d`. Return the number of remaining intervals.
+
+**Example 1:**
+- **Input:** `intervals = [[1,4],[3,6],[2,8]]`
+- **Output:** `2`
+- **Explanation:** Interval `[3,6]` is covered by `[2,8]`, so it is removed.
+
+**Example 2:**
+- **Input:** `intervals = [[1,4],[2,3]]`
+- **Output:** `1`
+
+**Constraints:**
+- `1 <= intervals.length <= 1000`
+- `intervals[i].length == 2`
+- `0 <= l_i < r_i <= 10^5`
+
+---
 **💡 Key Concepts & Core Blueprint:**
-- **Key Takeaway:** Sort by `start` ascending, then `end` descending, and count intervals where `end > maxEnd`.
+- **Pattern:** Sub-Pattern 10.1 (Interval Merging & Insertion)
+- **Key Takeaway:** Sort by `start` ascending, then `end` descending (`a[0] == b[0] ? a[1] > b[1] : a[0] < b[0]`), and count intervals with `end > maxEnd`.
 
 ---
 
