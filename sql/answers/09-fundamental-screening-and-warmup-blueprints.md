@@ -4,32 +4,9 @@
 
 ## 9. Fundamental Screening & Warm-Up Blueprints
 
-### In-Curriculum LeetCode 1:1 Anchor Index
+### 21 Fundamental Screening & Warm-Up Blueprints (#41–#61)
 
-The following 14 problems are deeply analyzed with full schemas, performance traps, and edge-case gotchas across Sections 1–8 of our main answer bank. Practice them on LeetCode using the direct links below:
-
-| # | Topic / Concept | LeetCode Link | Difficulty | Answer Guide Reference |
-| :---: | :--- | :--- | :---: | :--- |
-| **Q5** | Find Duplicate Email Addresses | [LC 182: Duplicate Emails](https://leetcode.com/problems/duplicate-emails/) | **Easy** | [Section 1 · Q5](01-sql-foundations-and-execution-order.md#5--p0-q-write-a-query-to-find-all-duplicate-records-based-on-email-address-and-return-their-occurrence-counts) |
-| **Q10** | Department Multi-Metric Aggregates | [LC 1075: Project Employees I](https://leetcode.com/problems/project-employees-i/) | **Easy** | [Section 2 · Q10](02-aggregations-grouping-and-filtering.md#10--p0-q-write-a-query-to-calculate-the-average-minimum-maximum-salary-and-employee-headcount-for-each-department) |
-| **Q14** | Anti-Join (Customers Who Never Order) | [LC 183: Customers Who Never Order](https://leetcode.com/problems/customers-who-never-order/) | **Easy** | [Section 3 · Q14](03-joins-and-multi-table-queries.md#14--p0-q-what-is-an-anti-join-and-how-do-left-join--where-rightid-is-null-not-exists-and-not-in-compare-in-performance-and-null-handling) |
-| **Q15** | Employees Earning More Than Their Manager | [LC 181: Employees Earning More Than Managers](https://leetcode.com/problems/employees-earning-more-than-their-managers/) | **Easy** | [Section 3 · Q15](03-joins-and-multi-table-queries.md#15--p0-q-write-a-query-to-find-all-employees-who-earn-a-higher-salary-than-their-direct-manager-using-a-self-join) |
-| **Q20** | Hierarchy & Org-Tree Recursive Traversal | [LC 1270: All People Report to Given Manager](https://leetcode.com/problems/all-people-report-to-the-given-manager/) | **Medium** | [Section 4 · Q20](04-subqueries-and-common-table-expressions.md#20--p0-q-write-a-recursive-cte-to-traverse-an-employee-organizational-chart-and-compute-the-management-depthlevel-for-every-employee-from-the-ceo-downwards) |
-| **Q22** | Score Ranking with Duplicate Ties | [LC 178: Rank Scores](https://leetcode.com/problems/rank-scores/) | **Medium** | [Section 5 · Q22](05-window-functions-ranking-and-offsets.md#22--p0-q-explain-the-exact-differences-between-row_number-rank-and-dense_rank-when-duplicate-valuesties-occur) |
-| **Q23** | 3+ Consecutive Number Appearances | [LC 180: Consecutive Numbers](https://leetcode.com/problems/consecutive-numbers/) | **Medium** | [Section 5 · Q23](05-window-functions-ranking-and-offsets.md#23--p0-q-how-do-offset-window-functions-lag-and-lead-work-and-how-do-you-supply-custom-default-fallback-values-for-boundary-rows) |
-| **Q24** | Department Top 3 Salaries (Ties Handled) | [LC 185: Department Top Three Salaries](https://leetcode.com/problems/department-top-three-salaries/) | **Hard** | [Section 5 · Q24](05-window-functions-ranking-and-offsets.md#24--p0-q-write-a-query-to-find-the-top-2-highest-paid-employees-in-each-department-properly-handling-ties) |
-| **Q25** | Nth Highest & Second Highest Salary | [LC 176](https://leetcode.com/problems/second-highest-salary/) / [LC 177: Nth Highest Salary](https://leetcode.com/problems/nth-highest-salary/) | **Medium** | [Section 5 · Q25](05-window-functions-ranking-and-offsets.md#25--p0-q-write-a-query-to-find-the-n-th-highest-salary-in-a-company-across-all-departments-without-using-limit-or-offset) |
-| **Q26** | Cumulative Running Total per Entity | [LC 534: Game Play Analysis III](https://leetcode.com/problems/game-play-analysis-iii/) | **Medium** | [Section 6 · Q26](06-window-functions-running-aggregates-and-frames.md#26--p0-q-how-do-you-compute-a-running-cumulative-total-running-sum-partitioned-by-category-and-ordered-by-transaction-date) |
-| **Q27** | 7-Day Rolling Moving Average | [LC 1321: Restaurant Growth](https://leetcode.com/problems/restaurant-growth/) | **Medium** | [Section 6 · Q27](06-window-functions-running-aggregates-and-frames.md#27--p0-q-how-do-you-compute-a-7-day-or-30-day-moving-average-using-rows-between-6-preceding-and-current-row) |
-| **Q29** | Month-over-Month (MoM) Growth Rate | [LC 1193: Monthly Transactions I](https://leetcode.com/problems/monthly-transactions-i/) | **Medium** | [Section 6 · Q29](06-window-functions-running-aggregates-and-frames.md#29--p0-q-write-a-query-to-calculate-month-over-month-mom-revenue-percentage-growth-using-lag) |
-| **Q30** | Gaps & Islands (Continuous Active Streaks) | [LC 1285](https://leetcode.com/problems/find-the-start-and-end-number-of-continuous-ranges/) / [LC 1454: Active Users](https://leetcode.com/problems/active-users/) | **Medium** | [Section 6 · Q30](06-window-functions-running-aggregates-and-frames.md#30--p0-q-write-a-query-to-solve-the-classic-gaps-and-islands-problem-identify-consecutive-active-login-streaks-for-each-user) |
-| **Q32** | Reformat / Pivot Rows into Columns | [LC 1179: Reformat Department Table](https://leetcode.com/problems/reformat-department-table/) | **Easy** | [Section 7 · Q32](07-conditional-logic-pivoting-and-transforms.md#32--p0-q-how-do-you-pivot-rows-into-columns-in-standard-sql-without-vendor-specific-keywords-using-conditional-aggregation) |
-
----
-
-### 15 Fundamental Screening & Warm-Up Blueprints (#41–#55)
-
-These 15 high-frequency problems cover the basic screening queries asked in technical phone screens and early coding rounds (basic outer joins with NULLs, 3VL filters, date comparisons, relational division, cross-join matrix grids, string aggregation, and DML deletions).
+These 21 high-frequency problems cover the basic screening queries asked in technical phone screens and early coding rounds (basic outer joins with NULLs, 3VL filters, date comparisons, relational division, cross-join matrix grids, string aggregation, conditional pivoting, and DML deletions).
 
 ---
 
@@ -295,6 +272,112 @@ JOIN Activity a2
 GROUP BY a1.machine_id;
 ```
 > ⚠️ **Interview Trap:** Join on both `machine_id` AND `process_id` with `a1.activity_type = 'start'` and `a2.activity_type = 'end'` to cleanly align start and end events before aggregating.
+
+---
+
+### 56. 🔴 P0 [EASY] [LC 181: Employees Earning More Than Their Managers](https://leetcode.com/problems/employees-earning-more-than-their-managers/)
+* **Category / Pattern:** Self-Join Comparison.
+* **Problem Brief:** Find the names of employees who earn more than their direct manager.
+
+#### 🛠️ Production SQL Solution
+```sql
+SELECT e.name AS Employee
+FROM Employee e
+JOIN Employee m
+  ON e.managerId = m.id
+WHERE e.salary > m.salary;
+```
+> ⚠️ **Interview Trap:** Employees with `managerId IS NULL` (the CEO) are naturally excluded by the `INNER JOIN`, which is what we want here.
+
+---
+
+### 57. 🔴 P0 [EASY] [LC 183: Customers Who Never Order](https://leetcode.com/problems/customers-who-never-order/)
+* **Category / Pattern:** Anti-Join (`LEFT JOIN` + `IS NULL` / `NOT EXISTS`).
+* **Problem Brief:** Find all customers who have never placed an order.
+
+#### 🛠️ Production SQL Solution
+```sql
+SELECT c.name AS Customers
+FROM Customers c
+LEFT JOIN Orders o
+  ON c.id = o.customerId
+WHERE o.id IS NULL;
+```
+> ⚠️ **Interview Trap:** Avoid `WHERE c.id NOT IN (SELECT customerId FROM Orders)` unless you guard against `NULL` — if `Orders.customerId` contains even one `NULL`, `NOT IN` returns **0 rows** due to 3VL!
+
+---
+
+### 58. 🔴 P0 [MEDIUM] [LC 176: Second Highest Salary](https://leetcode.com/problems/second-highest-salary/)
+* **Category / Pattern:** Distinct Ranking & `NULL` Fallback.
+* **Problem Brief:** Return the second highest distinct salary from `Employee`. If there is no second highest salary, return `NULL`.
+
+#### 🛠️ Production SQL Solution
+```sql
+SELECT MAX(salary) AS SecondHighestSalary
+FROM Employee
+WHERE salary < (SELECT MAX(salary) FROM Employee);
+```
+> ⚠️ **Interview Trap:** A bare `SELECT DISTINCT salary ... LIMIT 1 OFFSET 1` returns **0 rows** (empty set) instead of `NULL` when only 1 distinct salary exists! Using `MAX()` (or wrapping the `LIMIT 1 OFFSET 1` in an outer `SELECT (...) AS SecondHighestSalary`) guarantees `NULL` is returned.
+
+---
+
+### 59. 🔴 P0 [EASY] [LC 182: Duplicate Emails](https://leetcode.com/problems/duplicate-emails/)
+* **Category / Pattern:** Duplicate Detection (`GROUP BY` + `HAVING`).
+* **Problem Brief:** Report all duplicate email addresses in the `Person` table (case-insensitive / non-null emails).
+
+#### 🛠️ Production SQL Solution
+```sql
+SELECT email AS Email
+FROM Person
+GROUP BY email
+HAVING COUNT(*) > 1;
+```
+> ⚠️ **Interview Trap:** Remember SQL execution order — `WHERE COUNT(*) > 1` fails because aggregates only exist after `GROUP BY`, so the filter must go in `HAVING`.
+
+---
+
+### 60. 🔴 P0 [EASY] [LC 1075: Project Employees I](https://leetcode.com/problems/project-employees-i/)
+* **Category / Pattern:** Join + Group Aggregation (`AVG` + `ROUND`).
+* **Problem Brief:** Report the average experience years of all employees for each `project_id`, rounded to 2 decimal places.
+
+#### 🛠️ Production SQL Solution
+```sql
+SELECT
+    p.project_id,
+    ROUND(AVG(e.experience_years), 2) AS average_years
+FROM Project p
+JOIN Employee e
+  ON p.employee_id = e.employee_id
+GROUP BY p.project_id;
+```
+> ⚠️ **Interview Trap:** In PostgreSQL, `ROUND(double precision, integer)` can error if `AVG` returns float — cast with `ROUND(AVG(e.experience_years)::numeric, 2)` when needed.
+
+---
+
+### 61. 🟠 P1 [EASY] [LC 1179: Reformat Department Table](https://leetcode.com/problems/reformat-department-table/)
+* **Category / Pattern:** Conditional Aggregation Pivoting (`CASE WHEN`).
+* **Problem Brief:** Reformat `Department(id, revenue, month)` so each `id` has 12 monthly columns (`Jan_Revenue` through `Dec_Revenue`), with `NULL` for missing months.
+
+#### 🛠️ Production SQL Solution
+```sql
+SELECT
+    id,
+    MAX(CASE WHEN month = 'Jan' THEN revenue END) AS Jan_Revenue,
+    MAX(CASE WHEN month = 'Feb' THEN revenue END) AS Feb_Revenue,
+    MAX(CASE WHEN month = 'Mar' THEN revenue END) AS Mar_Revenue,
+    MAX(CASE WHEN month = 'Apr' THEN revenue END) AS Apr_Revenue,
+    MAX(CASE WHEN month = 'May' THEN revenue END) AS May_Revenue,
+    MAX(CASE WHEN month = 'Jun' THEN revenue END) AS Jun_Revenue,
+    MAX(CASE WHEN month = 'Jul' THEN revenue END) AS Jul_Revenue,
+    MAX(CASE WHEN month = 'Aug' THEN revenue END) AS Aug_Revenue,
+    MAX(CASE WHEN month = 'Sep' THEN revenue END) AS Sep_Revenue,
+    MAX(CASE WHEN month = 'Oct' THEN revenue END) AS Oct_Revenue,
+    MAX(CASE WHEN month = 'Nov' THEN revenue END) AS Nov_Revenue,
+    MAX(CASE WHEN month = 'Dec' THEN revenue END) AS Dec_Revenue
+FROM Department
+GROUP BY id;
+```
+> ⚠️ **Interview Trap:** `MAX()` (or `SUM()`) collapses the 12 rows per `id` into 1 row while preserving `NULL` when a month is absent (because `CASE` without `ELSE` defaults to `NULL`).
 
 ---
 

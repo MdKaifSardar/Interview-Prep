@@ -1,4 +1,4 @@
-# SQL Technical Interview Master List (70 Questions)
+# SQL Technical Interview Master List (87 Questions)
 
 **Track:** Fresher → 0–1 YOE → Junior Full Stack / Backend / Data Engineer / Startup
 
@@ -84,24 +84,41 @@
 53. 🟠 P1 [Q] [LC 619: Biggest Single Number](https://leetcode.com/problems/biggest-single-number/) — Find the largest number that appears exactly once in a table, returning `NULL` if no single number exists.
 54. 🟠 P1 [Q] [LC 196: Delete Duplicate Emails](https://leetcode.com/problems/delete-duplicate-emails/) — Write a DML statement to delete all duplicate email records while keeping only the unique entry with the smallest ID.
 55. 🟠 P1 [Q] [LC 1661: Average Time of Process per Machine](https://leetcode.com/problems/average-time-of-process-per-machine/) — Compute the average processing time per machine by pivoting or joining start and end activity timestamps.
+56. 🔴 P0 [Q] [LC 181: Employees Earning More Than Their Managers](https://leetcode.com/problems/employees-earning-more-than-their-managers/) — Identify employees whose salary exceeds their manager's salary using a self-join (`e.managerId = m.id`).
+57. 🔴 P0 [Q] [LC 183: Customers Who Never Order](https://leetcode.com/problems/customers-who-never-order/) — Find customers with zero orders using an anti-join (`LEFT JOIN ... WHERE o.id IS NULL` or `NOT EXISTS`).
+58. 🔴 P0 [Q] [LC 176: Second Highest Salary](https://leetcode.com/problems/second-highest-salary/) — Return the second highest distinct salary (or `NULL` if none exists) using `MAX()` filtering or a scalar subquery.
+59. 🔴 P0 [Q] [LC 182: Duplicate Emails](https://leetcode.com/problems/duplicate-emails/) — Find all duplicate email addresses in `Person` using `GROUP BY email HAVING COUNT(*) > 1`.
+60. 🔴 P0 [Q] [LC 1075: Project Employees I](https://leetcode.com/problems/project-employees-i/) — Report the average experience years of all employees per project rounded to 2 decimal places (`JOIN` + `ROUND(AVG(...), 2)`).
+61. 🟠 P1 [Q] [LC 1179: Reformat Department Table](https://leetcode.com/problems/reformat-department-table/) — Pivot monthly revenue rows into 12 month columns per department using conditional aggregation (`MAX(CASE WHEN month = '...' THEN revenue END)`).
 
 ## Advanced High-ROI LeetCode Blueprints
 
-56. 🔴 P0 [Q] [LC 550: Game Play Analysis IV](https://leetcode.com/problems/game-play-analysis-iv/) — Calculate Day-1 user retention fraction: players who logged in again on the exact day after their very first login date.
-57. 🔴 P0 [Q] [LC 1204: Last Person to Fit in the Bus](https://leetcode.com/problems/last-person-to-fit-in-the-bus/) — Find the last person who can board a weight-constrained bus using a cumulative running sum with a threshold cutoff.
-58. 🔴 P0 [Q] [LC 1907: Count Salary Categories](https://leetcode.com/problems/count-salary-categories/) — Categorize bank accounts into salary tiers, preserving zero-count categories without dropping rows using `UNION ALL`.
-59. 🔴 P0 [Q] [LC 1164: Product Price at a Given Date](https://leetcode.com/problems/product-price-at-a-given-date/) — Retrieve product prices as of a specific historical date, falling back to initial default prices for products without prior updates.
-60. 🔴 P0 [Q] [LC 626: Exchange Seats](https://leetcode.com/problems/exchange-seats/) — Swap consecutive seat IDs for students, leaving the last student in place if the total count is odd.
-61. 🔴 P0 [Q] [LC 1934: Confirmation Rate](https://leetcode.com/problems/confirmation-rate/) — Calculate user signup confirmation rates using a `LEFT JOIN` and conditional average (`AVG(CASE WHEN action = 'confirmed' THEN 1 ELSE 0 END)`).
-62. 🟠 P1 [Q] [LC 1174: Immediate Food Delivery II](https://leetcode.com/problems/immediate-food-delivery-ii/) — Calculate the percentage of immediate orders among first-time customer orders.
-63. 🟠 P1 [Q] [LC 602: Friend Requests II: Who Has the Most Friends](https://leetcode.com/problems/friend-requests-ii-who-has-the-most-friends/) — Find the person with the most friends and their friend count by aggregating bidirectional friendship pairs with `UNION ALL`.
-64. 🟠 P1 [Q] [LC 1341: Movie Rating](https://leetcode.com/problems/movie-rating/) — Combine results for the most active reviewer and highest-rated movie in a specific month using `UNION ALL` across independent queries.
-65. 🔴 P0 [Q] [LC 1795: Rearrange Products Table](https://leetcode.com/problems/rearrange-products-table/) — Unpivot columns into rows without vendor-specific unpivot operators using `UNION ALL` while filtering out `NULL` store prices.
-66. 🔴 P0 [Q] [LC 1251: Average Selling Price](https://leetcode.com/problems/average-selling-price/) — Compute the weighted average selling price per product across dynamic date-range pricing intervals.
-67. 🟠 P1 [Q] [LC 1633: Percentage of Users Attended a Contest](https://leetcode.com/problems/percentage-of-users-attended-a-contest/) — Calculate contest attendance percentage rounded to two decimal places, ordered by percentage descending.
-68. 🟠 P1 [Q] [LC 610: Triangle Judgement](https://leetcode.com/problems/triangle-judgement/) — Validate whether three line segments can form a valid triangle using the Triangle Inequality Theorem (`x + y > z AND ...`).
-69. 🟠 P1 [Q] [LC 1667: Fix Names in a Table](https://leetcode.com/problems/fix-names-in-a-table/) — Fix string capitalization so only the first character is uppercase and the rest lowercase using `UPPER()`, `LOWER()`, and `SUBSTRING()`.
-70. 🟠 P1 [Q] [LC 1527: Patients With a Condition](https://leetcode.com/problems/patients-with-a-condition/) — Filter text fields for a specific medical prefix code using pattern matching (`LIKE 'DIAB1%' OR LIKE '% DIAB1%'`).
+62. 🔴 P0 [Q] [LC 550: Game Play Analysis IV](https://leetcode.com/problems/game-play-analysis-iv/) — Calculate Day-1 user retention fraction: players who logged in again on the exact day after their very first login date.
+63. 🔴 P0 [Q] [LC 1204: Last Person to Fit in the Bus](https://leetcode.com/problems/last-person-to-fit-in-the-bus/) — Find the last person who can board a weight-constrained bus using a cumulative running sum with a threshold cutoff.
+64. 🔴 P0 [Q] [LC 1907: Count Salary Categories](https://leetcode.com/problems/count-salary-categories/) — Categorize bank accounts into salary tiers, preserving zero-count categories without dropping rows using `UNION ALL`.
+65. 🔴 P0 [Q] [LC 1164: Product Price at a Given Date](https://leetcode.com/problems/product-price-at-a-given-date/) — Retrieve product prices as of a specific historical date, falling back to initial default prices for products without prior updates.
+66. 🔴 P0 [Q] [LC 626: Exchange Seats](https://leetcode.com/problems/exchange-seats/) — Swap consecutive seat IDs for students, leaving the last student in place if the total count is odd.
+67. 🔴 P0 [Q] [LC 1934: Confirmation Rate](https://leetcode.com/problems/confirmation-rate/) — Calculate user signup confirmation rates using a `LEFT JOIN` and conditional average (`AVG(CASE WHEN action = 'confirmed' THEN 1 ELSE 0 END)`).
+68. 🟠 P1 [Q] [LC 1174: Immediate Food Delivery II](https://leetcode.com/problems/immediate-food-delivery-ii/) — Calculate the percentage of immediate orders among first-time customer orders.
+69. 🟠 P1 [Q] [LC 602: Friend Requests II: Who Has the Most Friends](https://leetcode.com/problems/friend-requests-ii-who-has-the-most-friends/) — Find the person with the most friends and their friend count by aggregating bidirectional friendship pairs with `UNION ALL`.
+70. 🟠 P1 [Q] [LC 1341: Movie Rating](https://leetcode.com/problems/movie-rating/) — Combine results for the most active reviewer and highest-rated movie in a specific month using `UNION ALL` across independent queries.
+71. 🔴 P0 [Q] [LC 1795: Rearrange Products Table](https://leetcode.com/problems/rearrange-products-table/) — Unpivot columns into rows without vendor-specific unpivot operators using `UNION ALL` while filtering out `NULL` store prices.
+72. 🔴 P0 [Q] [LC 1251: Average Selling Price](https://leetcode.com/problems/average-selling-price/) — Compute the weighted average selling price per product across dynamic date-range pricing intervals.
+73. 🟠 P1 [Q] [LC 1633: Percentage of Users Attended a Contest](https://leetcode.com/problems/percentage-of-users-attended-a-contest/) — Calculate contest attendance percentage rounded to two decimal places, ordered by percentage descending.
+74. 🟠 P1 [Q] [LC 610: Triangle Judgement](https://leetcode.com/problems/triangle-judgement/) — Validate whether three line segments can form a valid triangle using the Triangle Inequality Theorem (`x + y > z AND ...`).
+75. 🟠 P1 [Q] [LC 1667: Fix Names in a Table](https://leetcode.com/problems/fix-names-in-a-table/) — Fix string capitalization so only the first character is uppercase and the rest lowercase using `UPPER()`, `LOWER()`, and `SUBSTRING()`.
+76. 🟠 P1 [Q] [LC 1527: Patients With a Condition](https://leetcode.com/problems/patients-with-a-condition/) — Filter text fields for a specific medical prefix code using pattern matching (`LIKE 'DIAB1%' OR LIKE '% DIAB1%'`).
+77. 🔴 P0 [Q] [LC 177: Nth Highest Salary](https://leetcode.com/problems/nth-highest-salary/) — Return the $N$-th highest distinct salary using `DENSE_RANK() OVER (ORDER BY salary DESC)` or `LIMIT 1 OFFSET N-1`.
+78. 🔴 P0 [Q] [LC 180: Consecutive Numbers](https://leetcode.com/problems/consecutive-numbers/) — Find numbers appearing at least three times consecutively using `LAG()` / `LEAD()` window offsets.
+79. 🟠 P1 [Q] [LC 1321: Restaurant Growth](https://leetcode.com/problems/restaurant-growth/) — Compute a 7-day moving sum and average across daily totals using `ROWS` / `RANGE BETWEEN 6 PRECEDING AND CURRENT ROW`.
+80. 🟠 P1 [Q] [LC 585: Investments in 2016](https://leetcode.com/problems/investments-in-2016/) — Sum policy values matching shared `tiv_2015` and unique `(lat, lon)` coordinates using dual `COUNT(*) OVER (PARTITION BY ...)` windows.
+81. 🟠 P1 [Q] [LC 1270: All People Report to the Given Manager](https://leetcode.com/problems/all-people-report-to-the-given-manager/) — Traverse an employee reporting hierarchy up to 3 levels deep using self-joins or a recursive CTE.
+82. 🔴 P0 [Q] [LC 178: Rank Scores](https://leetcode.com/problems/rank-scores/) — Rank scores from highest to lowest without gaps between ties using `DENSE_RANK() OVER (ORDER BY score DESC)`.
+83. 🔴 P0 [Q] [LC 185: Department Top Three Salaries](https://leetcode.com/problems/department-top-three-salaries/) — Find employees earning top 3 distinct salaries per department using `DENSE_RANK() OVER (PARTITION BY departmentId ORDER BY salary DESC)`.
+84. 🟠 P1 [Q] [LC 534: Game Play Analysis III](https://leetcode.com/problems/game-play-analysis-iii/) — Compute cumulative games played per player over time using `SUM(games_played) OVER (PARTITION BY player_id ORDER BY event_date)`.
+85. 🔴 P0 [Q] [LC 1193: Monthly Transactions I](https://leetcode.com/problems/monthly-transactions-i/) — Aggregate monthly transaction counts, approved counts, and totals per country using conditional aggregation (`SUM(CASE WHEN state = 'approved' ...)`).
+86. 🟠 P1 [Q] [LC 1285: Find the Start and End Number of Continuous Ranges](https://leetcode.com/problems/find-the-start-and-end-number-of-continuous-ranges/) — Group contiguous integer sequences into `[start_id, end_id]` ranges using the `log_id - ROW_NUMBER() OVER (ORDER BY log_id)` Gaps & Islands trick.
+87. 🟠 P1 [Q] [LC 1454: Active Users](https://leetcode.com/problems/active-users/) — Identify users logging in for 5 or more consecutive days by deduplicating `(id, login_date)` and applying the date-minus-`ROW_NUMBER()` Gaps & Islands pattern.
 
 ---
 
