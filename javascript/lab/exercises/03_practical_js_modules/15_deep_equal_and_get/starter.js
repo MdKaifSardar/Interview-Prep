@@ -1,38 +1,40 @@
 function deepEqual(a, b) {
   if (Object.is(a, b)) return true;
-
   if (
-    a == null ||
-    b == null ||
+    a === null ||
+    b === null ||
     typeof a !== "object" ||
     typeof b !== "object"
   ) {
     return false;
   }
-
-  const keyA = Object.keys(a);
-  const keyB = Object.keys(b);
-  if (keyA.length !== keyB.length || Array.isArray(a) !== Array.isArray(b)) {
+  if (Array.isArray(a) !== Array.isArray(b)) {
     return false;
   }
 
-  for (let key of keyA) {
-    if (!Object.hasOwn(b, key) || !deepEqual(a[key], b[key])) return false;
+  const keysA = Object.keys(a);
+  const keysB = Object.keys(b);
+  if (keysA.length !== keysB.length) return false;
+
+  for (const key of keysA) {
+    if (!Object.prototype.hasOwnProperty.call(b, key)) return false;
+    if (!deepEqual(a[key], b[key])) return false;
   }
   return true;
 }
 
 function get(obj, path, defaultValue) {
-  let keys = [];
-  if (!Array.isArray(path)) {
-    keys = path.replace(/\[(\w+)\]/g, ".$1").split(".");
-  } else {
-    keys = path;
-  }
+  if (obj == null || path == null) return defaultValue;
+  if (typeof obj != "object") throw new TypeError("passed object type issue");
+  let parts = Array.isArray(path)
+    ? path
+    : path.replace(/\[(\w+)\]/g, ".$1").split(".");
+
+  if (path == null) return defaultValue;
   let curr = obj;
-  for (let key of keys) {
+  for (let part of parts) {
+    curr = curr[part];
     if (curr == null) return defaultValue;
-    curr = curr[key];
   }
   return curr === undefined ? defaultValue : curr;
 }

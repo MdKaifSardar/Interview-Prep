@@ -1,8 +1,6 @@
 function flatten(arr, depth = Infinity) {
-  let result = [];
-  if (depth <= 0) {
-    return arr;
-  }
+  if (depth <= 0) return [...arr];
+  const result = [];
   for (let item of arr) {
     if (Array.isArray(item)) {
       result.push(...flatten(item, depth - 1));
