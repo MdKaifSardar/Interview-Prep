@@ -1,6 +1,6 @@
-# SQL Master Answer Key — Index (70 Questions)
+# SQL Master Answer Key — Index (87 Questions)
 
-Companion answer key to [sql-interview-questions.md](sql-interview-questions.md) covering all **70 high-yield questions & problems**. Every answer strictly follows our standardized 4-part framework designed for rapid revision AND deep conceptual mastery:
+Companion answer key to [sql-interview-questions.md](sql-interview-questions.md) covering all **87 high-yield questions & problems**. Every answer strictly follows our standardized 4-part framework designed for rapid revision AND deep conceptual mastery:
 1. **TL;DR:** 1–2 sentence summary of the logic or SQL solution.
 2. **💡 Core Concept & Explanation:** Intuitive breakdown of the relational mechanics, execution steps, or mathematical logic.
 3. **🛠️ Schema & Tested Query:** Clean DDL schema setup, example table data, tested SQL query (PostgreSQL & MySQL compatible), and output table.
@@ -24,10 +24,10 @@ Answers are split into modular section guides for fast sequential drilling on mo
 | 6 | [6. Window Functions — Running Aggregates & Sequential Patterns](answers/06-window-functions-running-aggregates-and-frames.md) | #26 – #30 | 5 |
 | 7 | [7. Conditional Logic, Pivoting & Data Transformation](answers/07-conditional-logic-pivoting-and-transforms.md) | #31 – #35 | 5 |
 | 8 | [8. Set Operations, DML & Query Performance Optimization](answers/08-set-operations-and-query-optimization.md) | #36 – #40 | 5 |
-| 9 | [9. Fundamental Screening & Warm-Up Blueprints](answers/09-fundamental-screening-and-warmup-blueprints.md) | #41 – #55 | 15 |
-| 10 | [10. Advanced High-ROI LeetCode Blueprints](answers/10-advanced-high-roi-leetcode-blueprints.md) | #56 – #70 | 15 |
+| 9 | [9. Fundamental Screening & Warm-Up Blueprints](answers/09-fundamental-screening-and-warmup-blueprints.md) | #41 – #61 | 21 |
+| 10 | [10. Advanced High-ROI LeetCode Blueprints](answers/10-advanced-high-roi-leetcode-blueprints.md) | #62 – #87 | 26 |
 
-**Total: 70 Questions**
+**Total: 87 Questions**
 
 ---
 

@@ -1,4 +1,4 @@
-# SQL Technical Interview Module (70 Questions)
+# SQL Technical Interview Module (87 Questions)
 
 Comprehensive, production-grade interview preparation guide covering practical SQL query writing, set-based logic, window functions, recursive CTEs, index SARGability, and query plan optimization.
 
@@ -6,7 +6,7 @@ Comprehensive, production-grade interview preparation guide covering practical S
 
 ## 📚 Core Resources
 
-- **Questions Master Sheet:** [sql-interview-questions.md](sql-interview-questions.md) (70 Questions)
+- **Questions Master Sheet:** [sql-interview-questions.md](sql-interview-questions.md) (87 Questions)
 - **Master Answer Key (Index):** [sql-interview-answers.md](sql-interview-answers.md) (Paginated 10-section breakdown)
 - **Interactive Practice Lab:** [lab/README.md](lab/README.md) (Local in-memory drills for paywalled & missing LeetCode questions)
 
@@ -24,7 +24,7 @@ Comprehensive, production-grade interview preparation guide covering practical S
 | 06 | [6. Window Functions — Running Aggregates & Sequential Patterns](answers/06-window-functions-running-aggregates-and-frames.md) | #26 – #30 | 5 |
 | 07 | [7. Conditional Logic, Pivoting & Data Transformation](answers/07-conditional-logic-pivoting-and-transforms.md) | #31 – #35 | 5 |
 | 08 | [8. Set Operations, DML & Query Performance Optimization](answers/08-set-operations-and-query-optimization.md) | #36 – #40 | 5 |
-| 09 | [9. Fundamental Screening & Warm-Up Blueprints](answers/09-fundamental-screening-and-warmup-blueprints.md) | #41 – #55 | 15 |
-| 10 | [10. Advanced High-ROI LeetCode Blueprints](answers/10-advanced-high-roi-leetcode-blueprints.md) | #56 – #70 | 15 |
+| 09 | [9. Fundamental Screening & Warm-Up Blueprints](answers/09-fundamental-screening-and-warmup-blueprints.md) | #41 – #61 | 21 |
+| 10 | [10. Advanced High-ROI LeetCode Blueprints](answers/10-advanced-high-roi-leetcode-blueprints.md) | #62 – #87 | 26 |
 
-**Total: 70 Questions**
+**Total: 87 Questions**
