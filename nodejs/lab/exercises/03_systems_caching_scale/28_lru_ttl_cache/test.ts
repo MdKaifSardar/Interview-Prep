@@ -1,10 +1,12 @@
-const { test } = require('node:test');
-const assert = require('node:assert');
-const target = process.env.TEST_SOLUTION ? './solution.js' : './starter.js';
-const { LruTtlCache } = require(target);
+// test.ts
+import { test } from 'node:test';
+import assert from 'node:assert';
+
+type Target = typeof import('./starter');
+const { LruTtlCache }: Target = require(process.env.TEST_SOLUTION ? './solution' : './starter');
 
 test('NODE-28: O(1) LRU + TTL cache evicts least recently used and expired entries', async () => {
-  const cache = new LruTtlCache(2);
+  const cache = new LruTtlCache<string, number>(2);
 
   cache.set('a', 1);
   cache.set('b', 2);

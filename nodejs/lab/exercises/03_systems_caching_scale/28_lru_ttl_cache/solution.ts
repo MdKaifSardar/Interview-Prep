@@ -1,25 +1,30 @@
-class LruTtlCache {
-  constructor(maxSize) {
+// solution.ts
+type Entry<V> = { value: V; expiresAt: number };
+
+export class LruTtlCache<K = string, V = unknown> {
+  private readonly maxSize: number;
+  private cache = new Map<K, Entry<V>>();
+
+  constructor(maxSize: number) {
     if (!Number.isInteger(maxSize) || maxSize < 1) {
       throw new RangeError('maxSize must be a positive integer');
     }
     this.maxSize = maxSize;
-    this.cache = new Map();
   }
 
-  _isExpired(entry) {
+  private isExpired(entry: Entry<V>): boolean {
     return entry.expiresAt !== Infinity && Date.now() >= entry.expiresAt;
   }
 
-  _purgeExpired() {
+  private purgeExpired(): void {
     for (const [k, entry] of this.cache) {
-      if (this._isExpired(entry)) {
+      if (this.isExpired(entry)) {
         this.cache.delete(k);
       }
     }
   }
 
-  set(key, value, ttlMs) {
+  set(key: K, value: V, ttlMs?: number): void {
     const expiresAt = ttlMs != null ? Date.now() + ttlMs : Infinity;
     if (this.cache.has(key)) {
       this.cache.delete(key);
@@ -27,18 +32,20 @@ class LruTtlCache {
     this.cache.set(key, { value, expiresAt });
 
     if (this.cache.size > this.maxSize) {
-      this._purgeExpired();
+      this.purgeExpired();
       while (this.cache.size > this.maxSize) {
+        // keys() iterates oldest-first; .value is K | undefined when the map is empty
         const oldestKey = this.cache.keys().next().value;
+        if (oldestKey === undefined) break;
         this.cache.delete(oldestKey);
       }
     }
   }
 
-  get(key) {
+  get(key: K): V | undefined {
     const entry = this.cache.get(key);
     if (!entry) return undefined;
-    if (this._isExpired(entry)) {
+    if (this.isExpired(entry)) {
       this.cache.delete(key);
       return undefined;
     }
@@ -48,20 +55,18 @@ class LruTtlCache {
     return entry.value;
   }
 
-  has(key) {
+  has(key: K): boolean {
     const entry = this.cache.get(key);
     if (!entry) return false;
-    if (this._isExpired(entry)) {
+    if (this.isExpired(entry)) {
       this.cache.delete(key);
       return false;
     }
     return true;
   }
 
-  size() {
-    this._purgeExpired();
+  size(): number {
+    this.purgeExpired();
     return this.cache.size;
   }
 }
-
-module.exports = { LruTtlCache };

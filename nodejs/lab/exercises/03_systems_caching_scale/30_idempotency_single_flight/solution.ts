@@ -1,10 +1,23 @@
-function createSingleFlight() {
-  const inFlight = new Map();
+// solution.ts
+import type { RequestHandler } from 'express';
+
+export type SingleFlight = {
+  run<T>(key: string, fn: () => Promise<T> | T): Promise<T>;
+};
+
+export type IdempotencyRecord =
+  | { status: 'IN_PROGRESS' }
+  | { status: 'COMPLETED'; statusCode: number; body: unknown };
+
+export function createSingleFlight(): SingleFlight {
+  // One map holds promises of different T — store as unknown, cast back on read
+  const inFlight = new Map<string, Promise<unknown>>();
 
   return {
-    run(key, fn) {
-      if (inFlight.has(key)) {
-        return inFlight.get(key);
+    run<T>(key: string, fn: () => Promise<T> | T): Promise<T> {
+      const existing = inFlight.get(key);
+      if (existing) {
+        return existing as Promise<T>;
       }
 
       const promise = Promise.resolve()
@@ -19,7 +32,9 @@ function createSingleFlight() {
   };
 }
 
-function createIdempotencyMiddleware(store = new Map()) {
+export function createIdempotencyMiddleware(
+  store: Map<string, IdempotencyRecord> = new Map(),
+): RequestHandler {
   const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
 
   return (req, res, next) => {
@@ -31,18 +46,21 @@ function createIdempotencyMiddleware(store = new Map()) {
     const existing = store.get(key);
     if (existing) {
       if (existing.status === 'COMPLETED') {
-        return res.status(existing.statusCode).json(existing.body);
+        // narrowed: statusCode + body are available here
+        res.status(existing.statusCode).json(existing.body);
+        return;
       }
-      return res.status(409).json({
+      res.status(409).json({
         error: 'Request with this Idempotency-Key is already in progress',
       });
+      return;
     }
 
     store.set(key, { status: 'IN_PROGRESS' });
     let completed = false;
     const origJson = res.json.bind(res);
 
-    res.json = (body) => {
+    res.json = (body?: unknown) => {
       completed = true;
       store.set(key, {
         status: 'COMPLETED',
@@ -61,5 +79,3 @@ function createIdempotencyMiddleware(store = new Map()) {
     next();
   };
 }
-
-module.exports = { createSingleFlight, createIdempotencyMiddleware };

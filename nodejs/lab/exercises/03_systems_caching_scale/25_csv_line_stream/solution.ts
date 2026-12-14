@@ -1,12 +1,21 @@
-// solution.js
-async function parseCsvStream(readable, { batchSize = 100, onBatch } = {}) {
-  const rows = [];
-  let batch = [];
+// solution.ts
+export type CsvRow = Record<string, string>;
+export type CsvSource = AsyncIterable<Buffer | string>;
+export type BatchHandler = (batch: CsvRow[]) => Promise<void> | void;
+
+export function parseCsvStream(readable: CsvSource, options: { batchSize?: number; onBatch: BatchHandler }): Promise<number>;
+export function parseCsvStream(readable: CsvSource, options?: { batchSize?: number }): Promise<CsvRow[]>;
+export async function parseCsvStream(
+  readable: CsvSource,
+  { batchSize = 100, onBatch }: { batchSize?: number; onBatch?: BatchHandler } = {},
+): Promise<CsvRow[] | number> {
+  const rows: CsvRow[] = [];
+  let batch: CsvRow[] = [];
   let totalRows = 0;
   let buffer = '';
-  let headers = null;
+  let headers: string[] | null = null;
 
-  async function processLine(rawLine) {
+  async function processLine(rawLine: string): Promise<void> {
     const line = rawLine.trim();
     if (!line) return;
 
@@ -16,7 +25,7 @@ async function parseCsvStream(readable, { batchSize = 100, onBatch } = {}) {
       return;
     }
 
-    const row = {};
+    const row: CsvRow = {};
     headers.forEach((h, i) => {
       row[h] = cols[i] || '';
     });
@@ -39,7 +48,7 @@ async function parseCsvStream(readable, { batchSize = 100, onBatch } = {}) {
     buffer += chunk.toString();
     const lines = buffer.split('\n');
     // Keep last partial line in buffer until next chunk or stream end
-    buffer = lines.pop();
+    buffer = lines.pop() ?? '';
 
     for (const rawLine of lines) {
       await processLine(rawLine);
@@ -47,7 +56,7 @@ async function parseCsvStream(readable, { batchSize = 100, onBatch } = {}) {
   }
 
   // Flush final line left in buffer
-  if (buffer && buffer.trim()) {
+  if (buffer.trim()) {
     await processLine(buffer);
   }
 
@@ -58,5 +67,3 @@ async function parseCsvStream(readable, { batchSize = 100, onBatch } = {}) {
 
   return onBatch ? totalRows : rows;
 }
-
-module.exports = { parseCsvStream };

@@ -1,9 +1,12 @@
-const { test } = require('node:test');
-const assert = require('node:assert');
-const express = require('express');
-const request = require('supertest');
-const target = process.env.TEST_SOLUTION ? './solution.js' : './starter.js';
-const { createSingleFlight, createIdempotencyMiddleware } = require(target);
+// test.ts
+import { test } from 'node:test';
+import assert from 'node:assert';
+import express from 'express';
+import request from 'supertest';
+import type { Response as TestResponse } from 'supertest';
+
+type Target = typeof import('./starter');
+const { createSingleFlight, createIdempotencyMiddleware }: Target = require(process.env.TEST_SOLUTION ? './solution' : './starter');
 
 test('NODE-30: Single-flight deduplication and Idempotency-Key middleware', async (t) => {
   await t.test('1. Single-flight shares concurrent promise and resets after completion', async () => {
@@ -16,11 +19,7 @@ test('NODE-30: Single-flight deduplication and Idempotency-Key middleware', asyn
       return `run-${executions}`;
     };
 
-    const [a, b, c] = await Promise.all([
-      sf.run('user:1', work),
-      sf.run('user:1', work),
-      sf.run('user:1', work),
-    ]);
+    const [a, b, c] = await Promise.all([sf.run('user:1', work), sf.run('user:1', work), sf.run('user:1', work)]);
     assert.strictEqual(executions, 1);
     assert.deepStrictEqual([a, b, c], ['run-1', 'run-1', 'run-1']);
 
@@ -45,10 +44,10 @@ test('NODE-30: Single-flight deduplication and Idempotency-Key middleware', asyn
     // Two overlapping requests with the same key: 1 succeeds, 1 gets 409
     const [first, overlap] = await Promise.all([
       request(app).post('/pay').set('Idempotency-Key', 'key-123').send({ amount: 500 }),
-      new Promise((resolve) =>
+      new Promise<TestResponse>((resolve) =>
         setTimeout(() => {
           resolve(request(app).post('/pay').set('Idempotency-Key', 'key-123').send({ amount: 500 }));
-        }, 10)
+        }, 10),
       ),
     ]);
 

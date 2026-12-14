@@ -1,7 +1,9 @@
-const { test } = require('node:test');
-const assert = require('node:assert');
-const target = process.env.TEST_SOLUTION ? './solution.js' : './starter.js';
-const { withTimeout, retryWithBackoff } = require(target);
+// test.ts
+import { test } from 'node:test';
+import assert from 'node:assert';
+
+type Target = typeof import('./starter');
+const { withTimeout, retryWithBackoff }: Target = require(process.env.TEST_SOLUTION ? './solution' : './starter');
 
 test('NODE-29: Retry with exponential backoff and AbortController timeout', async (t) => {
   await t.test('1. withTimeout aborts signal and rejects with TimeoutError when too slow', async () => {
@@ -10,35 +12,33 @@ test('NODE-29: Retry with exponential backoff and AbortController timeout', asyn
       () =>
         withTimeout(
           (signal) =>
-            new Promise((resolve) => {
+            new Promise<string>((resolve) => {
               signal.addEventListener('abort', () => {
                 aborted = true;
               });
               const timer = setTimeout(() => resolve('late'), 200);
               timer.unref();
             }),
-          20
+          20,
         ),
-      (err) => err.name === 'TimeoutError'
+      (err) => (err as Error).name === 'TimeoutError',
     );
     assert.strictEqual(aborted, true);
   });
 
   await t.test('2. retryWithBackoff retries transient errors with backoff and stops on non-retryable', async () => {
     let attempts = 0;
-    const timestamps = [];
+    const timestamps: number[] = [];
     const result = await retryWithBackoff(
       async () => {
         timestamps.push(Date.now());
         attempts++;
         if (attempts < 3) {
-          const e = new Error('transient');
-          e.retryable = true;
-          throw e;
+          throw Object.assign(new Error('transient'), { retryable: true });
         }
         return 'ok';
       },
-      { retries: 3, baseDelayMs: 15, factor: 2 }
+      { retries: 3, baseDelayMs: 15, factor: 2 },
     );
     assert.strictEqual(result, 'ok');
     assert.strictEqual(attempts, 3);
@@ -50,13 +50,12 @@ test('NODE-29: Retry with exponential backoff and AbortController timeout', asyn
         retryWithBackoff(
           async () => {
             fatalAttempts++;
-            const err = new Error('bad request');
-            err.status = 400;
-            throw err;
+            throw Object.assign(new Error('bad request'), { status: 400 });
           },
-          { retries: 3, baseDelayMs: 10, shouldRetry: (err) => err.status !== 400 }
+          // err is `unknown` — narrow before reading .status
+          { retries: 3, baseDelayMs: 10, shouldRetry: (err) => (err as { status?: number }).status !== 400 },
         ),
-      /bad request/
+      /bad request/,
     );
     assert.strictEqual(fatalAttempts, 1);
   });

@@ -1,11 +1,12 @@
-// test.js
-const { test } = require('node:test');
-const assert = require('node:assert');
-const target = process.env.TEST_SOLUTION ? './solution.js' : './starter.js';
-const { TtlCache } = require(target);
+// test.ts
+import { test } from 'node:test';
+import assert from 'node:assert';
+
+type Target = typeof import('./starter');
+const { TtlCache }: Target = require(process.env.TEST_SOLUTION ? './solution' : './starter');
 
 test('NODE-26: In-memory TTL cache stores values and evicts expired keys', async () => {
-  const cache = new TtlCache();
+  const cache = new TtlCache<string, string>();
 
   cache.set('key1', 'active_value', 100);
   cache.set('key2', 'persistent_value');

@@ -1,10 +1,23 @@
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// solution.ts
+export type RetryOptions = {
+  retries?: number;
+  baseDelayMs?: number;
+  factor?: number;
+  maxDelayMs?: number;
+  timeoutMs?: number;
+  shouldRetry?: (err: unknown) => boolean;
+};
 
-async function withTimeout(fn, timeoutMs) {
+const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+
+export async function withTimeout<T>(
+  fn: (signal: AbortSignal) => Promise<T> | T,
+  timeoutMs: number,
+): Promise<T> {
   const controller = new AbortController();
-  let timerId;
+  let timerId: NodeJS.Timeout | undefined;
 
-  const timeoutPromise = new Promise((_, reject) => {
+  const timeoutPromise = new Promise<never>((_, reject) => {
     timerId = setTimeout(() => {
       controller.abort();
       const err = new Error(`Operation timed out after ${timeoutMs}ms`);
@@ -20,7 +33,10 @@ async function withTimeout(fn, timeoutMs) {
   }
 }
 
-async function retryWithBackoff(fn, options = {}) {
+export async function retryWithBackoff<T>(
+  fn: (signal?: AbortSignal) => Promise<T> | T,
+  options: RetryOptions = {},
+): Promise<T> {
   const {
     retries = 3,
     baseDelayMs = 20,
@@ -30,7 +46,7 @@ async function retryWithBackoff(fn, options = {}) {
     shouldRetry = () => true,
   } = options;
 
-  let lastError;
+  let lastError: unknown;
   for (let attempt = 0; attempt <= retries; attempt++) {
     try {
       if (timeoutMs != null) {
@@ -48,5 +64,3 @@ async function retryWithBackoff(fn, options = {}) {
   }
   throw lastError;
 }
-
-module.exports = { withTimeout, retryWithBackoff };

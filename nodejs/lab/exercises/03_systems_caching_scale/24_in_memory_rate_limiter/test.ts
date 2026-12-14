@@ -1,15 +1,16 @@
-// test.js
-const { test } = require('node:test');
-const assert = require('node:assert');
-const express = require('express');
-const request = require('supertest');
-const target = process.env.TEST_SOLUTION ? './solution.js' : './starter.js';
-const { createRateLimiter } = require(target);
+// test.ts
+import { test } from 'node:test';
+import assert from 'node:assert';
+import express from 'express';
+import request from 'supertest';
+
+type Target = typeof import('./starter');
+const { createRateLimiter }: Target = require(process.env.TEST_SOLUTION ? './solution' : './starter');
 
 test('NODE-24: Rate limiter enforces limit and blocks excessive requests with 429', async () => {
   const app = express();
   app.use(createRateLimiter({ maxRequests: 3, windowMs: 200 }));
-  app.get('/api', (req, res) => res.json({ ok: true }));
+  app.get('/api', (_req, res) => res.json({ ok: true }));
 
   // Requests 1, 2, 3 should succeed
   for (let i = 0; i < 3; i++) {

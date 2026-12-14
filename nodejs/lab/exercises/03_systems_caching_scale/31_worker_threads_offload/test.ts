@@ -1,7 +1,9 @@
-const { test } = require('node:test');
-const assert = require('node:assert');
-const target = process.env.TEST_SOLUTION ? './solution.js' : './starter.js';
-const { countPrimes, runInWorker } = require(target);
+// test.ts
+import { test } from 'node:test';
+import assert from 'node:assert';
+
+type Target = typeof import('./starter');
+const { countPrimes, runInWorker }: Target = require(process.env.TEST_SOLUTION ? './solution' : './starter');
 
 test('NODE-31: Offloads CPU work to worker_threads without blocking event loop', async (t) => {
   await t.test('1. Computes prime counts off main thread while timers remain responsive', async () => {
