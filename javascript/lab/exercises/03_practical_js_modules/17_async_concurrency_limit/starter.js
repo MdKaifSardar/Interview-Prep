@@ -1,24 +1,23 @@
 async function runWithConcurrencyLimit(tasks, limit) {
-  if (!Number.isInteger(limit) || limit < 1) {
-    throw new RangeError("Limit must be a positive integer");
-  }
-  if (tasks.length == 0) {
-    return [];
-  }
+  if (!Array.isArray(tasks)) throw new TypeError("tasks must be an object");
+  if (!Number.isInteger(limit) || limit < 1)
+    throw new RangeError("limit must be a pos integet");
+  if (tasks.length === 0) return [];
   let result = [];
   let idx = 0;
-  async function worker() {
+  const worker = async () => {
     while (idx < tasks.length) {
       const curr = idx++;
       result[curr] = await tasks[curr]();
     }
+  };
+
+  let calls = [];
+  const count = min(limit, tasks.length);
+  for (let i = 0; i < limit; i++) {
+    calls.push(worker());
   }
-
-  const workers = Array.from({ length: Math.min(limit, tasks.length) }, () =>
-    worker(),
-  );
-
-  await Promise.all(workers);
+  await Promise.all(calls);
   return result;
 }
 
