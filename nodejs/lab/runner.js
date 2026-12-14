@@ -15,7 +15,7 @@ function getSections() {
   for (const entry of entries) {
     const entryPath = path.join(EXERCISES_DIR, entry);
     // Support legacy flat drill folder if present
-    if (fs.existsSync(path.join(entryPath, 'test.js'))) {
+    if (fs.existsSync(path.join(entryPath, 'test.ts'))) {
       let defaultSec = sections.find(s => s.name === 'general');
       if (!defaultSec) {
         defaultSec = { name: 'general', num: null, drills: [] };
@@ -28,7 +28,7 @@ function getSections() {
     const drills = fs.readdirSync(entryPath)
       .filter(name => {
         const fullPath = path.join(entryPath, name);
-        return fs.statSync(fullPath).isDirectory() && fs.existsSync(path.join(fullPath, 'test.js'));
+        return fs.statSync(fullPath).isDirectory() && fs.existsSync(path.join(fullPath, 'test.ts'));
       })
       .sort()
       .map(name => makeDrill(entry, name));
@@ -48,8 +48,8 @@ function getSections() {
 function makeDrill(sectionName, drillName) {
   const match = drillName.match(/^(\d+)_/);
   const relTestPath = sectionName
-    ? path.join('exercises', sectionName, drillName, 'test.js')
-    : path.join('exercises', drillName, 'test.js');
+    ? path.join('exercises', sectionName, drillName, 'test.ts')
+    : path.join('exercises', drillName, 'test.ts');
   return {
     name: drillName,
     num: match ? parseInt(match[1], 10) : null,
@@ -64,14 +64,14 @@ function printHelp(sections) {
   console.log('       NODE.JS TECHNICAL INTERVIEW DRILLS RUNNER       ');
   console.log('======================================================');
   console.log('Usage:');
-  console.log('  node runner.js <drill-number-or-name>              Run tests for starter.js');
-  console.log('  node runner.js <drill-number-or-name> --solution   Run tests for solution.js');
+  console.log('  node runner.js <drill-number-or-name>              Run tests for starter.ts');
+  console.log('  node runner.js <drill-number-or-name> --solution   Run tests for solution.ts');
   console.log('  node runner.js section <1|2|3|name> [--solution]   Run all drills in a section');
   console.log('  node runner.js all [--solution]                    Run tests for all drills');
-  console.log('  node runner.js reset <drill|section <n>|all>       Reset starter.js from templates/');
+  console.log('  node runner.js reset <drill|section <n>|all>       Reset starter.ts from templates/');
   console.log('  node runner.js list                                List all sections & drills\n');
   console.log('Flags:');
-  console.log('  --solution, -s    Validate solution.js instead of starter.js\n');
+  console.log('  --solution, -s    Validate solution.ts instead of starter.ts\n');
   console.log('Available Sections & Drills:');
   for (const sec of sections) {
     console.log(`\n  [${sec.name}] (${sec.drills.length} drills)`);
@@ -84,7 +84,7 @@ function printHelp(sections) {
 }
 
 function runTestFiles(testPaths, testEnv) {
-  const res = spawnSync('node', ['--test', '--test-reporter=spec', ...testPaths], {
+  const res = spawnSync('node', ['--import', 'tsx', '--test', '--test-reporter=spec', ...testPaths], {
     stdio: 'inherit',
     cwd: __dirname,
     env: testEnv,
@@ -114,17 +114,17 @@ function resetDrills(drills) {
   let resetCount = 0;
   for (const d of drills) {
     const tplPath = d.section
-      ? path.join(TEMPLATES_DIR, d.section, d.name, 'starter.js')
-      : path.join(TEMPLATES_DIR, d.name, 'starter.js');
+      ? path.join(TEMPLATES_DIR, d.section, d.name, 'starter.ts')
+      : path.join(TEMPLATES_DIR, d.name, 'starter.ts');
     const destPath = d.section
-      ? path.join(EXERCISES_DIR, d.section, d.name, 'starter.js')
-      : path.join(EXERCISES_DIR, d.name, 'starter.js');
+      ? path.join(EXERCISES_DIR, d.section, d.name, 'starter.ts')
+      : path.join(EXERCISES_DIR, d.name, 'starter.ts');
     if (!fs.existsSync(tplPath)) {
       console.error(`  ❌ Missing template for ${d.relPath}`);
       continue;
     }
     fs.copyFileSync(tplPath, destPath);
-    console.log(`  ↺ Reset ${d.relPath}/starter.js`);
+    console.log(`  ↺ Reset ${d.relPath}/starter.ts`);
     resetCount++;
   }
   console.log(`\n✅ Reset ${resetCount}/${drills.length} starter file(s) from templates/.\n`);
@@ -144,7 +144,7 @@ if (cleanArgs.length === 0 || cleanArgs[0] === 'list' || cleanArgs[0] === '--hel
 }
 
 const target = cleanArgs[0].toLowerCase();
-const targetMode = isSolution ? 'solution.js' : 'starter.js';
+const targetMode = isSolution ? 'solution.ts' : 'starter.ts';
 const testEnv = { ...process.env };
 if (isSolution) {
   testEnv.TEST_SOLUTION = '1';

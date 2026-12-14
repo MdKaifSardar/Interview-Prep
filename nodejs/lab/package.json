@@ -6,10 +6,15 @@
   "scripts": {
     "test": "node runner.js all",
     "test:solution": "node runner.js all --solution",
-    "test:watch": "node --test --watch exercises/*/*/test.js",
-    "lab": "node runner.js"
+    "test:watch": "node --import tsx --test --watch exercises/*/*/test.ts",
+    "lab": "node runner.js",
+    "typecheck": "tsc -p ."
   },
-  "keywords": ["nodejs", "interview-prep", "coding-drills"],
+  "keywords": [
+    "nodejs",
+    "interview-prep",
+    "coding-drills"
+  ],
   "author": "",
   "license": "ISC",
   "dependencies": {
@@ -18,5 +23,14 @@
     "jsonwebtoken": "^9.0.2",
     "supertest": "^7.0.0",
     "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/express": "^4.17.25",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^26.6.12",
+    "@types/supertest": "^7.2.1",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2"
   }
 }
