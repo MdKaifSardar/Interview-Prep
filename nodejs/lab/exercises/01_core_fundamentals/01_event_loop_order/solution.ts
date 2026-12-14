@@ -1,8 +1,8 @@
-// solution.js
-function collectExecutionOrder() {
+// solution.ts
+export function collectExecutionOrder(): Promise<string[]> {
   return new Promise((resolve) => {
     setImmediate(() => {
-      const logs = [];
+      const logs: string[] = [];
 
       logs.push('sync');
 
@@ -24,7 +24,7 @@ function collectExecutionOrder() {
         checkDone();
       });
 
-      function checkDone() {
+      function checkDone(): void {
         if (logs.length === 5) {
           resolve(logs);
         }
@@ -32,5 +32,3 @@ function collectExecutionOrder() {
     });
   });
 }
-
-module.exports = { collectExecutionOrder };

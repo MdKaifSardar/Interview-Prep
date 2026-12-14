@@ -1,5 +1,9 @@
-// solution.js
-function handleRegister(req, res) {
+// solution.ts
+import type { Request, Response } from 'express';
+
+type RegisterBody = { username?: string; email?: string };
+
+export function handleRegister(req: Request<{}, unknown, RegisterBody>, res: Response) {
   const { username, email } = req.body || {};
 
   if (!username) {
@@ -12,5 +16,3 @@ function handleRegister(req, res) {
 
   return res.status(201).json({ success: true, user: { username, email } });
 }
-
-module.exports = { handleRegister };

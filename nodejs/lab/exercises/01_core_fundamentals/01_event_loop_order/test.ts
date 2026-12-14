@@ -1,8 +1,9 @@
-// test.js
-const { test } = require('node:test');
-const assert = require('node:assert');
-const target = process.env.TEST_SOLUTION ? './solution.js' : './starter.js';
-const { collectExecutionOrder } = require(target);
+// test.ts
+import { test } from 'node:test';
+import assert from 'node:assert';
+
+type Target = typeof import('./starter');
+const { collectExecutionOrder }: Target = require(process.env.TEST_SOLUTION ? './solution' : './starter');
 
 test('NODE-01: Microtasks execute before macrotasks in correct order', async () => {
   const order = await collectExecutionOrder();

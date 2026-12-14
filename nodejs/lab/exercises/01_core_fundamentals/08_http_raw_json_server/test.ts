@@ -1,8 +1,11 @@
-const { test } = require('node:test');
-const assert = require('node:assert');
-const { Readable } = require('node:stream');
-const target = process.env.TEST_SOLUTION ? './solution.js' : './starter.js';
-const { readJsonBody, createRawServer } = require(target);
+// test.ts
+import { test } from 'node:test';
+import assert from 'node:assert';
+import { Readable } from 'node:stream';
+import type { AddressInfo } from 'node:net';
+
+type Target = typeof import('./starter');
+const { readJsonBody, createRawServer }: Target = require(process.env.TEST_SOLUTION ? './solution' : './starter');
 
 test('NODE-08: Raw node:http JSON server and Buffer body reader', async (t) => {
   await t.test('1. Buffer.concat reassembles split multi-byte UTF-8 chunks cleanly', async () => {
@@ -16,8 +19,8 @@ test('NODE-08: Raw node:http JSON server and Buffer body reader', async (t) => {
 
   await t.test('2. Handles /health, /echo, 400, 413, and 404 over live HTTP', async () => {
     const server = createRawServer({ maxBytes: 40 });
-    await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
-    const { port } = server.address();
+    await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+    const { port } = server.address() as AddressInfo;
     const baseUrl = `http://127.0.0.1:${port}`;
 
     try {

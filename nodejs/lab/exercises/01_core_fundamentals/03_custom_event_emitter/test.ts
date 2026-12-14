@@ -1,15 +1,16 @@
-// test.js
-const { test } = require('node:test');
-const assert = require('node:assert');
-const target = process.env.TEST_SOLUTION ? './solution.js' : './starter.js';
-const { MyEventEmitter } = require(target);
+// test.ts
+import { test } from 'node:test';
+import assert from 'node:assert';
+
+type Target = typeof import('./starter');
+const { MyEventEmitter }: Target = require(process.env.TEST_SOLUTION ? './solution' : './starter');
 
 test('NODE-03: Custom EventEmitter operations', () => {
   const emitter = new MyEventEmitter();
-  const calls = [];
+  const calls: string[] = [];
 
-  const fn1 = (msg) => calls.push('fn1:' + msg);
-  const fn2 = (msg) => calls.push('fn2:' + msg);
+  const fn1 = (msg: string) => calls.push('fn1:' + msg);
+  const fn2 = (msg: string) => calls.push('fn2:' + msg);
 
   emitter.on('greet', fn1);
   emitter.on('greet', fn2);

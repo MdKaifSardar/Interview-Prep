@@ -1,17 +1,19 @@
-const { test } = require('node:test');
-const assert = require('node:assert');
-const fs = require('fs/promises');
-const os = require('os');
-const path = require('path');
-const target = process.env.TEST_SOLUTION ? './solution.js' : './starter.js';
-const { resolveSafePath, walkFiles } = require(target);
+// test.ts
+import { test } from 'node:test';
+import assert from 'node:assert';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+
+type Target = typeof import('./starter');
+const { resolveSafePath, walkFiles }: Target = require(process.env.TEST_SOLUTION ? './solution' : './starter');
 
 test('NODE-09: Safe path traversal guard and recursive fs/promises walk', async (t) => {
   await t.test('1. resolveSafePath permits nested paths and blocks traversal/prefix escapes', () => {
     const root = path.resolve(os.tmpdir(), 'safe-root');
     assert.strictEqual(
       resolveSafePath(root, 'nested/../sub/file.txt'),
-      path.join(root, 'sub', 'file.txt')
+      path.join(root, 'sub', 'file.txt'),
     );
 
     assert.throws(() => resolveSafePath(root, '../outside.txt'), /forbidden|escape|traversal/i);

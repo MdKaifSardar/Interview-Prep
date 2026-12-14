@@ -1,14 +1,11 @@
-// starter.js
+// starter.ts
 /**
  * Sums an array of numbers in chunks using setImmediate to avoid starving the event loop.
- * @param {number[]} numbers
- * @param {number} chunkSize
- * @returns {Promise<number>}
  */
 
-const { setImmediate } = require('node:timers/promises');
+import { setImmediate } from 'node:timers/promises';
 
-async function chunkedSum(numbers, chunkSize) {
+export async function chunkedSum(numbers: number[], chunkSize: number): Promise<number> {
     let total = 0;
     for (let index = 0; index < numbers.length; index++) {
       total += numbers[index];
@@ -18,4 +15,3 @@ async function chunkedSum(numbers, chunkSize) {
     }
     return total;
 }
-module.exports = { chunkedSum };

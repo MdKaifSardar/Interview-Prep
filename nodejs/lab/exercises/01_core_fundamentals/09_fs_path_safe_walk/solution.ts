@@ -1,7 +1,8 @@
-const fs = require('fs/promises');
-const path = require('path');
+// solution.ts
+import fs from 'node:fs/promises';
+import path from 'node:path';
 
-function resolveSafePath(rootDir, userPath) {
+export function resolveSafePath(rootDir: string, userPath: string): string {
   const base = path.resolve(rootDir);
   const target = path.resolve(base, userPath);
   if (target !== base && !target.startsWith(base + path.sep)) {
@@ -10,11 +11,11 @@ function resolveSafePath(rootDir, userPath) {
   return target;
 }
 
-async function walkFiles(rootDir, extFilter) {
+export async function walkFiles(rootDir: string, extFilter?: string): Promise<string[]> {
   const base = path.resolve(rootDir);
-  const results = [];
+  const results: string[] = [];
 
-  async function scan(currentDir) {
+  async function scan(currentDir: string): Promise<void> {
     const entries = await fs.readdir(currentDir, { withFileTypes: true });
     for (const entry of entries) {
       const fullPath = path.join(currentDir, entry.name);
@@ -32,5 +33,3 @@ async function walkFiles(rootDir, extFilter) {
   await scan(base);
   return results.sort();
 }
-
-module.exports = { resolveSafePath, walkFiles };

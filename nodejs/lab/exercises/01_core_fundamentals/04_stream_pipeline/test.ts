@@ -1,9 +1,10 @@
-// test.js
-const { test } = require('node:test');
-const assert = require('node:assert');
-const { Readable, Writable } = require('stream');
-const target = process.env.TEST_SOLUTION ? './solution.js' : './starter.js';
-const { uppercaseFileStream } = require(target);
+// test.ts
+import { test } from 'node:test';
+import assert from 'node:assert';
+import { Readable, Writable } from 'node:stream';
+
+type Target = typeof import('./starter');
+const { uppercaseFileStream }: Target = require(process.env.TEST_SOLUTION ? './solution' : './starter');
 
 test('NODE-04: Stream pipeline transforms content cleanly', async () => {
   const source = ['hello ', 'world!'];
@@ -11,10 +12,10 @@ test('NODE-04: Stream pipeline transforms content cleanly', async () => {
 
   let output = '';
   const writable = new Writable({
-    write(chunk, encoding, cb) {
+    write(chunk: Buffer, _encoding, cb) {
       output += chunk.toString();
       cb();
-    }
+    },
   });
 
   await uppercaseFileStream(readable, writable);

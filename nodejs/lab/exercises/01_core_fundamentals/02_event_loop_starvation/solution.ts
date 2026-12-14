@@ -1,10 +1,10 @@
-// solution.js
-function chunkedSum(numbers, chunkSize) {
+// solution.ts
+export function chunkedSum(numbers: number[], chunkSize: number): Promise<number> {
   return new Promise((resolve) => {
     let total = 0;
     let index = 0;
 
-    function processChunk() {
+    function processChunk(): void {
       const end = Math.min(index + chunkSize, numbers.length);
       for (; index < end; index++) {
         total += numbers[index];
@@ -20,5 +20,3 @@ function chunkedSum(numbers, chunkSize) {
     processChunk();
   });
 }
-
-module.exports = { chunkedSum };

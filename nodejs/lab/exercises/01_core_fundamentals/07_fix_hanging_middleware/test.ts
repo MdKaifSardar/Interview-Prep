@@ -1,15 +1,16 @@
-// test.js
-const { test } = require('node:test');
-const assert = require('node:assert');
-const express = require('express');
-const request = require('supertest');
-const target = process.env.TEST_SOLUTION ? './solution.js' : './starter.js';
-const { verifyApiKey } = require(target);
+// test.ts
+import { test } from 'node:test';
+import assert from 'node:assert';
+import express from 'express';
+import request from 'supertest';
+
+type Target = typeof import('./starter');
+const { verifyApiKey }: Target = require(process.env.TEST_SOLUTION ? './solution' : './starter');
 
 test('NODE-07: API key middleware handles all valid, invalid, and missing paths', async () => {
   const app = express();
   app.use(verifyApiKey('secret-123'));
-  app.get('/data', (req, res) => res.json({ ok: true }));
+  app.get('/data', (_req, res) => res.json({ ok: true }));
 
   // Missing
   const resMissing = await request(app).get('/data');

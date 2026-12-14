@@ -1,21 +1,28 @@
-// starter.js
-class MyEventEmitter {
+// starter.ts
+type EventName = string | symbol;
+type Listener = (...args: any[]) => void;
+type WrappedListener = Listener & { _original?: Listener };
+
+export class MyEventEmitter {
+  private events: Map<EventName, WrappedListener[]>;
+
   constructor() {
     this.events = new Map();
   }
 
-  on(event, listener) {
+  on(event: EventName, listener: Listener): this {
     if (typeof listener !== "function")
       throw new Error("listener must be a function");
     if (this.events.has(event)) {
-      this.events.get(event).push(listener);
+      // `!` = "I checked has() above, so get() is not undefined"
+      this.events.get(event)!.push(listener);
     } else {
       this.events.set(event, [listener]);
     }
     return this;
   }
 
-  emit(event, ...args) {
+  emit(event: EventName, ...args: unknown[]): boolean {
     if (!this.events.has(event)) {
       return false;
     }
@@ -30,11 +37,11 @@ class MyEventEmitter {
     return true;
   }
 
-  once(event, listener) {
+  once(event: EventName, listener: Listener): this {
     if (typeof listener !== "function") {
       throw new TypeError("listener must be a function");
     }
-    const wrapper = (...args) => {
+    const wrapper: WrappedListener = (...args: unknown[]) => {
       this.off(event, wrapper);
       listener.apply(this, args);
     };
@@ -42,19 +49,19 @@ class MyEventEmitter {
     return this.on(event, wrapper);
   }
 
-  off(event, listener) {
+  off(event: EventName, listener: Listener): this {
     if (event == undefined) return this;
     if (!this.events.has(event)) {
       return this;
     }
     if (typeof listener !== "function") return this;
-    let listeners = this.events.get(event);
+    let listeners = this.events.get(event)!;
     if (listeners.length == 0) {
       this.events.delete(event);
       return this;
     }
     let idx = listeners.indexOf(
-      (fn) => fn === listener || listener === fn._original,
+      (fn: WrappedListener) => fn === listener || listener === fn._original,
     );
     if (idx == -1) return this;
     listeners.splice(idx, 1);
@@ -62,10 +69,8 @@ class MyEventEmitter {
     return this;
   }
 
-  listenerCount(event) {
+  listenerCount(event: EventName): number {
     if (!this.events.has(event)) return 0;
-    return this.events.get(event).length;
+    return this.events.get(event)!.length;
   }
 }
-
-module.exports = { MyEventEmitter };

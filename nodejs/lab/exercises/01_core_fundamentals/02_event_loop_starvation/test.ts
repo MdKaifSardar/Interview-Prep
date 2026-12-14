@@ -1,8 +1,9 @@
-// test.js
-const { test } = require('node:test');
-const assert = require('node:assert');
-const target = process.env.TEST_SOLUTION ? './solution.js' : './starter.js';
-const { chunkedSum } = require(target);
+// test.ts
+import { test } from 'node:test';
+import assert from 'node:assert';
+
+type Target = typeof import('./starter');
+const { chunkedSum }: Target = require(process.env.TEST_SOLUTION ? './solution' : './starter');
 
 test('NODE-02: Chunked sum computes correctly and yields to event loop', async () => {
   const numbers = Array.from({ length: 1000 }, (_, i) => i + 1);
