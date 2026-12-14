@@ -1,6 +1,10 @@
-function verifyApiKey(expectedKey) {
+// starter.ts
+import type { RequestHandler } from 'express';
+
+export function verifyApiKey(expectedKey: string): RequestHandler {
   return (req, res, next) => {
-    apiKey = req.headers["x-api-key"];
+    // (TS caught this: it was an undeclared implicit global `apiKey = ...` in the JS version)
+    const apiKey = req.headers["x-api-key"];
     if (!apiKey) {
       return res.status(401).json({
         success: false,
@@ -15,5 +19,3 @@ function verifyApiKey(expectedKey) {
     next();
   };
 }
-
-module.exports = { verifyApiKey };

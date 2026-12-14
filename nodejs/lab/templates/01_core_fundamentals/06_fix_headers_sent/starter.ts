@@ -1,8 +1,13 @@
-// starter.js
+// starter.ts
+import type { Request, Response } from 'express';
+
+type RegisterBody = { username?: string; email?: string };
+
 /**
  * Buggy route handler: Fix the duplicate response dispatch bug!
+ * Request<Params, ResBody, ReqBody> — the 3rd generic types req.body.
  */
-function handleRegister(req, res) {
+export function handleRegister(req: Request<{}, unknown, RegisterBody>, res: Response) {
   const { username, email } = req.body || {};
 
   if (!username) {
@@ -18,5 +23,3 @@ function handleRegister(req, res) {
   // BUG: Sends second response after 400 was already initiated
   res.status(201).json({ success: true, user: { username, email } });
 }
-
-module.exports = { handleRegister };

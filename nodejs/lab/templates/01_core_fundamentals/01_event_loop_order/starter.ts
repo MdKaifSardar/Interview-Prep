@@ -1,13 +1,12 @@
-// starter.js
+// starter.ts
 /**
  * Schedules async tasks in a clean event loop tick and collects their execution order.
- * @returns {Promise<string[]>}
  */
-function collectExecutionOrder() {
+export function collectExecutionOrder(): Promise<string[]> {
   return new Promise((resolve) => {
     // We execute inside setImmediate to ensure a fresh event loop tick
     setImmediate(() => {
-      const logs = [];
+      const logs: string[] = [];
 
       // TODO:
       // 1. Push 'sync'
@@ -19,5 +18,3 @@ function collectExecutionOrder() {
     });
   });
 }
-
-module.exports = { collectExecutionOrder };
