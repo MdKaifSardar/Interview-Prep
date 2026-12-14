@@ -1,6 +1,6 @@
 function createMultipliers(n) {
   var fns = [];
-  for (var i = 0; i < n; i++) {
+  for (let i = 0; i < n; i++) {
     fns.push(function () {
       return i * 2;
     });
@@ -13,7 +13,7 @@ function collectDelayedIndices(count) {
     const out = new Array(count);
     let done = 0;
     if (count === 0) return resolve([]);
-    for (var i = 0; i < count; i++) {
+    for (let i = 0; i < count; i++) {
       setTimeout(() => {
         out[i] = i;
         done++;

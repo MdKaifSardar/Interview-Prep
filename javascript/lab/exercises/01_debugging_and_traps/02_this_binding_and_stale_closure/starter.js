@@ -5,6 +5,7 @@ function createUserGreeting(name) {
       return `Hello, ${this.name}`;
     },
   };
+  user.greet = user.greet.bind(user);
   return user;
 }
 
@@ -15,9 +16,8 @@ function createCounter() {
     return count;
   }
   function logDeferred() {
-    const snapshot = count;
     return new Promise((resolve) => {
-      setTimeout(() => resolve(snapshot), 10);
+      setTimeout(() => resolve(count), 10);
     });
   }
   return { increment, logDeferred };
