@@ -4,7 +4,7 @@
 A professional REST API must strictly adhere to HTTP verbs and standard response codes (200 OK, 201 Created, 204 No Content, 400 Bad Request, 404 Not Found).
 
 ## Task
-Implement `createCrudRouter()` in `starter.js` for a tasks resource:
+Implement `createCrudRouter()` in `starter.ts` for a tasks resource:
 - `GET /`: Returns all tasks (200).
 - `GET /:id`: Returns single task (200) or 404.
 - `POST /`: Requires `title`. Returns 201 with created task.

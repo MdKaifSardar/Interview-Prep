@@ -4,7 +4,7 @@
 Node's standard callback convention passes `(err, result)` as the last argument.
 
 ## Task
-Implement `myPromisify(fn)` in `starter.js`.
+Implement `myPromisify(fn)` in `starter.ts`.
 Takes a function accepting an error-first callback and returns a new function that returns a Promise.
 
 ## Hint

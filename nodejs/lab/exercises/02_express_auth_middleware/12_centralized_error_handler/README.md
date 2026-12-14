@@ -4,7 +4,7 @@
 A basic error handler only checks `isOperational`. In high-scale production systems, error handlers must handle stream interruptions, malformed payloads, request tracing, and field validation while preventing internal crash leaks.
 
 ## Requirements
-Implement `centralErrorHandler(err, req, res, next)` in `starter.js`:
+Implement `centralErrorHandler(err, req, res, next)` in `starter.ts`:
 
 1. **Guard `res.headersSent`:**
    - If `res.headersSent` is `true`, delegate immediately to Express's built-in error handler: `return next(err)`. Do not attempt to send headers again.

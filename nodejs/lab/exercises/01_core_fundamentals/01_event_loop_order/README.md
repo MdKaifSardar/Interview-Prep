@@ -8,7 +8,7 @@ In Node.js, asynchronous operations are scheduled into different queues and phas
 - Macrotasks (`setTimeout`, `setImmediate`) run in subsequent event loop phases.
 
 ## Task
-Implement `collectExecutionOrder()` in `starter.js`.
+Implement `collectExecutionOrder()` in `starter.ts`.
 Schedule the provided tags using their respective Node APIs and return a Promise that resolves with an array of tags in the exact order they execute:
 - `'sync'`
 - `'nextTick'`

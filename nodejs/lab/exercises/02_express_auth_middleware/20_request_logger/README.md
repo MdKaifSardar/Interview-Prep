@@ -4,7 +4,7 @@
 Production monitoring requires tracking HTTP method, request path, final status code, and latency in milliseconds.
 
 ## Task
-Implement `createRequestLogger(logFn)` in `starter.js`.
+Implement `createRequestLogger(logFn)` in `starter.ts`.
 - Measures time between incoming request and `res.on('finish')`.
 - Invokes `logFn({ method, url, status, durationMs })` upon response completion.
 

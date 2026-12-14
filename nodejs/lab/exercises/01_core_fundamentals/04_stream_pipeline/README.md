@@ -4,7 +4,7 @@
 Using `readable.pipe(writable)` does NOT forward errors automatically, leading to dangling streams and memory leaks. `stream.pipeline()` ensures all streams are destroyed cleanly upon completion or error.
 
 ## Task
-Implement `uppercaseFileStream(readable, writable)` in `starter.js`.
+Implement `uppercaseFileStream(readable, writable)` in `starter.ts`.
 Transform text chunks from `readable` to uppercase and write to `writable` using `stream.pipeline` or `stream/promises`.
 
 ## Hint

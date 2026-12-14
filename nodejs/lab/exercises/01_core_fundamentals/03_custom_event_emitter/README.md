@@ -4,7 +4,7 @@
 The `EventEmitter` pattern is the backbone of Node's async architecture (Streams, HTTP server, sockets).
 
 ## Task
-Implement `class MyEventEmitter` in `starter.js` supporting:
+Implement `class MyEventEmitter` in `starter.ts` supporting:
 - `.on(event, listener)`
 - `.emit(event, ...args)`
 - `.once(event, listener)`

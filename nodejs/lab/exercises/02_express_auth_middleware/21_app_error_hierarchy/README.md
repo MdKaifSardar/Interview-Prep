@@ -4,7 +4,7 @@
 Standard `Error` objects lack HTTP semantics. An `AppError` class encodes status codes, operational flags, and error origins.
 
 ## Task
-Implement `class AppError extends Error` in `starter.js`.
+Implement `class AppError extends Error` in `starter.ts`.
 - `constructor(message, statusCode, isOperational = true)`
 - Sets `this.status = statusCode >= 400 && statusCode < 500 ? 'fail' : 'error'`.
 - Captures stack trace via `Error.captureStackTrace(this, this.constructor)`.

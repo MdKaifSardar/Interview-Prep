@@ -4,7 +4,7 @@
 Never trust client input. Express handlers must validate request payloads before business logic execution.
 
 ## Task
-Implement `validateBody(schema)` in `starter.js`.
+Implement `validateBody(schema)` in `starter.ts`.
 - Validates `req.body` using the provided Zod schema.
 - If valid: assigns parsed and stripped data to `req.validatedBody` and calls `next()`.
 - If invalid: halts and responds with status `422` and JSON:

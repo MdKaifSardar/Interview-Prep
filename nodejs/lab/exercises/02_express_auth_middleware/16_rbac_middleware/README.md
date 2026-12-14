@@ -4,7 +4,7 @@
 Authentication proves who the user is; authorization checks if they have permission to access a specific resource.
 
 ## Task
-Implement `requireRoles(...allowedRoles)` in `starter.js`.
+Implement `requireRoles(...allowedRoles)` in `starter.ts`.
 - Reads `req.user.role`.
 - If `req.user` is undefined, responds with 401 `{ error: 'Unauthorized' }`.
 - If user's role is not included in `allowedRoles`, responds with 403 `{ error: 'Forbidden: Insufficient privileges' }`.

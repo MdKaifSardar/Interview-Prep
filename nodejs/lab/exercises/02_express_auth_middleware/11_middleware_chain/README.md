@@ -4,7 +4,7 @@
 Express middleware execute sequentially in the order registered via `app.use()`.
 
 ## Task
-Implement `createTrackedPipeline()` in `starter.js`.
+Implement `createTrackedPipeline()` in `starter.ts`.
 Build two middlewares that collaborate:
 1. `requestIdMiddleware`: Generates a unique request ID (or takes incoming `X-Request-Id`), attaches it to `req.id`, and sets the response header `X-Request-Id`.
 2. `requestTimerMiddleware`: Sets `req.startTime = Date.now()` and attaches response header `X-Response-Time-Ms` when `res.on('finish')` fires.

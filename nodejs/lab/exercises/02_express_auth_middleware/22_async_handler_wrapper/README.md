@@ -4,7 +4,7 @@
 In Express 4, unhandled promise rejections inside async route handlers cause requests to hang or crash the process. The `asyncHandler` pattern catches rejections and forwards them to `next(err)`.
 
 ## Task
-Implement `asyncHandler(fn)` in `starter.js`.
+Implement `asyncHandler(fn)` in `starter.ts`.
 - Wraps an async route handler `(req, res, next)`.
 - Returns an Express handler executing the promise and invoking `.catch(next)` on rejection.
 

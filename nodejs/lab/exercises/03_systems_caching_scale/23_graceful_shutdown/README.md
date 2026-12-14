@@ -4,7 +4,7 @@
 When a Node app receives `SIGTERM` or `SIGINT`, terminating immediately causes dropped client connections and corrupted database transactions.
 
 ## Task
-Implement `createShutdownHandler(server, cleanupTasks, { timeoutMs })` in `starter.js`.
+Implement `createShutdownHandler(server, cleanupTasks, { timeoutMs })` in `starter.ts`.
 - Stop accepting new incoming requests (`server.close()`).
 - Execute all async cleanup tasks in order.
 - Guarantee completion within `timeoutMs` or force-fail.

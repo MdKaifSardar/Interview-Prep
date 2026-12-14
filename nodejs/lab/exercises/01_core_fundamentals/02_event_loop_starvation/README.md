@@ -4,7 +4,7 @@
 A large synchronous loop blocks the single JavaScript thread, preventing I/O callbacks, timers, and other requests from processing.
 
 ## Task
-Implement `chunkedSum(numbers, chunkSize)` in `starter.js`.
+Implement `chunkedSum(numbers, chunkSize)` in `starter.ts`.
 Sum a large array of numbers by breaking work into chunks and yielding control back to the event loop using `setImmediate()` between chunks so other tasks can run.
 
 ## Requirements

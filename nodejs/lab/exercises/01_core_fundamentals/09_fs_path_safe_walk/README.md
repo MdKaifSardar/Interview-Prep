@@ -4,7 +4,7 @@
 Backend file handlers frequently fail on two real-world traps: using blocking `*Sync` filesystem APIs and allowing path traversal (`../../etc/passwd`) when joining user-supplied paths.
 
 ## Task
-Implement `resolveSafePath(rootDir, userPath)` and `walkFiles(rootDir, extFilter)` in `starter.js`:
+Implement `resolveSafePath(rootDir, userPath)` and `walkFiles(rootDir, extFilter)` in `starter.ts`:
 
 1. **`resolveSafePath(rootDir, userPath)`**
    - Resolves `rootDir` and joins/resolves `userPath` safely.

@@ -24,11 +24,19 @@ node runner.js systems
 # 5. Or validate all drills simultaneously
 node runner.js all
 
-# 6. Reset starter.js back to original template (single drill, section, or all)
+# 6. Reset starter.ts back to original template (single drill, section, or all)
 node runner.js reset 02
 node runner.js reset section 1
 node runner.js reset all
+
+# 7. Type-check your TypeScript (tests run via tsx, which does NOT type-check)
+npm run typecheck
 ```
+
+### TypeScript notes
+- All drills are `.ts`. Tests run through [`tsx`](https://tsx.is) (`node --import tsx --test`), so no build step.
+- `tsx` strips types without checking them: a starter can pass its tests and still have type errors. Run `npm run typecheck` to see them.
+- Custom `req` fields (`req.id`, `req.user`, `req.validatedBody`, `req.startTime`) are declared in [`types/express.d.ts`](./types/express.d.ts) (Express module augmentation).
 
 ---
 
@@ -38,9 +46,9 @@ node runner.js reset all
    - `01_core_fundamentals/` — daily runtime fundamentals, `http`, `fs/path`, streams & debugging traps
    - `02_express_auth_middleware/` — REST APIs, middleware, auth & testing
    - `03_systems_caching_scale/` — product-startup systems, concurrency, caching, resilience & scaling
-2. **Open `starter.js`:** Write your implementation from scratch following the requirements in the drill's `README.md`.
+2. **Open `starter.ts`:** Write your implementation from scratch following the requirements in the drill's `README.md`.
 3. **Run the Test:** Run `node runner.js <drill_number>` to validate your code.
-4. **Compare with Solution:** Reference `solution.js` or the [master answer key](../nodejs-interview-answers.md).
+4. **Compare with Solution:** Reference `solution.ts` or the [master answer key](../nodejs-interview-answers.md).
 
 ---
 

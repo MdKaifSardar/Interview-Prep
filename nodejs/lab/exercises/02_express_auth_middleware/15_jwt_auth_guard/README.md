@@ -4,7 +4,7 @@
 Protected routes require valid JWT bearer tokens in the `Authorization` header.
 
 ## Task
-Implement `authenticateJwt(secret)` in `starter.js`.
+Implement `authenticateJwt(secret)` in `starter.ts`.
 - Inspect `req.headers.authorization`.
 - If missing or does not start with `Bearer `, return 401 with `{ error: 'Authorization header missing or invalid' }`.
 - Verify the token with `jsonwebtoken`. If valid, assign decoded payload to `req.user` and call `next()`.

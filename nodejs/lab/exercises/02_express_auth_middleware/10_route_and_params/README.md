@@ -4,7 +4,7 @@
 Route params (`req.params`) capture URL segments; query strings (`req.query`) handle filtering, pagination, and sorting.
 
 ## Task
-Implement `createProductRouter(productsList)` in `starter.js`.
+Implement `createProductRouter(productsList)` in `starter.ts`.
 - `GET /`: Returns all products. Supports `?category=<name>` and `?maxPrice=<number>` filters.
 - `GET /:id`: Returns single product. Returns 404 with `{ error: 'Product not found' }` if not found. Returns 400 with `{ error: 'Invalid ID' }` if id is not numeric.
 

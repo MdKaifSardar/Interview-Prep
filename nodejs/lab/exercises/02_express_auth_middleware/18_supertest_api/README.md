@@ -4,7 +4,7 @@
 Separating Express `app` definition from `app.listen()` allows rapid headless HTTP integration testing using Supertest.
 
 ## Task
-In `starter.js`, write integration test functions for an existing Express items app:
+In `starter.ts`, write integration test functions for an existing Express items app:
 - `testGetAllItems(app)`: Assert status 200 and array returned.
 - `testCreateItem(app, itemData)`: Assert status 201 and created item has an `id`.
 - `testItemNotFound(app, id)`: Assert status 404 for invalid ID.

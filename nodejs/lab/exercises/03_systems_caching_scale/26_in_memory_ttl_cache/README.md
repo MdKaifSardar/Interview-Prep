@@ -4,7 +4,7 @@
 Expensive database queries or external API calls should be cached in-memory with a Time-To-Live (TTL) expiration.
 
 ## Task
-Implement `class TtlCache` in `starter.js`.
+Implement `class TtlCache` in `starter.ts`.
 - `.set(key, value, ttlMs)`: Stores key and value with expiry timestamp.
 - `.get(key)`: Returns value if valid, or `null` if missing or expired (and deletes expired entry).
 - `.has(key)`: Returns boolean.

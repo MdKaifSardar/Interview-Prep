@@ -4,7 +4,7 @@
 Before Express gives you `req.body` and `res.json()`, Node's core `http` module models requests as `Readable` byte streams (`Buffer` chunks) and responses as `Writable` streams. Calling string `+=` across chunks can corrupt multi-byte UTF-8 characters and lets huge payloads exhaust memory.
 
 ## Task
-Implement `readJsonBody(req, maxBytes)` and `createRawServer({ maxBytes })` in `starter.js`:
+Implement `readJsonBody(req, maxBytes)` and `createRawServer({ maxBytes })` in `starter.ts`:
 
 1. **`readJsonBody(req, maxBytes = 1024 * 1024)`** (async)
    - Reads chunks from `req`, converts each to `Buffer`, tracks total bytes.

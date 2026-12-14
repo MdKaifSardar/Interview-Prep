@@ -5,7 +5,7 @@ In Express, calling `res.json()` or `res.send()` ends the HTTP response. If down
 `ERR_HTTP_HEADERS_SENT: Cannot set headers after they are sent to the client`
 
 ## Task
-Inspect and fix `registerUserRoute` in `starter.js`.
+Inspect and fix `registerUserRoute` in `starter.ts`.
 Prevent duplicate response execution on validation failure while ensuring valid requests receive a 201 response.
 
 ## Hint

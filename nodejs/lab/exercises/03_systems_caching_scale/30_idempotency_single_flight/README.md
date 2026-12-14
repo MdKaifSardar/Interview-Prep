@@ -5,7 +5,7 @@
 2. **Duplicate Mutation Retries:** When a client retries a `POST /orders` request with the same `Idempotency-Key` (or double-clicks), the server must neither charge twice nor run overlapping mutations.
 
 ## Task
-Implement `createSingleFlight()` and `createIdempotencyMiddleware(store)` in `starter.js`:
+Implement `createSingleFlight()` and `createIdempotencyMiddleware(store)` in `starter.ts`:
 
 1. **`createSingleFlight()`**
    - Returns `{ run(key, fn) }`.

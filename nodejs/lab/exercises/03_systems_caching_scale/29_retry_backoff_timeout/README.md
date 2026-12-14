@@ -4,7 +4,7 @@
 Calling flaky downstream APIs without timeouts leaks pending requests, and retrying immediately in a tight loop creates retry storms that keep struggling services down.
 
 ## Task
-Implement `withTimeout(fn, timeoutMs)` and `retryWithBackoff(fn, options)` in `starter.js`:
+Implement `withTimeout(fn, timeoutMs)` and `retryWithBackoff(fn, options)` in `starter.ts`:
 
 1. **`withTimeout(fn, timeoutMs)`** (async)
    - Creates an `AbortController`, sets a timer for `timeoutMs`, and calls `fn(controller.signal)`.

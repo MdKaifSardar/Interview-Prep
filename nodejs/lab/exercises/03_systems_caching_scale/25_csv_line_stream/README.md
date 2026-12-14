@@ -4,7 +4,7 @@
 Loading multi-gigabyte CSV files into memory crashes the Node.js process. Streaming chunk-by-chunk, splitting lines safely across chunk boundaries, and flushing batches with async backpressure keeps memory usage constant ($O(1)$).
 
 ## Task
-Implement `parseCsvStream(readableStream, options)` in `starter.js`.
+Implement `parseCsvStream(readableStream, options)` in `starter.ts`.
 
 1. **Chunk-Boundary Line Splitting:**
    - Reads chunks from a readable stream (`for await`).
