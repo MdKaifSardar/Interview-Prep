@@ -1,6 +1,6 @@
-# Data Structures & Algorithms Master Answer Key — Index (115 Core + 22 Bonus Blueprints)
+# Data Structures & Algorithms Master Answer Key — Index (119 Core + 22 Bonus Blueprints)
 
-Companion answer key to `dsa-interview-questions.md` covering all 137 questions (115 Core + 22 Bonus Blueprints). Every single answer strictly follows our standardized 5-part framework designed for rapid revision AND deep algorithmic mastery:
+Companion answer key to `dsa-interview-questions.md` covering all 141 questions (119 Core + 22 Bonus Blueprints). Every single answer strictly follows our standardized 5-part framework designed for rapid revision AND deep algorithmic mastery:
 1. **📜 Problem Statement & Explanation:** Full problem text, input/output examples, and key constraints.
 2. **🧠 Short Solution Summary & Revision Notes:** Main pattern classification and mental mnemonic hook.
 3. **🐢 Brute Force Approach:** Complexity analysis, naive logic explanation, and complete C++ code block.
@@ -32,7 +32,7 @@ Answers are split into one page per pattern so they load fast on mobile. Every p
 | 8 | [Sliding Window](answers/08-sliding-window.md) | #43 – #50 | 8 |
 | 9 | [Binary Search](answers/09-binary-search.md) | #51 – #59 | 9 |
 | 10 | [Overlapping Intervals](answers/10-overlapping-intervals.md) | #60 – #64, #140 – #142 | 8 |
-| 11 | [Linked List Manipulation](answers/11-linked-list-manipulation.md) | #65 – #71 | 7 |
+| 11 | [Linked List Manipulation](answers/11-linked-list-manipulation.md) | #65 – #71, #143 – #146 | 11 |
 | 12 | [Fast & Slow Pointers (Linked List)](answers/12-fast-and-slow-pointers-linked-list.md) | #72 – #74 | 3 |
 | 13 | [Stack & Monotonic Stack](answers/13-stack-and-monotonic-stack.md) | #75 – #80 | 6 |
 | 14 | [Heap / Priority Queue](answers/14-heap-priority-queue.md) | #81 – #86 | 6 |

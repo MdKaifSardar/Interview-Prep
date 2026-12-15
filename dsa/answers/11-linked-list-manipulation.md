@@ -778,6 +778,308 @@ public:
 
 ---
 
+### 143. 🟠 P1 [Q] LC 876: Middle of the Linked List [EASY]
+- **LeetCode Link:** [LC 876: Middle of the Linked List](https://leetcode.com/problems/middle-of-the-linked-list/)
+- **Category / Sub-Pattern:** Sub-Pattern 11.3 (Two-Pointer Gap & Intersection)
+
+**📜 Problem Statement & Explanation**
+Given the `head` of a singly linked list, return the middle node of the linked list. If there are two middle nodes, return the **second** middle node.
+
+**Example 1:**
+- **Input:** `head = [1,2,3,4,5]`
+- **Output:** `[3,4,5]`
+
+**Example 2:**
+- **Input:** `head = [1,2,3,4,5,6]`
+- **Output:** `[4,5,6]`
+
+---
+**🧠 Short Solution Summary & Revision Notes**
+- **Main Pattern:** Sub-Pattern 11.3 (Two-Pointer Gap & Intersection)
+- **Memory Mnemonic:** *"Move `slow` by 1 and `fast` by 2 while `fast && fast->next`; when `fast` stops, `slow` is at the middle."*
+
+---
+**🐢 Brute Force Approach**
+- **Complexity:** **Time:** O(N) | **Space:** O(N)
+- **Explanation:** Collect all node pointers into a `vector<ListNode*>`, then return `nodes[nodes.size() / 2]`.
+
+```cpp
+class Solution {
+public:
+    ListNode* middleNode(ListNode* head) {
+        vector<ListNode*> nodes;
+        for (ListNode* curr = head; curr != nullptr; curr = curr->next) {
+            nodes.push_back(curr);
+        }
+        return nodes[nodes.size() / 2];
+    }
+};
+```
+
+---
+**🚀 Optimal Approach**
+- **Complexity:** **Time:** O(N) | **Space:** O(1)
+- **Explanation:** Initialize `slow = head` and `fast = head`. Each iteration advances `slow = slow->next` and `fast = fast->next->next`. When `fast` hits `nullptr` or the last node, `slow` sits on the exact (second) middle node.
+
+```cpp
+class Solution {
+public:
+    ListNode* middleNode(ListNode* head) {
+        ListNode* slow = head;
+        ListNode* fast = head;
+        while (fast != nullptr && fast->next != nullptr) {
+            slow = slow->next;
+            fast = fast->next->next;
+        }
+        return slow;
+    }
+};
+```
+
+---
+**⚠️ Edge Cases & Interview Gotchas**
+- **First vs. Second Middle:** Starting `fast = head` returns the **second** middle on even lengths (as LC 876 requires). When splitting a list in half (like Merge Sort), start `fast = head->next` or track `prev` so you can sever the first half cleanly.
+
+---
+
+### 144. 🟠 P1 [Q] LC 92: Reverse Linked List II [MEDIUM]
+- **LeetCode Link:** [LC 92: Reverse Linked List II](https://leetcode.com/problems/reverse-linked-list-ii/)
+- **Category / Sub-Pattern:** Sub-Pattern 11.1 (In-Place Reversal & Re-linking)
+
+**📜 Problem Statement & Explanation**
+Given the `head` of a singly linked list and two integers `left` and `right` (`1 <= left <= right <= n`), reverse the nodes from position `left` to `right` in-place, and return the head.
+
+**Example 1:**
+- **Input:** `head = [1,2,3,4,5], left = 2, right = 4`
+- **Output:** `[1,4,3,2,5]`
+
+**Example 2:**
+- **Input:** `head = [5], left = 1, right = 1`
+- **Output:** `[5]`
+
+---
+**🧠 Short Solution Summary & Revision Notes**
+- **Main Pattern:** Sub-Pattern 11.1 (In-Place Reversal & Re-linking)
+- **Memory Mnemonic:** *"Dummy node before `head`, walk `prev` to `left - 1`, then pull `curr->next` to `prev->next` `right - left` times."*
+
+---
+**🐢 Brute Force Approach**
+- **Complexity:** **Time:** O(N) | **Space:** O(N)
+- **Explanation:** Copy node values into an array, reverse the subarray `[left - 1, right - 1]`, and write values back into the list nodes.
+
+```cpp
+class Solution {
+public:
+    ListNode* reverseBetween(ListNode* head, int left, int right) {
+        vector<int> vals;
+        for (ListNode* c = head; c; c = c->next) vals.push_back(c->val);
+        reverse(vals.begin() + left - 1, vals.begin() + right);
+        int i = 0;
+        for (ListNode* c = head; c; c = c->next) c->val = vals[i++];
+        return head;
+    }
+};
+```
+
+---
+**🚀 Optimal Approach**
+- **Complexity:** **Time:** O(N) | **Space:** O(1)
+- **Explanation:** Use a `dummy` node pointing to `head` so `left = 1` works uniformly. Advance `prev` `left - 1` steps to sit right before the sub-list, set `curr = prev->next`, and perform `right - left` head-insertion swaps moving `curr->next` to `prev->next`.
+
+```cpp
+class Solution {
+public:
+    ListNode* reverseBetween(ListNode* head, int left, int right) {
+        ListNode dummy(0, head);
+        ListNode* prev = &dummy;
+        for (int i = 1; i < left; i++) {
+            prev = prev->next;
+        }
+        ListNode* curr = prev->next;
+        for (int i = 0; i < right - left; i++) {
+            ListNode* move = curr->next;
+            curr->next = move->next;
+            move->next = prev->next;
+            prev->next = move;
+        }
+        return dummy.next;
+    }
+};
+```
+
+---
+**⚠️ Edge Cases & Interview Gotchas**
+- **`left == 1`:** Without a `dummy` node, reversing from index `1` requires special-casing `head`. `dummy.next` handles it seamlessly.
+- **`left == right`:** Loop runs `0` times and returns `head` unchanged.
+
+---
+
+### 145. 🔴 P0 [Q] LC 138: Copy List with Random Pointer [MEDIUM]
+- **LeetCode Link:** [LC 138: Copy List with Random Pointer](https://leetcode.com/problems/copy-list-with-random-pointer/)
+- **Category / Sub-Pattern:** Sub-Pattern 11.2 (Dummy Node Merge & Construction)
+
+**📜 Problem Statement & Explanation**
+Given a linked list where each node has an extra `random` pointer pointing to any node in the list or `null`, return a deep copy of the list.
+
+**Example 1:**
+- **Input:** `head = [[7,null],[13,0],[11,4],[10,2],[1,0]]`
+- **Output:** `[[7,null],[13,0],[11,4],[10,2],[1,0]]`
+
+**Example 2:**
+- **Input:** `head = [[1,1],[2,1]]`
+- **Output:** `[[1,1],[2,1]]`
+
+---
+**🧠 Short Solution Summary & Revision Notes**
+- **Main Pattern:** Sub-Pattern 11.2 (Dummy Node Merge & Construction)
+- **Memory Mnemonic:** *"HashMap `old -> new` in 2 passes, or interleave `A -> A' -> B -> B'` so `A'->random = A->random->next` in O(1) space."*
+
+---
+**🐢 Brute Force Approach (O(N) HashMap)**
+- **Complexity:** **Time:** O(N) | **Space:** O(N)
+- **Explanation:** Pass 1 creates a copy `mp[curr] = new Node(curr->val)` for every original node. Pass 2 wires `mp[curr]->next = mp[curr->next]` and `mp[curr]->random = mp[curr->random]`.
+
+```cpp
+class Solution {
+public:
+    Node* copyRandomList(Node* head) {
+        if (!head) return nullptr;
+        unordered_map<Node*, Node*> mp;
+        for (Node* c = head; c; c = c->next) {
+            mp[c] = new Node(c->val);
+        }
+        for (Node* c = head; c; c = c->next) {
+            mp[c]->next = c->next ? mp[c->next] : nullptr;
+            mp[c]->random = c->random ? mp[c->random] : nullptr;
+        }
+        return mp[head];
+    }
+};
+```
+
+---
+**🚀 Optimal Approach (O(1) Space Interweaving)**
+- **Complexity:** **Time:** O(N) | **Space:** O(1) auxiliary
+- **Explanation:** (1) Insert each clone right after its original (`A -> A' -> B -> B'`). (2) Set `c->next->random = c->random->next` when `c->random` exists. (3) Unweave original and cloned lists back apart cleanly.
+
+```cpp
+class Solution {
+public:
+    Node* copyRandomList(Node* head) {
+        if (!head) return nullptr;
+        for (Node* c = head; c; c = c->next->next) {
+            Node* copy = new Node(c->val);
+            copy->next = c->next;
+            c->next = copy;
+        }
+        for (Node* c = head; c; c = c->next->next) {
+            if (c->random) c->next->random = c->random->next;
+        }
+        Node dummy(0);
+        Node* tail = &dummy;
+        for (Node* c = head; c; c = c->next) {
+            Node* copy = c->next;
+            c->next = copy->next;
+            tail->next = copy;
+            tail = copy;
+        }
+        return dummy.next;
+    }
+};
+```
+
+---
+**⚠️ Edge Cases & Interview Gotchas**
+- **Restoring Original List:** In Pass 3 of the $O(1)$ approach, always restore `c->next = copy->next` — LeetCode's judge checks that you didn't leave the input list mutated!
+- **Null Head / Null Random:** Guard `!head` upfront and check `c->random != nullptr` before dereferencing `c->random->next`.
+
+---
+
+### 146. 🟡 P2 [Q] LC 25: Reverse Nodes in k-Group [HARD]
+- **LeetCode Link:** [LC 25: Reverse Nodes in k-Group](https://leetcode.com/problems/reverse-nodes-in-k-group/)
+- **Category / Sub-Pattern:** Sub-Pattern 11.1 (In-Place Reversal & Re-linking)
+
+**📜 Problem Statement & Explanation**
+Given the `head` of a linked list, reverse the nodes `k` at a time and return the modified list. Nodes left over at the end (fewer than `k`) remain in their original order.
+
+**Example 1:**
+- **Input:** `head = [1,2,3,4,5], k = 2`
+- **Output:** `[2,1,4,3,5]`
+
+**Example 2:**
+- **Input:** `head = [1,2,3,4,5], k = 3`
+- **Output:** `[3,2,1,4,5]`
+
+---
+**🧠 Short Solution Summary & Revision Notes**
+- **Main Pattern:** Sub-Pattern 11.1 (In-Place Reversal & Re-linking)
+- **Memory Mnemonic:** *"Find `kth` from `groupPrev`; reverse `[groupPrev->next .. kth]` starting with `prev = kth->next`, then re-link `groupPrev`."*
+
+---
+**🐢 Brute Force Approach**
+- **Complexity:** **Time:** O(N) | **Space:** O(N)
+- **Explanation:** Store node pointers in an array, reverse every full slice of length `k` inside the array, and rewire `next` pointers sequentially.
+
+```cpp
+class Solution {
+public:
+    ListNode* reverseKGroup(ListNode* head, int k) {
+        vector<ListNode*> nodes;
+        for (ListNode* c = head; c; c = c->next) nodes.push_back(c);
+        for (int i = 0; i + k <= (int)nodes.size(); i += k) {
+            reverse(nodes.begin() + i, nodes.begin() + i + k);
+        }
+        for (int i = 0; i + 1 < (int)nodes.size(); i++) {
+            nodes[i]->next = nodes[i + 1];
+        }
+        if (!nodes.empty()) nodes.back()->next = nullptr;
+        return nodes.empty() ? nullptr : nodes[0];
+    }
+};
+```
+
+---
+**🚀 Optimal Approach**
+- **Complexity:** **Time:** O(N) | **Space:** O(1)
+- **Explanation:** Use `dummy` + `groupPrev`. Find the `k`-th node ahead (`kth`). If fewer than `k` nodes remain, stop. Save `groupNext = kth->next`, reverse `[groupPrev->next .. kth]` with `prev = groupNext` so the new tail automatically points to `groupNext`, then re-link `groupPrev->next = kth` and advance `groupPrev`.
+
+```cpp
+class Solution {
+public:
+    ListNode* reverseKGroup(ListNode* head, int k) {
+        ListNode dummy(0, head);
+        ListNode* groupPrev = &dummy;
+
+        while (true) {
+            ListNode* kth = groupPrev;
+            for (int i = 0; i < k && kth; i++) kth = kth->next;
+            if (!kth) break;
+
+            ListNode* groupNext = kth->next;
+            ListNode* prev = groupNext;
+            ListNode* curr = groupPrev->next;
+            while (curr != groupNext) {
+                ListNode* tmp = curr->next;
+                curr->next = prev;
+                prev = curr;
+                curr = tmp;
+            }
+            ListNode* oldStart = groupPrev->next;
+            groupPrev->next = kth;
+            groupPrev = oldStart;
+        }
+        return dummy.next;
+    }
+};
+```
+
+---
+**⚠️ Edge Cases & Interview Gotchas**
+- **`k == 1` or `n < k`:** Loop either reverses size-1 groups (no-op) or breaks immediately on `!kth`, leaving remaining nodes untouched.
+- **Advancing `groupPrev`:** Save `oldStart = groupPrev->next` *before* setting `groupPrev->next = kth` — after reversal, `oldStart` is the tail of the reversed group and the `groupPrev` for the next group!
+
+---
+
 ---
 
 [⬅️ Previous: 10 · Overlapping Intervals](10-overlapping-intervals.md) &nbsp;|&nbsp; [📋 Index](../dsa-interview-answers.md) &nbsp;|&nbsp; [Next: 12 · Fast & Slow Pointers (Linked List) ➡️](12-fast-and-slow-pointers-linked-list.md)

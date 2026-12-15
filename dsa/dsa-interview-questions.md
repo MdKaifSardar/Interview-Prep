@@ -1,6 +1,6 @@
-# Data Structures & Algorithms Master Question Bank (115 Core + 22 Bonus Blueprints)
+# Data Structures & Algorithms Master Question Bank (119 Core + 22 Bonus Blueprints)
 
-Master repository of 137 high-yield, curated interview questions (115 Core Blueprints + 22 Advanced Bonus Blueprints), plus 5 Follow-up Variants embedded inside their parent problems. Designed for rapid pattern recognition and deep algorithmic preparation.
+Master repository of 141 high-yield, curated interview questions (119 Core Blueprints + 22 Advanced Bonus Blueprints), plus 5 Follow-up Variants embedded inside their parent problems. Designed for rapid pattern recognition and deep algorithmic preparation.
 
 **Priority Legend:** 🔴 P0 = must-know, asked constantly | 🟠 P1 = daily baseline | 🟢 P2 = optional / low-frequency (rarely asked at mid-level companies; practice after P0 + P1 are solid)
 
@@ -2086,6 +2086,110 @@ The functions `get` and `put` must each run in O(1) average time complexity.
 **💡 Key Concepts & Core Blueprint:**
 - **Pattern:** Sub-Pattern 11.4 (Linked List Design (Hash Map + DLL))
 - **Key Takeaway:** Hash map + doubly linked list. The list keeps keys in recency order (front = most recent) so moving and evicting are O(1); the map jumps straight to a key's list node so finding is O(1).
+
+---
+
+### 143. 🟠 P1 [Q] LC 876: Middle of the Linked List [EASY]
+- **LeetCode Link:** [LC 876: Middle of the Linked List](https://leetcode.com/problems/middle-of-the-linked-list/)
+- **Category / Sub-Pattern:** Sub-Pattern 11.3 (Two-Pointer Gap & Intersection)
+
+**📜 Problem Statement & Explanation**
+Given the `head` of a singly linked list, return the middle node of the linked list. If there are two middle nodes, return the **second** middle node.
+
+**Example 1:**
+- **Input:** `head = [1,2,3,4,5]`
+- **Output:** `[3,4,5]`
+
+**Example 2:**
+- **Input:** `head = [1,2,3,4,5,6]`
+- **Output:** `[4,5,6]`
+
+**Constraints:**
+- The number of nodes in the list is in the range `[1, 100]`.
+- `1 <= Node.val <= 100`
+
+---
+**💡 Key Concepts & Core Blueprint:**
+- **Pattern:** Sub-Pattern 11.3 (Two-Pointer Gap & Intersection)
+- **Key Takeaway:** Advance `slow` by 1 and `fast` by 2 while `fast != null && fast.next != null`; when `fast` reaches the end, `slow` is at the middle.
+
+---
+
+### 144. 🟠 P1 [Q] LC 92: Reverse Linked List II [MEDIUM]
+- **LeetCode Link:** [LC 92: Reverse Linked List II](https://leetcode.com/problems/reverse-linked-list-ii/)
+- **Category / Sub-Pattern:** Sub-Pattern 11.1 (In-Place Reversal & Re-linking)
+
+**📜 Problem Statement & Explanation**
+Given the `head` of a singly linked list and two integers `left` and `right` where `left <= right`, reverse the nodes of the list from position `left` to position `right`, and return the reversed list.
+
+**Example 1:**
+- **Input:** `head = [1,2,3,4,5], left = 2, right = 4`
+- **Output:** `[1,4,3,2,5]`
+
+**Example 2:**
+- **Input:** `head = [5], left = 1, right = 1`
+- **Output:** `[5]`
+
+**Constraints:**
+- `1 <= n <= 500`
+- `1 <= left <= right <= n`
+
+---
+**💡 Key Concepts & Core Blueprint:**
+- **Pattern:** Sub-Pattern 11.1 (In-Place Reversal & Re-linking)
+- **Key Takeaway:** Use a `dummy` node before `head`, walk `prev` to `left - 1`, then perform `right - left` head-insertion swaps to reverse the sub-list in one pass.
+
+---
+
+### 145. 🔴 P0 [Q] LC 138: Copy List with Random Pointer [MEDIUM]
+- **LeetCode Link:** [LC 138: Copy List with Random Pointer](https://leetcode.com/problems/copy-list-with-random-pointer/)
+- **Category / Sub-Pattern:** Sub-Pattern 11.2 (Dummy Node Merge & Construction)
+
+**📜 Problem Statement & Explanation**
+A linked list of length `n` is given such that each node contains an additional `random` pointer, which could point to any node in the list, or `null`. Construct a **deep copy** of the list and return the head of the copied linked list.
+
+**Example 1:**
+- **Input:** `head = [[7,null],[13,0],[11,4],[10,2],[1,0]]`
+- **Output:** `[[7,null],[13,0],[11,4],[10,2],[1,0]]`
+
+**Example 2:**
+- **Input:** `head = [[1,1],[2,1]]`
+- **Output:** `[[1,1],[2,1]]`
+
+**Constraints:**
+- `0 <= n <= 1000`
+- `-10^4 <= Node.val <= 10^4`
+
+---
+**💡 Key Concepts & Core Blueprint:**
+- **Pattern:** Sub-Pattern 11.2 (Dummy Node Merge & Construction)
+- **Key Takeaway:** Either map `oldNode -> newNode` in a HashMap (2 passes) or interleave `A -> A' -> B -> B'` in-place for $O(1)$ extra space before separating the two lists.
+
+---
+
+### 146. 🟡 P2 [Q] LC 25: Reverse Nodes in k-Group [HARD]
+- **LeetCode Link:** [LC 25: Reverse Nodes in k-Group](https://leetcode.com/problems/reverse-nodes-in-k-group/)
+- **Category / Sub-Pattern:** Sub-Pattern 11.1 (In-Place Reversal & Re-linking)
+
+**📜 Problem Statement & Explanation**
+Given the `head` of a linked list, reverse the nodes of the list `k` at a time, and return the modified list. If the number of nodes is not a multiple of `k` then left-out nodes, in the end, should remain as is.
+
+**Example 1:**
+- **Input:** `head = [1,2,3,4,5], k = 2`
+- **Output:** `[2,1,4,3,5]`
+
+**Example 2:**
+- **Input:** `head = [1,2,3,4,5], k = 3`
+- **Output:** `[3,2,1,4,5]`
+
+**Constraints:**
+- `1 <= k <= n <= 5000`
+- `0 <= Node.val <= 1000`
+
+---
+**💡 Key Concepts & Core Blueprint:**
+- **Pattern:** Sub-Pattern 11.1 (In-Place Reversal & Re-linking)
+- **Key Takeaway:** Use `dummy` + `groupPrev`; find the `k`-th node (`kth`), reverse `[groupPrev.next .. kth]` by setting `prev = kth.next`, then re-link `groupPrev.next` and advance `groupPrev`.
 
 ---
 
