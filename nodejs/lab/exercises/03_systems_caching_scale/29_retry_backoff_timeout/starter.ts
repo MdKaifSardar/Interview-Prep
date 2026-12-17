@@ -17,7 +17,35 @@ export async function withTimeout<T>(
   timeoutMs: number,
 ): Promise<T> {
   // TODO
-  throw new Error('Not implemented');
+  let timer;
+  let controller = new AbortController();
+  const timerPromise = new Promise<never>((res, rej) => {
+    timer = setTimeout(() => {
+      if(controller){
+        controller.abort();
+      }
+      const err = new Error(`Timed out after ${timeoutMs}ms`);
+      err.name = 'TimeoutError';
+      rej(err);
+    }, timeoutMs);
+  })
+
+  const fnPromise = new Promise<T>(async (res, rej) => {
+    try{
+      res(await fn(controller.signal));
+    }
+    catch(err){
+      rej(err);
+    }
+  })
+
+  try{
+    return await Promise.race([timerPromise, fnPromise]);
+  }finally{
+    if(timer){
+      clearTimeout(timer);
+    }
+  }
 }
 
 /** Retries fn with exponential backoff: delay = min(maxDelayMs, baseDelayMs * factor^attempt). */
