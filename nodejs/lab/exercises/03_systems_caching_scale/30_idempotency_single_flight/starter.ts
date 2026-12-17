@@ -16,12 +16,54 @@ export type IdempotencyRecord =
 
 export function createSingleFlight(): SingleFlight {
   // TODO
-  throw new Error('Not implemented');
+  let cache = new Map<string, Promise<unknown>>();
+  return {
+    run<T>(key: string, fn: () => Promise<T> | T): Promise<T>{
+      const existing = cache.get(key);
+      if(existing){
+        return existing as Promise<T>;
+      }
+      else{
+        let promise = Promise.resolve().then(fn).finally(() => cache.delete(key));
+        cache.set(key, promise);
+        return promise;
+      }
+    }
+  }
 }
 
 export function createIdempotencyMiddleware(
   store: Map<string, IdempotencyRecord> = new Map(),
 ): RequestHandler {
+  const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
   // TODO
-  throw new Error('Not implemented');
+  return (req, res, next) => {
+    const key = req.header('Idempotency-Key'); 
+    if(SAFE_METHODS.has(req.method) || !key) return next();
+    const existing = store.get(key);
+    if(existing?.status === 'COMPLETED'){
+      return res.status(existing.statusCode).json(existing.body)
+    }
+    if (existing?.status === 'IN_PROGRESS') {
+      res.status(409).json({ error: 'Request already in progress' });
+      return;
+    }
+    
+    store.set(key, {status: "IN_PROGRESS"});
+    const originalJson = res.json.bind(res);
+    res.json = (body: any) => {
+      store.set(key, {
+        status: 'COMPLETED',
+        statusCode: res.statusCode,
+        body,
+      });
+      return originalJson(body);
+    }
+    res.on('close', () => {
+      if(store.get(key)?.status === "IN_PROGRESS"){
+        store.delete(key);
+      }
+    })
+    next();
+  }
 }
